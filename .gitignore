@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+/data/
+.vscode/
+.hypothesis/
+.ruff_cache/
+.coverage*
+.env.*
+.cache/
+.ipynb_checkpoints/
+catboost_info/

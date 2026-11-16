@@ -1,0 +1,65 @@
+[project]
+name = "movie-assistant"
+version = "0.1.0"
+description = "Эксперименты с прогнозом оценок и рекомендациями на MovieLens 32M"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "asttokens==3.0.2",
+    "coverage>=7.18.0",
+    "hypothesis>=6.170.35",
+    "pyright[nodejs]>=1.1.414",
+    "ruff==0.17.5",
+]
+
+[tool.pyright]
+include = ["*.py", "movie_assistant", "checks", "scripts"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 79
+indent-width = 4
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+line-ending = "lf"
+skip-magic-trailing-comma = false
+
+[tool.movie-assistant.style]
+signature-indent = 8
+vertical-arguments = 2
+split-conditions-after-operator = true
+separate-multiline-statements = true
+compact-calls = [
+    "cast",
+    "enumerate",
+    "get",
+    "getattr",
+    "isinstance",
+    "issubclass",
+    "max",
+    "min",
+    "range",
+    "round",
+    "setdefault",
+]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B0", "B904", "PIE", "PLE", "ASYNC", "LOG", "T10", "RUF100"]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = ["checks/*", ".venv/*"]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
