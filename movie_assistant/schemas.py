@@ -15,3 +15,8 @@ class MovieRatings(TypedDict):
     movie_id: int
     rating: float
     timestamp: int
+
+
+class MovieWithRatings(MovieInfo):
+    movie_ratings_count: int
+    movie_ratings_mean: Optional[float]
