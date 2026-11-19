@@ -1,11 +1,21 @@
 import csv
 import pandas as pd
+from typing import (
+    Hashable,
+    Iterator,
+    Mapping,
+)
 
 from movie_assistant.datasets.catalog import extract_release_year
 from movie_assistant.schemas import (
     MovieInfo,
     MovieRatings,
 )
+
+
+VALIDATION_START = 1546300800
+TEST_START = 1577836800
+RATING_THRESHOLD = 4.0
 
 
 def read_movies_base(
@@ -63,6 +73,28 @@ def read_ratings_base(
     return ratings_base
 
 
+def read_ratings_batches(
+        path: str,
+        batch_size: int
+) -> Iterator[pd.DataFrame]:
+
+    columns: dict[Hashable, str] = {
+        "movieId": "int64",
+        "rating": "float64",
+        "timestamp": "int64",
+    }
+
+    with pd.read_csv(
+        path,
+        usecols=list(columns),
+        dtype=columns,
+        chunksize=batch_size,
+        na_filter=False,
+    ) as reader:
+        for ratings_df in reader:
+            yield ratings_df
+
+
 def build_ratings_dataframe(
         ratings_base: list[MovieRatings]
 ) -> pd.DataFrame:
@@ -92,3 +124,20 @@ def split_by_timestamp(
             test_ratings_base.append(rating)
 
     return train_ratings_base, test_ratings_base
+
+
+def split_ratings_by_movie_group(
+        test_ratings_base: list[MovieRatings],
+        stats_by_movies: Mapping[int, object]
+) -> tuple[list[MovieRatings], list[MovieRatings]]:
+
+    known_ratings: list[MovieRatings] = []
+    new_ratings: list[MovieRatings] = []
+
+    for rating in test_ratings_base:
+        if rating["movie_id"] in stats_by_movies:
+            known_ratings.append(rating)
+        else:
+            new_ratings.append(rating)
+
+    return known_ratings, new_ratings

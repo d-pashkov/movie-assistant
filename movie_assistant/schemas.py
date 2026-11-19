@@ -1,4 +1,5 @@
 from typing import (
+    NamedTuple,
     Optional,
     TypedDict,
 )
@@ -17,6 +18,20 @@ class MovieRatings(TypedDict):
     timestamp: int
 
 
+class StatsByMovie(TypedDict):
+    movie_ratings_count: int
+    movie_high_ratings_count: int
+    movie_ratings_sum: float
+    movie_squared_ratings_sum: float
+    movie_ratings_mean: float
+    rating_threshold: float
+
+
 class MovieWithRatings(MovieInfo):
     movie_ratings_count: int
     movie_ratings_mean: Optional[float]
+
+
+class RatingTotals(NamedTuple):
+    ratings_count: int
+    high_ratings_count: int

@@ -6,6 +6,7 @@ import pandas as pd
 from movie_assistant.schemas import (
     MovieInfo,
     MovieWithRatings,
+    StatsByMovie,
 )
 
 
@@ -25,6 +26,36 @@ def extract_release_year(
         return int(year)
 
     return None
+
+
+def merge_movies_with_ratings(
+        movies_base: list[MovieInfo],
+        stats_by_movies: dict[int, StatsByMovie]
+) -> list[MovieWithRatings]:
+
+    merged_base: list[MovieWithRatings] = []
+
+    for movie in movies_base:
+        movie_stats = stats_by_movies.get(movie["movie_id"])
+
+        if movie_stats is None:
+            rating_count, mean_rating = 0, None
+        else:
+            rating_count = movie_stats["movie_ratings_count"]
+            mean_rating = movie_stats["movie_ratings_mean"]
+
+        merged_base.append(
+            {
+                "movie_id": movie["movie_id"],
+                "title": movie["title"],
+                "year": movie["year"],
+                "genres": movie["genres"],
+                "movie_ratings_count": rating_count,
+                "movie_ratings_mean": mean_rating,
+            }
+        )
+
+    return merged_base
 
 
 def filter_genres(
