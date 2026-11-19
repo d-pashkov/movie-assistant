@@ -35,3 +35,10 @@ class MovieWithRatings(MovieInfo):
 class RatingTotals(NamedTuple):
     ratings_count: int
     high_ratings_count: int
+
+
+class RatingMseReportRow(TypedDict):
+    group: str
+    rating_count: int
+    global_mse: Optional[float]
+    local_mse: Optional[float]
