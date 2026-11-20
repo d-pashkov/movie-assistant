@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from typing import (
     NamedTuple,
     Optional,
@@ -32,6 +33,14 @@ class MovieWithRatings(MovieInfo):
     movie_ratings_mean: Optional[float]
 
 
+class RatingCounts(NamedTuple):
+    movie_high_ratings_count: int
+    movie_ratings_count: int
+
+
+MovieCounts = Mapping[int, tuple[int, int]]
+
+
 class RatingTotals(NamedTuple):
     ratings_count: int
     high_ratings_count: int
@@ -42,3 +51,32 @@ class RatingMseReportRow(TypedDict):
     rating_count: int
     global_mse: Optional[float]
     local_mse: Optional[float]
+
+
+class RatingBrierReportRow(TypedDict):
+    group: str
+    rating_count: int
+    global_brier: Optional[float]
+    movie_brier: Optional[float]
+    smoothed_brier: Optional[float]
+
+
+class TrainingSummary(TypedDict):
+    train_rating_count: int
+    train_high_rating_count: int
+    global_high_rating_probability: float
+
+
+class ValidationSummary(TypedDict):
+    training_rating_count: int
+    validation_rating_count: int
+    test_rating_count: int
+    validation_brier_by_m: dict[float, Optional[float]]
+    best_m: Optional[float]
+
+
+class RatingExperiment(TypedDict):
+    training: TrainingSummary
+    selection: ValidationSummary
+    brier: list[RatingBrierReportRow]
+    mse: list[RatingMseReportRow]

@@ -1,3 +1,8 @@
+from ast import literal_eval
+from pathlib import Path
+from subprocess import run
+import sys
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from movie_assistant.datasets.rating_stats import (
@@ -186,3 +191,95 @@ class HighRatingBrierTests(TestCase):
                 1.0,
                 rating_threshold=4.0,
             )
+
+    def test_entry_point_reports_training_totals_and_three_test_groups(self):
+
+        source = Path(__file__).resolve().parents[1] / "main.py"
+
+        with TemporaryDirectory() as directory:
+            data = Path(directory) / "data"
+            data.mkdir()
+
+            (data / "movies.csv").write_text(
+                "movieId,title,genres\n1,A,Drama\n2,B,Drama\n3,C,Comedy\n",
+                encoding="utf-8",
+            )
+
+            (data / "ratings.csv").write_text(
+                "userId,movieId,rating,timestamp\n"
+                "7,1,4.0,1577836800\n"
+                "1,1,3.5,1577836799\n"
+                "2,2,4.0,1577836798\n"
+                "3,3,3.5,1577836801\n"
+                "4,1,2.0,1577836802\n"
+                "5,2,2.0,1577836803\n",
+                encoding="utf-8",
+            )
+
+            result = run(
+                [
+                    sys.executable,
+                    "-B",
+                    str(source),
+                ],
+                cwd=directory,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+        self.assertEqual(
+            result.returncode,
+            0,
+            result.stderr,
+        )
+
+        output_lines = result.stdout.splitlines()
+
+        self.assertEqual(
+            len(output_lines),
+            9,
+        )
+
+        rows = [
+            literal_eval(line)
+            for line in output_lines[:-2]
+        ]
+
+        self.assertEqual(
+            output_lines[-2],
+            "MSE общей средней: 1.5625",
+        )
+
+        self.assertEqual(
+            output_lines[-1],
+            "MSE по фильму: 1.640625",
+        )
+
+        self.assertEqual(
+            rows[0],
+            {
+                "train_rating_count": 2,
+                "train_high_rating_count": 1,
+                "global_high_rating_probability": 0.5,
+            },
+        )
+
+        report = {
+            row["group"]: (
+                row["rating_count"],
+                row["global_brier"],
+                row["movie_brier"],
+            )
+            for row in rows
+            if isinstance(row, dict) and "global_brier" in row
+        }
+
+        self.assertEqual(
+            report,
+            {
+                "all": (4, 0.25, 0.5625),
+                "known": (3, 0.25, 0.666666667),
+                "new": (1, 0.25, 0.25),
+            },
+        )
