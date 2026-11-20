@@ -3,6 +3,7 @@ from math import (
 )
 from typing import Optional
 
+from movie_assistant.datasets.data import RATING_THRESHOLD
 from movie_assistant.datasets.rating_stats import (
     RatingsBase,
     get_rating_stats,
@@ -163,6 +164,20 @@ def report_rating_mse_by_movie_group(
     return report
 
 
+def calc_brier_error_sum(
+        movie_stats: StatsByMovie,
+        predicted_probability: float
+) -> float:
+
+    high_count = movie_stats["movie_high_ratings_count"]
+    low_count = movie_stats["movie_ratings_count"] - high_count
+
+    return (
+        high_count * (1 - predicted_probability) ** 2
+        + low_count * predicted_probability**2
+    )
+
+
 def calc_rating_error_sum(
         movie_stats: StatsByMovie,
         predicted_rating: float
@@ -175,3 +190,71 @@ def calc_rating_error_sum(
     )
 
     return max(0.0, squared_diffs)
+
+
+def compute_brier_score(
+        test_ratings_base: RatingsBase,
+        predicted_probability: float,
+        rating_threshold: float = RATING_THRESHOLD,
+        *,
+        movie_probabilities: Optional[dict[int, float]] = None
+) -> Optional[float]:
+
+    if not test_ratings_base:
+        return None
+
+    probabilities = movie_probabilities or {}
+
+    if isinstance(test_ratings_base, dict):
+        ratings_count = 0
+        squared_diffs = 0.0
+
+        for movie_id, movie_stats in test_ratings_base.items():
+            probability = probabilities.get(
+                movie_id,
+                predicted_probability,
+            )
+
+            ratings = movie_stats.get("movie_ratings_arr")
+
+            if isinstance(ratings, list):
+                for rating in ratings:
+                    squared_diffs += (
+                        probability - int(rating >= rating_threshold)
+                    ) ** 2
+
+                    ratings_count += 1
+            else:
+                if (
+                    movie_stats.get(
+                        "rating_threshold",
+                        RATING_THRESHOLD,
+                    )
+                    != rating_threshold
+                ):
+                    raise ValueError(
+                        "Для другого порога нужно пересчитать статистику по оценкам"
+                    )
+
+                squared_diffs += calc_brier_error_sum(
+                    movie_stats,
+                    probability,
+                )
+
+                ratings_count += movie_stats["movie_ratings_count"]
+
+        return squared_diffs / ratings_count if ratings_count else None
+
+    squared_diffs = 0.0
+
+    for row in test_ratings_base:
+        probability = probabilities.get(
+            row["movie_id"],
+            predicted_probability,
+        )
+
+        squared_diffs += (
+            probability - int(row["rating"] >= rating_threshold)
+        ) ** 2
+
+    return squared_diffs / len(test_ratings_base)
