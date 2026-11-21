@@ -14,6 +14,7 @@
 
 ```sh
 uv run --locked python main.py
+uv run --locked python -m scripts.compare_smoothing
 ```
 
 ## Проверки
