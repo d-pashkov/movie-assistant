@@ -2,14 +2,9 @@
 
 from pathlib import Path
 
-from movie_assistant.datasets.rating_stats import (
-    add_validation_stats,
-    calc_stats_by_period,
-)
-from movie_assistant.models.baselines import (
-    test,
-    train,
-    validate,
+from movie_assistant.models.baselines import test
+from movie_assistant.evaluation.rating_experiment import (
+    prepare_rating_experiment,
 )
 from movie_assistant.schemas import RatingBrierReportRow
 
@@ -19,55 +14,37 @@ def compare_smoothing(
         batch_size: int = 262_144
 ) -> tuple[RatingBrierReportRow, RatingBrierReportRow]:
 
-    train_stats, validation_stats, test_stats = calc_stats_by_period(
+    prepared = prepare_rating_experiment(
         path,
         batch_size,
     )
 
-    if not train_stats or not validation_stats:
+    best_m = prepared.selection["best_m"]
+
+    if best_m is None:
         raise ValueError(
             "Для сравнения сглаживания нужны обучение и валидация"
         )
 
-    counts, global_p = train(train_stats)
-
-    best_m, _ = validate(
-        validation_stats,
-        counts,
-        global_p,
-    )
-
-    add_validation_stats(
-        train_stats,
-        validation_stats,
-    )
-
-    counts, global_p = train(train_stats)
-
-    overall = test(
-        test_stats,
-        counts,
-        global_p,
-        best_m,
-    )[0]
-
     rare = {
         movie_id: stats
-        for movie_id, stats in test_stats.items()
-        if movie_id in counts
-        and 1 <= counts[movie_id].movie_ratings_count <= 5
+        for movie_id, stats in prepared.test_stats.items()
+        if movie_id in prepared.counts
+        and 1 <= prepared.counts[movie_id].movie_ratings_count <= 5
     }
+
+    global_p = prepared.training["global_high_rating_probability"]
 
     group = test(
         rare,
-        counts,
+        prepared.counts,
         global_p,
         best_m,
     )[0]
 
     group["group"] = "1–5"
 
-    return overall, group
+    return prepared.brier[0], group
 
 
 if __name__ == "__main__":
