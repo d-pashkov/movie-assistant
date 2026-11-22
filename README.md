@@ -15,6 +15,7 @@
 ```sh
 uv run --locked python main.py
 uv run --locked python -m scripts.compare_smoothing
+uv run --locked python -m scripts.rating_diagnostics
 ```
 
 ## Проверки
