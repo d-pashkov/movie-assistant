@@ -19,6 +19,16 @@ class MovieRatings(TypedDict):
     timestamp: int
 
 
+class RatingsWithUserId(MovieRatings):
+    user_id: int
+
+
+class UserRatings(TypedDict):
+    ratings: list[RatingsWithUserId]
+    rated_movie_ids: set[int]
+    high_rated_movie_ids: set[int]
+
+
 class StatsByMovie(TypedDict):
     movie_ratings_count: int
     movie_high_ratings_count: int

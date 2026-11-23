@@ -75,7 +75,8 @@ def read_ratings_base(
 
 def read_ratings_batches(
         path: str,
-        batch_size: int
+        batch_size: int,
+        include_user_id: bool = False
 ) -> Iterator[pd.DataFrame]:
 
     columns: dict[Hashable, str] = {
@@ -83,6 +84,9 @@ def read_ratings_batches(
         "rating": "float64",
         "timestamp": "int64",
     }
+
+    if include_user_id:
+        columns["userId"] = "int64"
 
     with pd.read_csv(
         path,
