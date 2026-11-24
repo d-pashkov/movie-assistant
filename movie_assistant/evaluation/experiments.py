@@ -1,3 +1,5 @@
+from collections import defaultdict
+from collections.abc import Iterable
 from math import fsum
 from typing import cast
 
@@ -15,6 +17,7 @@ from movie_assistant.schemas import (
     RecommendationData,
     RecommendationExperiment,
     UserRecommendationResult,
+    KnnIndex,
 )
 from movie_assistant.datasets.data import (
     read_ratings_batches,
@@ -61,11 +64,41 @@ def run_rating_experiment(
     }
 
 
+def _as_set_groups(
+        groups: dict[int, set[int]]
+) -> defaultdict[int, set[int]]:
+
+    if isinstance(groups, defaultdict) and groups.default_factory is set:
+        return groups
+
+    return defaultdict(
+        set,
+        groups,
+    )
+
+
+def update_knn_index(
+        index: KnnIndex,
+        pairs: Iterable[tuple[int, int]]
+) -> None:
+
+    users_by_movie = _as_set_groups(index["users_by_movie"])
+    movies_by_user = _as_set_groups(index["movies_by_user"])
+
+    index["users_by_movie"] = users_by_movie
+    index["movies_by_user"] = movies_by_user
+
+    for user_id, movie_id in pairs:
+        users_by_movie[movie_id].add(user_id)
+        movies_by_user[user_id].add(movie_id)
+
+
 def prepare_recommendation_data(
         path: str,
         user_ids: set[int],
         batch_size: int = 262_144,
         *,
+        index: KnnIndex | None = None,
         history_end: int = VALIDATION_START,
         evaluation_end: int = TEST_START
 ) -> RecommendationData:
@@ -74,6 +107,12 @@ def prepare_recommendation_data(
         raise ValueError(
             "Конец истории должен быть раньше конца периода оценки"
         )
+
+    if (
+        index is not None and
+        (index["users_by_movie"] or index["movies_by_user"])
+    ):
+        raise ValueError("Для нового периода нужен пустой индекс")
 
     movie_popularity: dict[int, int] = {}
     user_ids_list = list(user_ids)
@@ -102,6 +141,19 @@ def prepare_recommendation_data(
         user_ids_mask = ratings_df["userId"].isin(user_ids_list)
 
         high_rating_mask = ratings_df["rating"] >= RATING_THRESHOLD
+
+        if index is not None:
+            high_rated_rows = ratings_df.loc[
+                train_mask & high_rating_mask, ["userId", "movieId"]
+            ]
+
+            update_knn_index(
+                index,
+                high_rated_rows.itertuples(
+                    index=False,
+                    name=None,
+                ),
+            )
 
         batch_popularity = ratings_df.loc[train_mask, "movieId"].value_counts(
             sort=False

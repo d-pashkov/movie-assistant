@@ -114,3 +114,8 @@ class RecommendationExperiment(TypedDict):
     total_hits_count: int
     mean_recall: Optional[float]
     mean_ndcg: Optional[float]
+
+
+class KnnIndex(TypedDict):
+    users_by_movie: dict[int, set[int]]
+    movies_by_user: dict[int, set[int]]
