@@ -90,3 +90,27 @@ class RatingExperiment(TypedDict):
     selection: ValidationSummary
     brier: list[RatingBrierReportRow]
     mse: list[RatingMseReportRow]
+
+
+class UserRecommendationResult(TypedDict):
+    recommendations: list[int]
+    targets_count: int
+    hits_count: int
+    recall: Optional[float]
+    ndcg: Optional[float]
+
+
+class RecommendationData(NamedTuple):
+    movie_popularity: dict[int, int]
+    rated_movies_by_user: dict[int, set[int]]
+    future_high_rated_movies_by_user: dict[int, set[int]]
+
+
+class RecommendationExperiment(TypedDict):
+    users: dict[int, UserRecommendationResult]
+    evaluated_users_count: int
+    total_targets_before_filtering: int
+    total_targets_count: int
+    total_hits_count: int
+    mean_recall: Optional[float]
+    mean_ndcg: Optional[float]

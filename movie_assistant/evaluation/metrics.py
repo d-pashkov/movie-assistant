@@ -1,5 +1,6 @@
 from math import (
     fsum,
+    log2,
 )
 from typing import Optional
 
@@ -258,3 +259,67 @@ def compute_brier_score(
         ) ** 2
 
     return squared_diffs / len(test_ratings_base)
+
+
+def compute_recall_k(
+        hits_count: int,
+        targets_count: int
+) -> Optional[float]:
+
+    return hits_count / targets_count if targets_count != 0.0 else None
+
+
+def compute_hits_k(
+        recommendations: list[int],
+        targets: set[int]
+) -> int:
+
+    hit_counter = 0
+
+    for rec in recommendations:
+        if rec in targets:
+            hit_counter += 1
+
+    return hit_counter
+
+
+def compute_dcg_k(
+        recommendations: list[int],
+        targets: set[int]
+) -> float:
+
+    DCG = 0.0
+
+    for i, rec in enumerate(recommendations):
+        if rec in targets:
+            DCG += 1 / log2(i + 2)
+
+    return DCG
+
+
+def compute_ndcg_k(
+        recommendations: list[int],
+        targets: set[int],
+        K: int
+) -> Optional[float]:
+
+    if K <= 0 or len(recommendations) > K:
+        raise ValueError("Для NDCG нужна выдача длиной до положительного K")
+
+    if not targets:
+        return None
+
+    min_len = min(len(targets), K)
+
+    idcg = 0.0
+
+    for i in range(min_len):
+        idcg += 1 / log2(i + 2)
+
+    return (
+        compute_dcg_k(
+            recommendations,
+            targets,
+        )
+        / idcg
+    )
