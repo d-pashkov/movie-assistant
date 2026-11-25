@@ -4,13 +4,22 @@ from io import (
     BytesIO,
     StringIO,
 )
+from math import log2
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 from zipfile import ZipFile
 
+from movie_assistant.evaluation.experiments import (
+    run_rating_experiment,
+    run_recommendation_experiment,
+)
 from scripts import download_data as loader
+from scripts.demo import (
+    SAMPLE,
+    show_knn_example,
+)
 
 
 class SetupTests(TestCase):
@@ -246,4 +255,88 @@ class SetupTests(TestCase):
         self.assertEqual(
             list(self.data.iterdir()),
             [],
+        )
+
+    def test_personal_demo(self):
+
+        output = StringIO()
+
+        with redirect_stdout(output):
+            show_knn_example()
+
+        text = output.getvalue()
+
+        self.assertIn(
+            "Популярность [50, 70, 40, 60], kNN [40, 50, 60, 70]",
+            text,
+        )
+
+        self.assertIn(
+            "Лидер 40 получил 1.115355",
+            text,
+        )
+
+        self.assertIn(
+            "Добор: [70]",
+            text,
+        )
+
+        self.assertIn(
+            "Добор: [20, 10, 30, 50]",
+            text,
+        )
+
+        self.assertIn(
+            "Нет доступных целей",
+            text,
+        )
+
+    def test_demo_results(self):
+
+        report = run_rating_experiment(str(SAMPLE))
+
+        self.assertEqual(
+            report["selection"]["best_m"],
+            100,
+        )
+
+        # после валидации высоких оценок 6 из 8, а у фильма 40 оценок ещё нет
+        expected = (
+            (1 - 78 / 103) ** 2 + (76 / 102) ** 2 + (1 - 0.75) ** 2
+        ) / 3
+
+        brier = report["brier"][0]["smoothed_brier"]
+
+        if brier is None:
+            self.fail("Для трёх тестовых оценок Brier должен быть определён")
+
+        self.assertAlmostEqual(
+            brier,
+            expected,
+        )
+
+        ranking = run_recommendation_experiment(
+            str(SAMPLE),
+            user_ids={1, 2, 3},
+            K=2,
+        )
+
+        self.assertEqual(
+            ranking["users"][1]["recommendations"],
+            [30, 20],
+        )
+
+        self.assertEqual(
+            ranking["mean_recall"],
+            1.0,
+        )
+
+        ndcg = ranking["mean_ndcg"]
+
+        if ndcg is None:
+            self.fail("У пользователей демо есть релевантные фильмы")
+
+        self.assertAlmostEqual(
+            ndcg,
+            (2 + 1 / log2(3)) / 3,
         )

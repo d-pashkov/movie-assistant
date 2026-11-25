@@ -119,3 +119,21 @@ class RecommendationExperiment(TypedDict):
 class KnnIndex(TypedDict):
     users_by_movie: dict[int, set[int]]
     movies_by_user: dict[int, set[int]]
+
+
+class CandidateScore(TypedDict):
+    contributions: dict[int, float]
+    score: float
+
+
+class KnnDetails(TypedDict):
+    rated_count: int
+    liked_count: int
+    candidates_count: int
+    personal_count: int
+    leaders: dict[int, CandidateScore]
+
+
+class KnnExperiment(TypedDict):
+    report: RecommendationExperiment
+    details: dict[int, KnnDetails]

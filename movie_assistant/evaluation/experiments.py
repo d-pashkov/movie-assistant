@@ -18,6 +18,8 @@ from movie_assistant.schemas import (
     RecommendationExperiment,
     UserRecommendationResult,
     KnnIndex,
+    KnnDetails,
+    KnnExperiment,
 )
 from movie_assistant.datasets.data import (
     read_ratings_batches,
@@ -28,6 +30,8 @@ from movie_assistant.datasets.data import (
 from movie_assistant.models.recommendations import (
     sort_movies_by_ratings_count,
     generate_top_K_recommendations,
+    score_profile,
+    build_knn_recommendations,
 )
 
 
@@ -334,3 +338,101 @@ def run_recommendation_experiment(
         movie_popularity=movie_popularity,
         K=K,
     )
+
+
+def run_knn_experiment(
+        path: str,
+        user_ids: set[int],
+        k: int,
+        K: int,
+        batch_size: int = 262_144,
+        *,
+        history_end: int = VALIDATION_START,
+        evaluation_end: int = TEST_START
+) -> KnnExperiment:
+
+    if k <= 0 or K <= 0:
+        raise ValueError("k и K должны быть положительными")
+
+    if not user_ids:
+        return {
+            "report": evaluate_recommendations(
+                recommendations_by_user={},
+                rated_movies_by_user={},
+                validation_high_rated_movies_by_user={},
+                movie_popularity={},
+                K=K,
+            ),
+            "details": {},
+        }
+
+    index: KnnIndex = {
+        "users_by_movie": {},
+        "movies_by_user": {},
+    }
+
+    (
+        movie_popularity,
+        rated_movies_by_user,
+        future_likes_by_user,
+    ) = prepare_recommendation_data(
+        path,
+        user_ids,
+        batch_size,
+        index=index,
+        history_end=history_end,
+        evaluation_end=evaluation_end,
+    )
+
+    sorted_movies = sort_movies_by_ratings_count(movie_popularity)
+
+    recommendations_by_user: dict[int, list[int]] = {}
+    details: dict[int, KnnDetails] = {}
+
+    for user_id in user_ids:
+        rated_movie_ids = rated_movies_by_user[user_id]
+        high_rated_movie_ids = index["movies_by_user"].get(user_id, set())
+
+        candidate_scores = score_profile(
+            high_rated_movie_ids,
+            rated_movie_ids,
+            index,
+            k,
+        )
+
+        recommendations, personal_recommendations_count = (
+            build_knn_recommendations(
+                candidate_scores,
+                rated_movie_ids,
+                sorted_movies,
+                K,
+            )
+        )
+
+        recommendations_by_user[user_id] = recommendations
+
+        details[user_id] = {
+            "rated_count": len(rated_movie_ids),
+            "liked_count": len(high_rated_movie_ids),
+            "candidates_count": len(candidate_scores),
+            "personal_count": personal_recommendations_count,
+            "leaders": {
+                movie_id: candidate_scores[movie_id]
+                for movie_id in recommendations[
+                    :personal_recommendations_count
+                ]
+            },
+        }
+
+    report = evaluate_recommendations(
+        recommendations_by_user=recommendations_by_user,
+        rated_movies_by_user=rated_movies_by_user,
+        validation_high_rated_movies_by_user=future_likes_by_user,
+        movie_popularity=movie_popularity,
+        K=K,
+    )
+
+    return {
+        "report": report,
+        "details": details,
+    }

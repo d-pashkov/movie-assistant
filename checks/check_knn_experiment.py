@@ -9,6 +9,8 @@ from movie_assistant.evaluation.experiments import (
     update_knn_index,
     prepare_recommendation_data,
     evaluate_recommendations,
+    run_recommendation_experiment,
+    run_knn_experiment,
 )
 from movie_assistant.models.recommendations import find_movie_k_neighbors
 from movie_assistant.schemas import KnnIndex
@@ -171,6 +173,226 @@ class KnnExperimentTests(TestCase):
                         15,
                     )
 
+    def test_custom_boundaries_and_column_order(self):
+
+        Path(self.path).write_text(
+            "movieId,timestamp,userId,rating\n"
+            "10,99,7,4.0\n20,100,7,4.0\n30,199,7,5.0\n40,200,7,5.0\n"
+            "20,99,3,5.0\n10,98,3,5.0\n",
+            encoding="utf-8",
+        )
+
+        result = run_knn_experiment(
+            self.path,
+            user_ids={7},
+            k=2,
+            K=4,
+            batch_size=1,
+            history_end=100,
+            evaluation_end=200,
+        )
+
+        self.assertEqual(
+            result["details"][7]["liked_count"],
+            1,
+        )
+
+        self.assertEqual(
+            result["report"]["total_targets_before_filtering"],
+            2,
+        )
+
+        self.assertEqual(
+            result["report"]["total_targets_count"],
+            1,
+        )
+
+        self.assertEqual(
+            result["report"]["users"][7]["recommendations"],
+            [20],
+        )
+
+        self.assertEqual(
+            result["report"]["mean_recall"],
+            1.0,
+        )
+
+    def test_recommendations_and_leaders(self):
+
+        result = run_knn_experiment(
+            self.path,
+            user_ids={7, 9},
+            k=2,
+            K=4,
+            batch_size=2,
+        )
+
+        report = result["report"]
+
+        self.assertEqual(
+            report["users"][7]["recommendations"],
+            [40, 50, 60, 70],
+        )
+
+        self.assertEqual(
+            report["users"][9]["recommendations"],
+            [20, 10, 30, 50],
+        )
+
+        self.assertEqual(
+            report["evaluated_users_count"],
+            1,
+        )
+
+        self.assertEqual(
+            report["mean_recall"],
+            1.0,
+        )
+
+        self.assertEqual(
+            report["mean_ndcg"],
+            0.5,
+        )
+
+        self.assertIsNone(report["users"][9]["recall"])
+
+        self.assertEqual(
+            result["details"][9]["leaders"],
+            {},
+        )
+
+        details = result["details"][7]
+
+        self.assertEqual(
+            details["rated_count"],
+            3,
+        )
+
+        self.assertEqual(
+            details["liked_count"],
+            2,
+        )
+
+        self.assertEqual(
+            details["candidates_count"],
+            3,
+        )
+
+        self.assertEqual(
+            details["personal_count"],
+            3,
+        )
+
+        self.assertEqual(
+            list(details["leaders"]),
+            [40, 50, 60],
+        )
+
+        leader = details["leaders"][40]
+
+        self.assertEqual(
+            leader["contributions"],
+            {
+                10: 1 / sqrt(6),
+                20: 2 / sqrt(8),
+            },
+        )
+
+        self.assertAlmostEqual(
+            leader["score"],
+            1 / sqrt(6) + 2 / sqrt(8),
+        )
+
+    def test_future_changes_only_metrics(self):
+
+        original = run_knn_experiment(
+            self.path,
+            user_ids={7},
+            k=2,
+            K=2,
+            batch_size=1,
+        )
+
+        rows = RATINGS.replace(
+            "7,60,5.0",
+            "7,40,5.0",
+        ).splitlines()
+
+        Path(self.path).write_text(
+            "\n".join(
+                [
+                    rows[0],
+                    *reversed(rows[1:]),
+                ]
+            ),
+            encoding="utf-8",
+        )
+
+        changed = run_knn_experiment(
+            self.path,
+            user_ids={7},
+            k=2,
+            K=2,
+            batch_size=22,
+        )
+
+        self.assertEqual(
+            original["details"],
+            changed["details"],
+        )
+
+        for result in (original, changed):
+            self.assertEqual(
+                result["report"]["users"][7]["recommendations"],
+                [40, 50],
+            )
+
+        self.assertEqual(
+            original["report"]["mean_recall"],
+            0.0,
+        )
+
+        self.assertEqual(
+            changed["report"]["mean_recall"],
+            1.0,
+        )
+
+    def test_empty_group_and_no_targets(self):
+
+        with patch.object(
+            experiments,
+            "read_ratings_batches",
+        ) as read:
+            run_knn_experiment(
+                self.path,
+                user_ids=set(),
+                k=2,
+                K=4,
+            )
+
+            read.assert_not_called()
+
+        for user_ids in (set(), {9}):
+            result = run_knn_experiment(
+                self.path,
+                user_ids,
+                k=2,
+                K=4,
+            )
+
+            self.assertEqual(
+                set(result["details"]),
+                user_ids,
+            )
+
+            self.assertEqual(
+                set(result["report"]["users"]),
+                user_ids,
+            )
+
+            self.assertIsNone(result["report"]["mean_recall"])
+            self.assertIsNone(result["report"]["mean_ndcg"])
+
     def test_common_evaluation(self):
 
         future = {
@@ -229,6 +451,53 @@ class KnnExperimentTests(TestCase):
             0.5,
         )
 
+    def test_one_read_and_sort(self):
+
+        with (
+            patch.object(
+                experiments,
+                "read_ratings_batches",
+                wraps=experiments.read_ratings_batches,
+            ) as read,
+            patch.object(
+                experiments,
+                "sort_movies_by_ratings_count",
+                wraps=experiments.sort_movies_by_ratings_count,
+            ) as sort,
+            patch.object(
+                experiments,
+                "evaluate_recommendations",
+                wraps=evaluate_recommendations,
+            ) as evaluate,
+        ):
+            run_knn_experiment(
+                self.path,
+                user_ids={7, 9},
+                k=2,
+                K=4,
+                batch_size=2,
+            )
+
+            read.assert_called_once()
+            sort.assert_called_once()
+
+            baseline = run_recommendation_experiment(
+                self.path,
+                user_ids={7, 9},
+                K=4,
+                batch_size=2,
+            )
+
+            self.assertEqual(
+                evaluate.call_count,
+                2,
+            )
+
+            self.assertEqual(
+                baseline["users"][7]["recommendations"],
+                [50, 70, 40, 60],
+            )
+
     def test_reject_index_from_another_period(self):
 
         index: KnnIndex = {
@@ -259,6 +528,26 @@ class KnnExperimentTests(TestCase):
                     },
                     K=2,
                 )
+
+    def test_invalid_parameters(self):
+
+        with self.assertRaises(ValueError):
+            run_knn_experiment(
+                self.path,
+                user_ids={7},
+                k=2,
+                K=4,
+                history_end=100,
+                evaluation_end=100,
+            )
+
+        with self.assertRaises(ValueError):
+            run_knn_experiment(
+                self.path,
+                user_ids={7},
+                k=2,
+                K=0,
+            )
 
     def test_neighbors_exclude_seen_movies_and_break_ties_by_id(self):
 
