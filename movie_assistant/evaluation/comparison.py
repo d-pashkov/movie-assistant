@@ -201,6 +201,12 @@ def compare_period(
         for user_id in user_ids
     }
 
+    neighbors_by_user = recommendations.collect_neighbors_by_user(
+        index,
+        rated_movies_by_user,
+        max(k_values),
+    )
+
     def evaluate_model(
             recommendations_by_user: dict[int, list[int]],
             personal_counts_by_user: dict[int, int]
@@ -245,11 +251,10 @@ def compare_period(
         personal_counts_by_user: dict[int, int] = {}
 
         for user_id in user_ids:
-            candidate_scores = recommendations.score_profile(
-                index["movies_by_user"].get(user_id, set()),
-                rated_movies_by_user[user_id],
-                index,
+            candidate_scores = recommendations.score_neighbors(
+                neighbors_by_user[user_id],
                 k,
+                include_contributions=False,
             )
 
             (

@@ -2,11 +2,15 @@ import heapq
 
 from collections import (
     Counter,
+    defaultdict,
 )
+from collections.abc import Iterable
+from itertools import islice
 from math import sqrt
 from movie_assistant.schemas import (
     KnnIndex,
     CandidateScore,
+    NeighborsByMovie,
 )
 
 
@@ -84,6 +88,39 @@ def find_movie_k_neighbors(
     return movie_k_neighbors
 
 
+def score_neighbors(
+        neighbors_by_movie: NeighborsByMovie,
+        k: int,
+        *,
+        include_contributions: bool = True
+) -> dict[int, CandidateScore]:
+
+    candidate_scores: dict[int, CandidateScore] = {}
+
+    if k <= 0:
+        raise ValueError("k должно быть положительным")
+
+    for movie_id in sorted(neighbors_by_movie):
+        for candidate_id, similarity in islice(
+            neighbors_by_movie[movie_id],
+            k,
+        ):
+            if candidate_id not in candidate_scores:
+                candidate_scores[candidate_id] = {
+                    "contributions": {},
+                    "score": 0.0,
+                }
+
+            candidate_score = candidate_scores[candidate_id]
+
+            if include_contributions:
+                candidate_score["contributions"][movie_id] = similarity
+
+            candidate_score["score"] += similarity
+
+    return candidate_scores
+
+
 def score_profile(
         high_rated_movie_ids: set[int],
         rated_movie_ids: set[int],
@@ -91,29 +128,89 @@ def score_profile(
         k: int
 ) -> dict[int, CandidateScore]:
 
-    candidate_scores: dict[int, CandidateScore] = {}
+    neighbors_by_movie: NeighborsByMovie = {}
 
-    for movie_id in sorted(high_rated_movie_ids):
-        neighbors = find_movie_k_neighbors(
+    for movie_id in high_rated_movie_ids:
+        movie_k_neighbors = find_movie_k_neighbors(
             movie_id,
             index,
             rated_movie_ids,
             k,
         )
 
-        for candidate_id, similarity in neighbors:
-            candidate = candidate_scores.setdefault(
-                candidate_id,
-                {
-                    "score": 0.0,
-                    "contributions": {},
-                },
-            )
+        neighbors_by_movie[movie_id] = movie_k_neighbors
 
-            candidate["contributions"][movie_id] = similarity
-            candidate["score"] += similarity
+    score_profile = score_neighbors(
+        neighbors_by_movie,
+        k,
+    )
 
-    return candidate_scores
+    return score_profile
+
+
+def group_requested_users_by_movie(
+        index: KnnIndex,
+        user_ids: Iterable[int]
+) -> dict[int, set[int]]:
+
+    requested_users_by_movie: dict[int, set[int]] = defaultdict(set)
+    movies_by_user = index["movies_by_user"]
+
+    for user_id in user_ids:
+        for movie_id in movies_by_user.get(user_id, ()):
+            requested_users_by_movie[movie_id].add(user_id)
+
+    return requested_users_by_movie
+
+
+def collect_neighbors_by_user(
+        index: KnnIndex,
+        rated_movies_by_user: dict[int, set[int]],
+        max_k: int
+) -> dict[int, NeighborsByMovie]:
+
+    if max_k <= 0:
+        raise ValueError("max_k должно быть положительным")
+
+    neighbors_by_user: dict[int, NeighborsByMovie] = {
+        user_id: {}
+        for user_id in rated_movies_by_user
+    }
+
+    requested_users_by_movie = group_requested_users_by_movie(
+        index,
+        rated_movies_by_user.keys(),
+    )
+
+    for movie_id, user_ids in requested_users_by_movie.items():
+        max_rated_count = max(
+            len(rated_movies_by_user[user_id])
+            for user_id in user_ids
+        )
+
+        movie_neighbors = find_movie_k_neighbors(
+            movie_id,
+            index,
+            set(),
+            max_k + max_rated_count,
+        )
+
+        for user_id in user_ids:
+            rated_movie_ids = rated_movies_by_user[user_id]
+            user_neighbors: list[tuple[int, float]] = []
+
+            for neighbor in movie_neighbors:
+                if neighbor[0] in rated_movie_ids:
+                    continue
+
+                user_neighbors.append(neighbor)
+
+                if len(user_neighbors) == max_k:
+                    break
+
+            neighbors_by_user[user_id][movie_id] = user_neighbors
+
+    return neighbors_by_user
 
 
 def build_knn_recommendations(

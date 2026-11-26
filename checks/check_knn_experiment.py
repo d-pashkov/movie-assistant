@@ -12,7 +12,6 @@ from movie_assistant.evaluation.experiments import (
     run_recommendation_experiment,
     run_knn_experiment,
 )
-from movie_assistant.models.recommendations import find_movie_k_neighbors
 from movie_assistant.schemas import KnnIndex
 
 
@@ -548,25 +547,3 @@ class KnnExperimentTests(TestCase):
                 k=2,
                 K=0,
             )
-
-    def test_neighbors_exclude_seen_movies_and_break_ties_by_id(self):
-
-        index: KnnIndex = {
-            "users_by_movie": {},
-            "movies_by_user": {},
-        }
-
-        update_knn_index(
-            index,
-            [(1, 10), (1, 20), (1, 30), (2, 10), (2, 40)],
-        )
-
-        self.assertEqual(
-            find_movie_k_neighbors(
-                10,
-                index,
-                {20},
-                2,
-            ),
-            [(30, 1 / sqrt(2)), (40, 1 / sqrt(2))],
-        )

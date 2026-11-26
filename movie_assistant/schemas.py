@@ -126,6 +126,9 @@ class CandidateScore(TypedDict):
     score: float
 
 
+NeighborsByMovie = dict[int, list[tuple[int, float]]]
+
+
 class KnnDetails(TypedDict):
     rated_count: int
     liked_count: int
