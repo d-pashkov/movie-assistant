@@ -137,3 +137,31 @@ class KnnDetails(TypedDict):
 class KnnExperiment(TypedDict):
     report: RecommendationExperiment
     details: dict[int, KnnDetails]
+
+
+class GroupMetrics(TypedDict):
+    users_count: int
+    evaluated_users_count: int
+    total_hits_count: int
+    mean_recall: float | None
+    mean_ndcg: float | None
+    fill_rate: float | None
+    personal_rate: float | None
+
+
+class ModelResult(TypedDict):
+    report: RecommendationExperiment
+    groups: dict[str, GroupMetrics]
+
+
+class PeriodComparison(TypedDict):
+    popularity: ModelResult
+    knn_by_k: dict[int, ModelResult]
+
+
+class PeriodSummary(TypedDict):
+    targets_before_filtering: int
+    targets_count: int
+    models: dict[str, dict[str, GroupMetrics]]
+    users_with_hits: dict[str, int]
+    ndcg_changes: dict[str, dict[str, int]]
