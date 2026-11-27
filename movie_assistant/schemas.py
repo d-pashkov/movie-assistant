@@ -168,3 +168,14 @@ class PeriodSummary(TypedDict):
     models: dict[str, dict[str, GroupMetrics]]
     users_with_hits: dict[str, int]
     ndcg_changes: dict[str, dict[str, int]]
+
+
+class MetricDifference(TypedDict):
+    mean_difference: float
+    interval_95: list[float] | None
+
+
+class PairedIntervals(TypedDict):
+    users_count: int
+    ndcg: MetricDifference | None
+    recall: MetricDifference | None

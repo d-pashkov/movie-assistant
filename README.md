@@ -23,6 +23,8 @@ uv run --locked python main.py
 uv run --locked python -m scripts.compare_smoothing
 uv run --locked python -m scripts.rating_diagnostics
 uv run --locked python -m scripts.compare_knn
+uv run --locked python -m scripts.compare_short_history
+uv run --locked python -m scripts.profile_knn --users 50
 ```
 
 ## Проверки
