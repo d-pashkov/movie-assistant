@@ -1,6 +1,7 @@
 from collections.abc import Mapping
 from typing import (
     NamedTuple,
+    NewType,
     Optional,
     TypedDict,
 )
@@ -179,3 +180,24 @@ class PairedIntervals(TypedDict):
     users_count: int
     ndcg: MetricDifference | None
     recall: MetricDifference | None
+
+
+MovieLensId = NewType(
+    "MovieLensId",
+    int,
+)
+
+TmdbId = NewType(
+    "TmdbId",
+    int,
+)
+
+
+class MovieLink(NamedTuple):
+    movie_id: MovieLensId
+    tmdb_id: TmdbId | None
+
+
+class MovieIdIndex(NamedTuple):
+    movie_id_by_tmdb_id: dict[TmdbId, MovieLensId]
+    conflicting_tmdb_ids: set[TmdbId]
