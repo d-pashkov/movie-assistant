@@ -16,6 +16,8 @@ uv run --locked python -m scripts.demo
 
 Для расчётов на [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/) выполните `uv run --locked python -m scripts.download_data`. Загрузчик проверит контрольные суммы и поместит три CSV в `data/`. Если архив уже скачан, добавьте `--archive /путь/к/ml-32m.zip`.
 
+Для обновления локального каталога TMDB задайте переменную окружения `TMDB_TOKEN` и выполните `uv run --locked python -m movie_assistant.integrations.tmdb_catalog update`.
+
 ## Расчёты на MovieLens 32M
 
 ```sh
