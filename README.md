@@ -10,6 +10,7 @@
 
 ```sh
 uv run --locked python -m scripts.demo
+uv run --locked python -m scripts.embeddings_demo scores
 ```
 
 ## Данные
