@@ -30,6 +30,7 @@ uv run --locked python -m scripts.compare_short_history
 uv run --locked python -m scripts.profile_knn --users 50
 uv run --locked python -m scripts.validate_knn
 uv run --locked python -m scripts.content_demo scores
+uv run --locked python -m scripts.compare_hybrid
 ```
 
 ## Проверки
