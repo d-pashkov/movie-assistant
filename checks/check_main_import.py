@@ -9,6 +9,43 @@ from unittest import (
 
 
 class MainImportTests(TestCase):
+    def test_app_loads_examples_without_demos_or_experiments(self):
+
+        project_root = Path(__file__).resolve().parents[1]
+
+        script = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import app
+
+sys.argv = ["app.py", "--search", "Джуманджи"]
+app.main()
+for name in sys.modules:
+    if name.startswith(("scripts.", "movie_assistant.evaluation.")):
+        raise AssertionError(name)
+"""
+
+        with TemporaryDirectory() as empty_dir:
+            result = run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-c",
+                    script,
+                    str(project_root),
+                ],
+                cwd=empty_dir,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+        self.assertEqual(
+            result.returncode,
+            0,
+            result.stderr,
+        )
+
     def test_import_does_not_require_movie_data_files(self):
 
         project_root = Path(__file__).resolve().parents[1]

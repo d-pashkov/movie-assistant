@@ -1,10 +1,17 @@
 # Movie Assistant
 
-Персональные рекомендации на MovieLens 32M. Ищем похожие фильмы по пересечению аудиторий и дополняем короткие списки популярными фильмами.
+Приложение подбирает до пяти фильмов по предпочтениям зрителя и объясняет рекомендации. Ответ возвращается в формате JSON.
 
-## Установка
+## Запуск
 
-Из корня проекта выполните `uv sync --locked`. [uv](https://docs.astral.sh/uv/getting-started/installation/) установит Python 3.12 и зависимости.
+Для запуска на [учебном каталоге](examples/films.csv) выполните `uv sync --locked` из корня проекта. [uv](https://docs.astral.sh/uv/getting-started/installation/) установит Python 3.12 и зависимости.
+
+```sh
+uv run --locked python app.py --search Джуманджи
+uv run --locked python app.py --member '{"liked":[862,8844]}'
+```
+
+Поиск вернёт ID «Джуманджи» (`8844`). В `liked` передайте ID понравившихся фильмов.
 
 ## Примеры без MovieLens
 
