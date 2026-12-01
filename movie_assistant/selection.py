@@ -1,4 +1,4 @@
-"""подбор фильмов из общего каталога для одного зрителя"""
+"""подбор фильмов из общего каталога для одного зрителя или компании"""
 
 import csv
 from dataclasses import dataclass
@@ -23,10 +23,12 @@ from movie_assistant.models.embedding_recommendations import (
 )
 from movie_assistant.models.hybrid import (
     Ranking,
+    Rule,
     Scores,
     available_mean,
     blend,
     content_matrix,
+    group_scores,
     similarities,
 )
 from movie_assistant.schemas import (
@@ -110,42 +112,63 @@ class Library:
 
     def recommend(
             self,
-            member: dict
+            members: list[dict],
+            rule: Rule
     ) -> list[dict]:
 
-        check_member(
-            member,
-            self.movies,
-            self.genres,
+        if not isinstance(members, list) or not 1 <= len(members) <= 8:
+            raise ValueError("Добавьте от одного до восьми участников")
+
+        blocked: set[int] = set()
+        profiles = []
+        allowed_genres = self.genres
+
+        for member in members:
+            check_member(
+                member,
+                self.movies,
+                allowed_genres,
+            )
+
+            liked = set(member["liked"])
+            blocked.update(liked)
+            blocked.update(member["excluded"])
+
+            required, denied = (
+                set(member["genres"]),
+                set(member["blocked_genres"]),
+            )
+
+            low, high = member["min_year"], member["max_year"]
+
+            if required or denied or low or high:
+                for key, movie in self.movies.items():
+                    year = movie["year"]
+                    genres = movie["genres"]
+
+                    if (
+                        not required.issubset(genres) or
+                        not denied.isdisjoint(genres) or
+                        (denied and not genres) or
+                        (low and (year is None or year < low)) or
+                        (high and (year is None or year > high))
+                    ):
+                        blocked.add(key)
+
+            profiles.append(self.profile(liked))
+
+        means = [
+            (available_mean(left), available_mean(right))
+            for left, right, _ in profiles
+        ]
+
+        combined = group_scores(
+            [
+                profile[2]
+                for profile in profiles
+            ],
+            rule,
         )
-
-        liked = set(member["liked"])
-        blocked = liked.union(member["excluded"])
-
-        required, denied = (
-            set(member["genres"]),
-            set(member["blocked_genres"]),
-        )
-
-        low, high = member["min_year"], member["max_year"]
-
-        if required or denied or low or high:
-            for key, movie in self.movies.items():
-                year = movie["year"]
-                genres = movie["genres"]
-
-                if (
-                    not required.issubset(genres) or
-                    not denied.isdisjoint(genres) or
-                    (denied and not genres) or
-                    (low and (year is None or year < low)) or
-                    (high and (year is None or year > high))
-                ):
-                    blocked.add(key)
-
-        lexical, other, combined = self.profile(liked)
-        left = available_mean(lexical)
-        right = available_mean(other)
 
         top = self.catalog.top(
             combined,
@@ -156,40 +179,57 @@ class Library:
 
         for key in top:
             i = self.catalog.positions[key]
+            reasons = []
 
-            rows = [
-                self.catalog.positions[k]
-                for k in sorted(member["liked"])
-            ]
+            for member, (lexical, other, total), (left, right) in zip(
+                members,
+                profiles,
+                means,
+            ):
+                if not np.isfinite(total[i]):
+                    reasons.append(None)
+                    continue
 
-            profile = np.asarray(self.content[rows].sum(axis=0)).ravel()
-            terms = []
+                rows = [
+                    self.catalog.positions[k]
+                    for k in sorted(member["liked"])
+                ]
 
-            if np.isfinite(lexical[i]):
-                profile /= np.linalg.norm(profile)
-                vector = self.content.getrow(i)
+                profile = np.asarray(self.content[rows].sum(axis=0)).ravel()
+                terms = []
 
-                terms = sorted(
-                    [
-                        (self.features[j], float(profile[j] * value))
-                        for j, value in zip(
-                            vector.indices,
-                            vector.data,
-                        )
-                        if profile[j]
-                    ],
-                    key=lambda pair: (-pair[1], pair[0]),
-                )[:3]
+                if np.isfinite(lexical[i]):
+                    profile /= np.linalg.norm(profile)
+                    vector = self.content.getrow(i)
+
+                    terms = sorted(
+                        [
+                            (self.features[j], float(profile[j] * value))
+                            for j, value in zip(
+                                vector.indices,
+                                vector.data,
+                            )
+                            if profile[j]
+                        ],
+                        key=lambda pair: (-pair[1], pair[0]),
+                    )[:3]
+
+                reasons.append(
+                    {
+                        "score": float(total[i]),
+                        "content": finite(lexical[i]),
+                        "other": finite(other[i]),
+                        "content_fill": left if np.isnan(lexical[i]) else None,
+                        "other_fill": right if np.isnan(other[i]) else None,
+                        "matches": terms,
+                    }
+                )
 
             results.append(
                 {
                     **self.movies[key],
                     "score": finite(combined[i]),
-                    "content": finite(lexical[i]),
-                    "other": finite(other[i]),
-                    "content_fill": left if np.isnan(lexical[i]) else None,
-                    "other_fill": right if np.isnan(other[i]) else None,
-                    "matches": terms,
+                    "members": reasons,
                     "ratings": int(self.catalog.popularity[i]),
                 }
             )

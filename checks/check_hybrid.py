@@ -1,4 +1,5 @@
 import json
+from itertools import permutations
 from math import sqrt
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -20,6 +21,7 @@ from movie_assistant.models.hybrid import (
     Ranking,
     audience_matrix,
     blend,
+    group_scores,
     similarities,
 )
 from movie_assistant.datasets.snapshot import prepare_snapshot
@@ -125,6 +127,45 @@ class HybridTests(TestCase):
                     right,
                     weight,
                 )
+
+    def test_mean_and_maximin(self):
+
+        members = [
+            np.array([5.0, 4.0, np.nan]),
+            np.array([5.0, 4.0, 1.0]),
+            np.array([3.0, 4.0, np.nan]),
+        ]
+
+        for order in permutations(members):
+            np.testing.assert_allclose(
+                group_scores(
+                    list(order),
+                    "mean",
+                ),
+                [13 / 3, 4, 1],
+            )
+
+            np.testing.assert_equal(
+                group_scores(
+                    list(order),
+                    "maximin",
+                ),
+                [3, 4, 1],
+            )
+
+        np.testing.assert_equal(
+            group_scores(
+                [members[0]],
+                "mean",
+            ),
+            members[0],
+        )
+
+        with self.assertRaises(ValueError):
+            group_scores(
+                [],
+                "mean",
+            )
 
     @settings(
         max_examples=100,

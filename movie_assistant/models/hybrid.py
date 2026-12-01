@@ -1,6 +1,7 @@
 """порядок фильмов общий для обеих моделей, а NaN означает пропуск балла"""
 
 from dataclasses import dataclass
+from typing import Literal
 
 import numpy as np
 from numpy.typing import NDArray
@@ -9,6 +10,7 @@ from scipy.sparse import csr_matrix
 from movie_assistant.datasets.content_data import ContentIndex
 
 Scores = NDArray[np.float64]
+Rule = Literal["mean", "maximin"]
 
 
 def content_matrix(
@@ -139,6 +141,39 @@ def blend(
     result[~(np.isfinite(content) | np.isfinite(other))] = np.nan
 
     return result
+
+
+def group_scores(
+        members: list[Scores],
+        rule: Rule
+) -> Scores:
+
+    if not members or rule not in ("mean", "maximin"):
+        raise ValueError("Нужны участники и способ выбора")
+
+    if rule == "maximin":
+        return np.fmin.reduce(members)
+
+    # сортируем, чтобы порядок зрителей не влиял на округление суммы
+    values = np.sort(
+        np.stack(members),
+        axis=0,
+    )
+
+    count = np.isfinite(values).sum(axis=0)
+
+    return np.divide(
+        np.nansum(
+            values,
+            axis=0,
+        ),
+        count,
+        out=np.full(
+            count.shape,
+            np.nan,
+        ),
+        where=count > 0,
+    )
 
 
 @dataclass

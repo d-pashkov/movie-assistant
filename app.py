@@ -1,4 +1,4 @@
-"""поиск по названию и подбор до пяти фильмов для одного зрителя"""
+"""поиск по названию и подбор до пяти фильмов для зрителя или компании"""
 
 from argparse import (
     ArgumentParser,
@@ -77,11 +77,19 @@ def main() -> None:
     action.add_argument(
         "--member",
         type=parse_member,
+        action="append",
         metavar="JSON",
         help=(
-            "профиль зрителя. "
+            "профиль зрителя, повторите для каждого из 1–8 участников. "
             "Поля: liked, excluded, genres, blocked_genres, min_year, max_year"
         ),
+    )
+
+    parser.add_argument(
+        "--rule",
+        choices=("mean", "maximin"),
+        default="mean",
+        help="среднее (по умолчанию) или минимум личных баллов",
     )
 
     parser.add_argument(
@@ -110,7 +118,10 @@ def main() -> None:
                 args.search,
             )
         else:
-            result = library.recommend(args.member or parse_member("{}"))
+            result = library.recommend(
+                members=args.member or [parse_member("{}")],
+                rule=args.rule,
+            )
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
