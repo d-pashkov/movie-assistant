@@ -1,0 +1,265 @@
+"""проверка отбора и ранжирования без утечки будущих оценок"""
+
+import csv
+import tempfile
+import unittest
+from datetime import (
+    UTC,
+    datetime,
+)
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+
+from movie_assistant.datasets.ranking import (
+    Window,
+    build_window,
+    load_ratings,
+)
+
+
+YEAR_2020 = int(
+    datetime(
+        2020,
+        1,
+        1,
+        tzinfo=UTC,
+    ).timestamp()
+)
+
+YEAR_2021 = int(
+    datetime(
+        2021,
+        1,
+        1,
+        tzinfo=UTC,
+    ).timestamp()
+)
+
+
+class RankingChecks(unittest.TestCase):
+    def setUp(self) -> None:
+
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+
+        self.folder = Path(self.temp.name)
+        self.ratings_path = self.folder / "ratings.csv"
+        self.movies_path = self.folder / "movies.csv"
+        self.model_path = self.folder / "ranker.cbm"
+
+        self._write_movies()
+        self.original_rows = self._ratings()
+        self._write_ratings(self.original_rows)
+
+    def _write_movies(self) -> None:
+
+        with self.movies_path.open(
+            "w",
+            newline="",
+            encoding="utf-8",
+        ) as file:
+            writer = csv.writer(file)
+            writer.writerow(["movieId", "title", "genres"])
+
+            for movie_id in range(1, 16):
+                if movie_id <= 5:
+                    genres = "Drama"
+                elif movie_id <= 10:
+                    genres = "Comedy"
+                elif movie_id <= 14:
+                    genres = "Drama|Comedy"
+                else:
+                    genres = "Sci-Fi"
+
+                writer.writerow(
+                    [movie_id, f"Film {movie_id} ({1989 + movie_id})", genres]
+                )
+
+    @staticmethod
+    def _ratings() -> list[list[int | float]]:
+
+        recent_2019 = YEAR_2020 - 70 * 86400
+        older_2019 = YEAR_2020 - 200 * 86400
+
+        rows: list[list[int | float]] = [
+            [1, 1, 5.0, older_2019],
+            [1, 3, 2.0, recent_2019],
+            [2, 1, 4.0, older_2019],
+            [2, 2, 5.0, recent_2019],
+            [2, 4, 5.0, recent_2019],
+            [2, 5, 4.0, recent_2019],
+            [2, 6, 3.0, recent_2019],
+            [2, 7, 5.0, recent_2019],
+            [3, 1, 4.0, older_2019],
+            [3, 2, 4.0, recent_2019],
+            [3, 3, 5.0, recent_2019],
+            [3, 4, 3.0, recent_2019],
+            [3, 5, 5.0, recent_2019],
+            [3, 6, 4.0, recent_2019],
+            [3, 7, 4.0, recent_2019],
+            [3, 8, 5.0, recent_2019],
+            [3, 9, 4.0, recent_2019],
+            [3, 10, 5.0, recent_2019],
+            # оценка ровно в полночь уже входит в цели 2020 года
+            [1, 2, 5.0, YEAR_2020],
+            [1, 15, 5.0, YEAR_2020 + 1],
+            [2, 3, 5.0, YEAR_2020 + 100],
+            [3, 12, 5.0, YEAR_2020 + 200],
+            # с этими оценками все трое активны на начало 2021 года
+            [1, 4, 3.0, YEAR_2021 - 30 * 86400],
+            [2, 5, 4.0, YEAR_2021 - 30 * 86400],
+            [3, 6, 3.0, YEAR_2021 - 30 * 86400],
+            [1, 5, 5.0, YEAR_2021 + 1],
+            [2, 8, 5.0, YEAR_2021 + 2],
+            [3, 11, 5.0, YEAR_2021 + 3],
+        ]
+
+        return rows
+
+    def _write_ratings(
+            self,
+            rows: list[list[int | float]]
+    ) -> None:
+
+        with self.ratings_path.open(
+            "w",
+            newline="",
+            encoding="utf-8",
+        ) as file:
+            writer = csv.writer(file)
+            writer.writerow(["userId", "movieId", "rating", "timestamp"])
+            writer.writerows(rows)
+
+    def _window(
+            self,
+            year: int,
+            *,
+            per_source: int = 8,
+            sample: int = 3
+    ) -> Window:
+
+        with duckdb.connect() as db:
+            load_ratings(
+                db,
+                self.ratings_path,
+            )
+
+            return build_window(
+                db,
+                self.folder,
+                year=year,
+                sample=sample,
+                per_source=per_source,
+                seed=7,
+            )
+
+    def test_cutoff_history_seen_movies_and_future_mutation(self) -> None:
+
+        before = self._window(
+            2020,
+            per_source=12,
+        )
+
+        self.assertEqual(
+            before.targets[1],
+            {2, 15},
+        )
+
+        self.assertEqual(
+            before.targets[2],
+            {3},
+        )
+
+        self.assertNotIn(
+            1,
+            set(before.candidates.loc[before.candidates.uid == 1, "mid"]),
+        )
+
+        self.assertNotIn(
+            3,
+            set(before.candidates.loc[before.candidates.uid == 1, "mid"]),
+        )
+
+        row = before.candidates.query("uid == 1 and mid == 2").iloc[0]
+
+        self.assertEqual(
+            row.user_activity,
+            2,
+        )
+
+        self.assertEqual(
+            row.user_mean_rating,
+            3.5,
+        )
+
+        self.assertEqual(
+            row.movie_popularity,
+            2,
+        )
+
+        self.assertEqual(
+            row.movie_mean_rating,
+            4.5,
+        )
+
+        self.assertEqual(
+            row.movie_age,
+            29,
+        )
+
+        self.assertEqual(
+            row.days_since_last_rating,
+            70,
+        )
+
+        self.assertEqual(
+            row.genre_affinity,
+            1.0,
+        )
+
+        shared_genres = before.candidates.query("uid == 1 and mid == 12")
+
+        self.assertEqual(
+            len(shared_genres),
+            1,
+        )
+
+        self.assertEqual(
+            shared_genres.iloc[0].genre_affinity,
+            0.5,
+        )
+
+        # новая оценка в будущем меняет только цели
+        # состав кандидатов и их признаки должны остаться прежними
+        changed_rows = [
+            *self.original_rows,
+            [1, 14, 5.0, YEAR_2020 + 20 * 86400],
+        ]
+
+        self._write_ratings(changed_rows)
+
+        after = self._window(
+            2020,
+            per_source=12,
+        )
+
+        pd.testing.assert_frame_equal(
+            before.candidates,
+            after.candidates,
+        )
+
+        self.assertEqual(
+            before.catalog.ids,
+            after.catalog.ids,
+        )
+
+        self.assertEqual(
+            after.targets[1],
+            {2, 14, 15},
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
