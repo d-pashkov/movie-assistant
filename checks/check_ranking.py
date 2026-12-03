@@ -8,14 +8,26 @@ from datetime import (
     datetime,
 )
 from pathlib import Path
+from typing import cast
 
 import duckdb
+import numpy as np
 import pandas as pd
+from catboost import CatBoostRanker
 
 from movie_assistant.datasets.ranking import (
     Window,
     build_window,
     load_ratings,
+)
+from movie_assistant.models.reranking import (
+    FEATURES,
+    RankerScorer,
+    labels,
+    pair_pool,
+    rank_users,
+    top_five,
+    train_models,
 )
 
 
@@ -259,6 +271,192 @@ class RankingChecks(unittest.TestCase):
             after.targets[1],
             {2, 14, 15},
         )
+
+    def test_top_five_applies_blocks_before_limit_and_tie_breaks(self) -> None:
+
+        frame = pd.DataFrame(
+            {
+                "mid": [10, 11, 12, 13, 14, 15, 16],
+                "movie_popularity": [1, 10, 5, 5, 4, 10, 20],
+            }
+        )
+
+        scores = np.array([0.9, 0.8, 0.8, 0.8, 0.8, 0.7, 0.7])
+
+        self.assertEqual(
+            top_five(
+                frame,
+                scores,
+                {10, 11},
+            ),
+            [12, 13, 14, 16, 15],
+        )
+
+        with self.assertRaises(ValueError):
+            top_five(
+                frame,
+                scores[:-1],
+            )
+
+    def test_rank_users_uses_positions_with_arbitrary_duplicate_index(
+            self
+    ) -> None:
+
+        candidates = pd.DataFrame(
+            {
+                "uid": [2, 1, 2, 1],
+                "mid": [20, 10, 21, 11],
+                "movie_popularity": [1, 1, 1, 1],
+            },
+            index=[9, 2, 9, 2],
+        )
+
+        window = cast(
+            Window,
+            type(
+                "TestWindow",
+                (),
+                {"candidates": candidates},
+            )(),
+        )
+
+        self.assertEqual(
+            rank_users(
+                window,
+                np.array([0.1, 0.9, 0.8, 0.2]),
+            ),
+            {
+                2: [21, 20],
+                1: [10, 11],
+            },
+        )
+
+    def test_pair_pool_handles_interleaved_users_and_duplicate_index(
+            self
+    ) -> None:
+
+        candidates = pd.DataFrame(
+            {
+                "uid": [2, 1, 2, 1, 3],
+                "mid": [20, 10, 21, 11, 30],
+                "feature": [20, 10, 21, 11, 30],
+            },
+            index=[7, 7, 3, 3, 7],
+        )
+
+        window = cast(
+            Window,
+            type(
+                "TestWindow",
+                (),
+                {
+                    "candidates": candidates,
+                    "targets": {
+                        1: {10},
+                        2: {21},
+                        3: set(),
+                    },
+                },
+            )(),
+        )
+
+        pool = pair_pool(
+            window,
+            ["feature"],
+        )
+
+        self.assertEqual(
+            len(set(pool.get_group_id_hash())),
+            2,
+        )
+
+        group_hashes = pool.get_group_id_hash()
+
+        self.assertEqual(
+            group_hashes[0],
+            group_hashes[1],
+        )
+
+        self.assertEqual(
+            group_hashes[2],
+            group_hashes[3],
+        )
+
+        self.assertNotEqual(
+            group_hashes[0],
+            group_hashes[2],
+        )
+
+        self.assertEqual(
+            pool.get_label().tolist(),
+            [1.0, 0.0, 0.0, 1.0],
+        )
+
+        self.assertEqual(
+            pool.get_features().ravel().tolist(),
+            [10.0, 11.0, 20.0, 21.0],
+        )
+
+    def test_train_models_search_and_group_ablations(self) -> None:
+
+        train = self._window(2020)
+        validation = self._window(2021)
+
+        train_labels = labels(train)
+        validation_labels = labels(validation)
+
+        self.assertEqual(
+            set(train_labels),
+            {0, 1},
+        )
+
+        self.assertEqual(
+            set(validation_labels),
+            {0, 1},
+        )
+
+        fitted, report = train_models(
+            train,
+            validation,
+        )
+
+        self.assertEqual(
+            set(fitted),
+            {"logistic", "catboost", "ranker"},
+        )
+
+        self.assertEqual(
+            set(report["search"]),
+            {"logistic", "catboost", "ranker"},
+        )
+
+        self.assertEqual(
+            set(report["without_group_ndcg"]),
+            {"activity", "movie", "content", "collaborative"},
+        )
+
+        self.assertEqual(
+            set(report["importance_loss_change"]),
+            set(FEATURES),
+        )
+
+        ranker = fitted["ranker"]
+
+        self.assertIsInstance(
+            ranker,
+            RankerScorer,
+        )
+
+        for model in fitted.values():
+            self.assertEqual(
+                model.scores(validation.candidates).shape,
+                (len(validation.candidates),),
+            )
+
+        assert isinstance(ranker, RankerScorer)
+        assert isinstance(ranker.model, CatBoostRanker)
+
+        ranker.model.save_model(str(self.model_path))
 
 
 if __name__ == "__main__":
