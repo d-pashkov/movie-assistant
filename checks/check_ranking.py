@@ -20,6 +20,10 @@ from movie_assistant.datasets.ranking import (
     build_window,
     load_ratings,
 )
+from movie_assistant.evaluation.ranking import (
+    cohort,
+    summarize_window,
+)
 from movie_assistant.models.reranking import (
     FEATURES,
     RankerScorer,
@@ -270,6 +274,87 @@ class RankingChecks(unittest.TestCase):
         self.assertEqual(
             after.targets[1],
             {2, 14, 15},
+        )
+
+    def test_retrieval_miss_keeps_full_target_denominator(self) -> None:
+
+        window = self._window(2020)
+
+        self.assertNotIn(
+            15,
+            set(window.candidates.loc[window.candidates.uid == 1, "mid"]),
+        )
+
+        stats = cohort(window)
+
+        self.assertEqual(
+            stats["targets"],
+            4,
+        )
+
+        self.assertLess(
+            stats["positive_rows"],
+            stats["targets"],
+        )
+
+        class PopularityScorer:
+            def scores(
+                    self,
+                    frame: pd.DataFrame
+            ) -> np.ndarray:
+
+                return frame.movie_popularity.to_numpy(dtype=float)
+
+        model = PopularityScorer()
+
+        report, _ = summarize_window(
+            window,
+            {"ranker": model},
+        )
+
+        user_targets = window.targets[1]
+
+        user_candidates = set(
+            window.candidates.loc[window.candidates.uid == 1, "mid"]
+        )
+
+        expected_recall = len(user_targets & user_candidates) / len(
+            user_targets
+        )
+
+        recalls = [
+            len(
+                set(window.candidates.loc[window.candidates.uid == uid, "mid"])
+                & targets
+            )
+            / len(targets)
+            for uid, targets in window.targets.items()
+            if targets
+        ]
+
+        self.assertAlmostEqual(
+            expected_recall,
+            0.5,
+        )
+
+        measured_recall = report["retrieval"]["union"]["mean_recall"]
+
+        assert measured_recall is not None
+        self.assertTrue(abs(measured_recall - float(np.mean(recalls))) < 1e-12)
+
+        self.assertEqual(
+            report["retrieval"]["union"]["hits"],
+            sum(
+                len(
+                    set(
+                        window.candidates.loc[
+                            window.candidates.uid == uid, "mid"
+                        ]
+                    )
+                    & targets
+                )
+                for uid, targets in window.targets.items()
+            ),
         )
 
     def test_top_five_applies_blocks_before_limit_and_tie_breaks(self) -> None:

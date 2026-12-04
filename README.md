@@ -41,7 +41,10 @@ uv run --locked python -m scripts.content_demo scores
 uv run --locked python -m scripts.compare_hybrid
 uv run --locked python -m scripts.sql_report
 uv run --locked python -m scripts.movie_eda
+uv run --locked python -m scripts.ranking_experiment
 ```
+
+Команда `scripts.ranking_experiment` обучает модели и перезаписывает отчёт и веса ранжировщика в `results/ranking/`.
 
 ## Проверки
 
