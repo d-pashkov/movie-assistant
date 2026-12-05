@@ -11,10 +11,10 @@ from catboost import CatBoostRanker
 
 from movie_assistant import ROOT
 from movie_assistant.datasets.data import read_movies_base
-from movie_assistant.datasets.ranking import (
-    load_ratings,
-    personal_candidates,
-    prepare_year,
+from movie_assistant.datasets.ranking import personal_candidates
+from movie_assistant.datasets.ranking_cache import (
+    cache_path,
+    load_year,
 )
 from movie_assistant.schemas import MovieInfo
 from movie_assistant.models.reranking import (
@@ -84,22 +84,10 @@ def recommend(
         ):
             blocked.add(mid)
 
-    with duckdb.connect(
-        config={
-            "threads": 4,
-            "memory_limit": "2GB",
-        }
-    ) as db:
-        load_ratings(
-            db,
-            folder / "ratings.csv",
-        )
-
-        data = prepare_year(
-            db,
-            folder,
-            year,
-        )
+    data, _ = load_year(
+        folder,
+        year,
+    )
 
     frame = personal_candidates(
         data,
@@ -147,11 +135,17 @@ def recommend(
 def main() -> None:
 
     parser = ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group(required=True)
 
-    parser.add_argument(
+    action.add_argument(
         "--user-id",
         type=int,
-        required=True,
+    )
+
+    action.add_argument(
+        "--prepare",
+        action="store_true",
+        help="Подготовить общий срез без персональной выдачи",
     )
 
     parser.add_argument(
@@ -195,6 +189,33 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
+        if args.prepare:
+            started = perf_counter()
+            folder = ROOT / "data"
+
+            _, hit = load_year(
+                folder,
+                args.year,
+            )
+
+            print(
+                json.dumps(
+                    {
+                        "year": args.year,
+                        "cache_hit": hit,
+                        "cache_bytes": cache_path(
+                            folder,
+                            args.year,
+                        )
+                        .stat()
+                        .st_size,
+                        "elapsed_s": perf_counter() - started,
+                    }
+                )
+            )
+
+            return
+
         result = recommend(
             folder=ROOT / "data",
             model_path=ROOT / "results/ranking/ranker.cbm",
