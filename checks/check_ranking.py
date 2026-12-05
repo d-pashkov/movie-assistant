@@ -27,12 +27,14 @@ from movie_assistant.evaluation.ranking import (
 from movie_assistant.models.reranking import (
     FEATURES,
     RankerScorer,
+    fit_model,
     labels,
     pair_pool,
     rank_users,
     top_five,
     train_models,
 )
+from scripts.recommend_ranker import recommend
 
 
 YEAR_2020 = int(
@@ -542,6 +544,112 @@ class RankingChecks(unittest.TestCase):
         assert isinstance(ranker.model, CatBoostRanker)
 
         ranker.model.save_model(str(self.model_path))
+
+    def test_recommend_applies_genre_year_and_exclusion_filters(self) -> None:
+
+        train = self._window(2020)
+        validation = self._window(2021)
+
+        ranker = fit_model(
+            "ranker",
+            4,
+            train,
+            validation,
+            FEATURES,
+        )
+
+        assert isinstance(ranker, RankerScorer)
+
+        ranker.model.save_model(str(self.model_path))
+
+        user_frame = train.candidates.loc[train.candidates.uid == 1]
+
+        with self.movies_path.open(
+            encoding="utf-8",
+            newline="",
+        ) as file:
+            catalog = {
+                int(row["movieId"]): row
+                for row in csv.DictReader(file)
+            }
+
+        selected_mid = next(
+            int(mid)
+            for mid in user_frame.mid
+            if catalog[int(mid)]["genres"] != ""
+        )
+
+        movie = catalog[selected_mid]
+
+        year = int(
+            movie["title"].rsplit(
+                "(",
+                1,
+            )[1][:-1]
+        )
+
+        required_genre = set(movie["genres"].split("|"))
+
+        all_genres = {
+            genre
+            for row in catalog.values()
+            for genre in row["genres"].split("|")
+        }
+
+        forbidden_genres = all_genres - required_genre
+
+        other_candidates = set(
+            map(
+                int,
+                user_frame.mid,
+            )
+        ) - {selected_mid}
+
+        result = recommend(
+            folder=self.folder,
+            model_path=self.model_path,
+            year=2020,
+            user_id=1,
+            excluded=other_candidates,
+            required=required_genre,
+            forbidden=forbidden_genres,
+            min_year=year,
+            max_year=year,
+        )
+
+        self.assertEqual(
+            [
+                row["movie_id"]
+                for row in result["recommendations"]
+            ],
+            [selected_mid],
+        )
+
+        for recommendation in result["recommendations"]:
+            self.assertTrue(required_genre <= set(recommendation["genres"]))
+            self.assertFalse(forbidden_genres & set(recommendation["genres"]))
+
+            self.assertEqual(
+                recommendation["year"],
+                year,
+            )
+
+        empty = recommend(
+            folder=self.folder,
+            model_path=self.model_path,
+            year=2020,
+            user_id=1,
+            excluded=set(),
+            required={"genre-that-does-not-exist"},
+            forbidden=set(),
+            min_year=0,
+            max_year=9999,
+        )
+
+        self.assertEqual(
+            empty["recommendations"],
+            [],
+        )
 
 
 if __name__ == "__main__":

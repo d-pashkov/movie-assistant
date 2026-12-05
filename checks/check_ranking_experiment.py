@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from scripts.ranking_experiment import run
+from scripts.recommend_ranker import recommend
 
 
 class RankingExperimentTests(TestCase):
@@ -111,4 +112,27 @@ class RankingExperimentTests(TestCase):
                     {"retrieval_and_features", "ranker_and_sort", "combined"},
                 )
 
-            self.assertTrue((output / "ranker.cbm").is_file())
+            # к началу 2022 года зритель оценил фильмы 1–5, а фильм 6 запретил
+            top = recommend(
+                folder=folder,
+                model_path=output / "ranker.cbm",
+                year=2022,
+                user_id=1,
+                excluded={6},
+                required=set(),
+                forbidden=set(),
+                min_year=0,
+                max_year=9999,
+            )
+
+            ids = {
+                movie["movie_id"]
+                for movie in top["recommendations"]
+            }
+
+            self.assertEqual(
+                len(ids),
+                5,
+            )
+
+            self.assertFalse(ids & set(range(1, 7)))
