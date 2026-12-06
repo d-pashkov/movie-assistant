@@ -8,6 +8,7 @@ dependencies = [
     "catboost>=1.2.8",
     "duckdb>=1.2",
     "numpy==2.5.5",
+    "optuna>=5.1.0",
     "pandas==3.0.6",
     "scikit-learn>=1.10",
     "scipy==1.18.1",
