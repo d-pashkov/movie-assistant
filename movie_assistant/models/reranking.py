@@ -305,9 +305,9 @@ def fit_model(
             model,
             columns,
         )
-    elif name == "ranker":
+    elif name in ("ranker", "listwise"):
         model = CatBoostRanker(
-            loss_function="PairLogit",
+            loss_function="PairLogit" if name == "ranker" else "QuerySoftMax",
             eval_metric="NDCG:top=5",
             **common,
         )

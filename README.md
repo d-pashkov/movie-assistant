@@ -45,6 +45,7 @@ uv run --locked python -m scripts.ranking_experiment
 uv run --locked python -m scripts.recommend_ranker --user-id 1280 --year 2022
 uv run --locked python -m scripts.profile_ranking --profiles 60 --year 2022
 uv run --locked python -m scripts.ml_experiments
+uv run --locked python -m scripts.compare_rankers
 ```
 
 Команда `scripts.ranking_experiment` обучает модели и перезаписывает отчёт и веса ранжировщика в `results/ranking/`.
