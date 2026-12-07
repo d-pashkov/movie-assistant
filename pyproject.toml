@@ -63,6 +63,9 @@ compact-calls = [
 [tool.ruff.lint]
 select = ["E9", "F", "B0", "B904", "PIE", "PLE", "ASYNC", "LOG", "T10", "RUF100"]
 
+[project.optional-dependencies]
+neural = ["torch>=2.6"]
+
 [tool.coverage.run]
 branch = true
 source = ["."]

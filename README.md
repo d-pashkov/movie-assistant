@@ -46,6 +46,7 @@ uv run --locked python -m scripts.recommend_ranker --user-id 1280 --year 2022
 uv run --locked python -m scripts.profile_ranking --profiles 60 --year 2022
 uv run --locked python -m scripts.ml_experiments
 uv run --locked python -m scripts.compare_rankers
+uv run --locked --extra neural python -m scripts.compare_rankers --neural
 ```
 
 Команда `scripts.ranking_experiment` обучает модели и перезаписывает отчёт и веса ранжировщика в `results/ranking/`.
@@ -56,4 +57,4 @@ uv run --locked python -m scripts.compare_rankers
 uv run --locked python -m unittest discover -s checks -p 'check_*.py'
 ```
 
-Проверки работают без загрузки MovieLens.
+Проверки работают без загрузки MovieLens. Для запуска всех проверок добавьте `--all-extras` после `uv run`.

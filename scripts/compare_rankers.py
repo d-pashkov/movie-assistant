@@ -1,5 +1,7 @@
 """одни кандидаты для классификатора, парного и списочного ранжирования"""
 
+from argparse import ArgumentParser
+from importlib.util import find_spec
 import json
 from pathlib import Path
 
@@ -23,8 +25,14 @@ from movie_assistant.models.reranking import (
 
 def run(
         folder: Path,
-        output: Path
+        output: Path,
+        neural: bool = False
 ) -> dict:
+
+    if neural and find_spec("torch") is None:
+        raise ImportError(
+            "Установите PyTorch командой uv sync --locked --extra neural"
+        )
 
     genres = {
         movie["movie_id"]: set(movie["genres"])
@@ -84,6 +92,26 @@ def run(
                 "trees": getattr(fitted.model, "tree_count_", None),
             }
 
+        if neural:
+            from movie_assistant.models.neural import (
+                fit_neural,
+                load_neural,
+            )
+
+            network = fit_neural(
+                train,
+                validation,
+            )
+
+            path = output / "neural.pt"
+            network.save(path)
+            models["neural"] = load_neural(path)
+
+            validation_scores["neural"] = {
+                "ndcg": network.best_ndcg,
+                "epoch": network.best_epoch,
+            }
+
         del train, validation
 
         for year in (2020, 2021, 2022):
@@ -137,7 +165,9 @@ def run(
         "tests": years,
     }
 
-    (output / "summary.json").write_text(
+    filename = "with_neural.json" if neural else "summary.json"
+
+    (output / filename).write_text(
         json.dumps(
             result,
             indent=2,
@@ -150,7 +180,18 @@ def run(
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+
+    parser.add_argument(
+        "--neural",
+        action="store_true",
+        help="включить модель PyTorch",
+    )
+
+    options = parser.parse_args()
+
     run(
         ROOT / "data",
         ROOT / "results/comparison",
+        options.neural,
     )
