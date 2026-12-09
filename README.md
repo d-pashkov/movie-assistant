@@ -16,6 +16,14 @@ uv run --locked python app.py --member '{"liked":[8844]}' --member '{"liked":[60
 
 **HTTP API** запускается командой `uv run --locked --extra api uvicorn api:app`. Откройте [поиск и подбор в браузере](http://127.0.0.1:8000/docs). Для MovieLens добавьте перед командой `MOVIE_ASSISTANT_DATA=data`.
 
+**Docker** позволяет запустить `app.py` с теми же аргументами без установки uv. Соберите образ из корня проекта. Последняя команда подключает `data/` только для чтения и загружает весь MovieLens 32M (`movies.csv` и `ratings.csv`) даже для поиска.
+
+```sh
+docker build -t movie-assistant .
+docker run --rm movie-assistant --search Джуманджи
+docker run --rm -v "$PWD/data:/app/data:ro" movie-assistant --movielens --search "Toy Story"
+```
+
 ## Примеры без MovieLens
 
 ```sh

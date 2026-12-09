@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!uv.lock
+!app.py
+!movie_assistant/**/*.py
+!examples/films.csv
+!examples/embeddings/cards.json
+!examples/embeddings/vectors.json
