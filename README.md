@@ -2,6 +2,8 @@
 
 Приложение подбирает фильмы для одного зрителя или компании до 8 человек. Учитывает любимые фильмы, жанры и годы выпуска. Возвращает до 5 рекомендаций с пояснениями в формате JSON.
 
+[Схема проекта](ARCHITECTURE.md) · [Анализ MovieLens](notebooks/movielens_eda.ipynb) · [Сравнение kNN и популярности](notebooks/knn_comparison.ipynb) · [Подбор параметров](notebooks/ml_experiments.ipynb) · [Код по темам](SKILLS.md)
+
 ## Запуск
 
 Для запуска на [учебном каталоге](examples/films.csv) выполните `uv sync --locked` из корня проекта. [uv](https://docs.astral.sh/uv/getting-started/installation/) установит Python 3.12 и зависимости.
@@ -24,53 +26,25 @@ docker run --rm movie-assistant --search Джуманджи
 docker run --rm -v "$PWD/data:/app/data:ro" movie-assistant --movielens --search "Toy Story"
 ```
 
-## Примеры без MovieLens
+## Результаты на MovieLens 32M
 
-```sh
-uv run --locked python -m scripts.demo
-uv run --locked python -m scripts.embeddings_demo scores
-```
+Из шести источников собираем кандидатов и выбираем топ-5. Учитываем доступные на начало года фильмы, которые зритель ещё не оценивал. Попадание засчитываем, если за год он поставил фильму хотя бы 4 балла. Обучение — 2018 год, валидация — 2019. В каждом тестовом году по 600 активных пользователей. NDCG@5 усредняем по зрителям с целями. Чем выше попадание, тем больше его вклад.
 
-## Данные
+| Год | Пользователей с целями | Гибрид | ALS | CatBoostClassifier | CatBoostRanker |
+|---|---:|---:|---:|---:|---:|
+| 2020 | 392 | 0,11831 | 0,12610 | **0,17853** | 0,16414 |
+| 2021 | 375 | 0,10408 | 0,09227 | 0,11738 | **0,11931** |
+| 2022 | 395 | 0,08005 | 0,07175 | 0,10119 | **0,10522** |
 
-Для расчётов на [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/) выполните `uv run --locked python -m scripts.download_data`. Загрузчик проверит контрольные суммы и поместит три CSV в `data/`. Если архив уже скачан, добавьте `--archive /путь/к/ml-32m.zip`.
+Больше всего целей теряется при отборе кандидатов. В 2022 году из 6 854 целевых пар до ранжировщика дошли 1 318, в топ-5 попали 188. По фильмам без прошлых оценок за три года отбор прошли 3 цели из 438. В топ-5 не попала ни одна.
 
-Для обновления локального каталога TMDB задайте переменную окружения `TMDB_TOKEN` и выполните `uv run --locked python -m movie_assistant.integrations.tmdb_catalog update`.
-
-## Расчёты на MovieLens 32M
-
-```sh
-uv run --locked python main.py
-uv run --locked python -m scripts.compare_smoothing
-uv run --locked python -m scripts.rating_diagnostics
-uv run --locked python -m scripts.compare_knn
-uv run --locked python -m scripts.compare_short_history
-uv run --locked python -m scripts.profile_knn --users 50
-uv run --locked python -m scripts.validate_knn
-uv run --locked python -m scripts.content_demo scores
-uv run --locked python -m scripts.compare_hybrid
-uv run --locked python -m scripts.sql_report
-uv run --locked python -m scripts.movie_eda
-uv run --locked python -m scripts.ranking_experiment
-uv run --locked python -m scripts.recommend_ranker --user-id 1280 --year 2022
-uv run --locked python -m scripts.profile_ranking --profiles 60 --year 2022
-uv run --locked python -m scripts.ml_experiments
-uv run --locked python -m scripts.compare_rankers
-uv run --locked --extra neural python -m scripts.compare_rankers --neural
-```
-
-Команда `scripts.ranking_experiment` обучает модели и перезаписывает отчёт и веса ранжировщика в `results/ranking/`.
-
-## Эксперименты
-
-[Анализ MovieLens](notebooks/movielens_eda.ipynb) · [Сравнение kNN и популярности](notebooks/knn_comparison.ipynb) · [Подбор параметров](notebooks/ml_experiments.ipynb)
-
-Для запуска ноутбуков выполните `uv sync --locked --extra notebook` и выберите ядро из `.venv`.
+[Условия экспериментов, команды и замеры](EXPERIMENTS.md) · [Ранжирование](results/ranking/summary.json) · [QuerySoftMax и PyTorch](EXPERIMENTS.md#сравнение-на-одних-кандидатах) · [Ошибки прогноза](results/comparison/ratings.json)
 
 ## Проверки
 
 ```sh
+uv run --locked python -m scripts.demo
 uv run --locked python -m unittest discover -s checks -p 'check_*.py'
 ```
 
-Проверки работают без загрузки MovieLens. Для запуска всех проверок добавьте `--all-extras` после `uv run`.
+Демо и тесты работают без MovieLens. Для всех тестов добавьте `--all-extras` после `uv run`. Для запуска ноутбуков нужны `uv sync --locked --extra notebook` и ядро из `.venv`. Графики уже сохранены.
