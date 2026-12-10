@@ -1,0 +1,1614 @@
+{
+  "seed": 42,
+  "active_days": 90,
+  "per_source": 40,
+  "top_k": 5,
+  "features": [
+    "user_mean_rating",
+    "user_activity",
+    "days_since_last_rating",
+    "movie_mean_rating",
+    "movie_popularity",
+    "movie_age",
+    "genre_affinity",
+    "content_score",
+    "knn_score",
+    "audience_score",
+    "als_score"
+  ],
+  "train_2018": {
+    "users": 1200,
+    "with_targets": 698,
+    "targets": 14988,
+    "candidate_rows": 174292,
+    "positive_rows": 2865,
+    "catalog": 72564,
+    "retrieved_users": 532
+  },
+  "validation_2019": {
+    "users": 600,
+    "with_targets": 338,
+    "targets": 6844,
+    "candidate_rows": 86721,
+    "positive_rows": 1225,
+    "catalog": 75744,
+    "retrieved_users": 249
+  },
+  "tuning": {
+    "search": {
+      "logistic": {
+        "parameter": "alpha",
+        "trials": [
+          {
+            "param": 10.0,
+            "ndcg": 0.09516461723933231,
+            "trees": null
+          },
+          {
+            "param": 1.0,
+            "ndcg": 0.09490061545231535,
+            "trees": null
+          }
+        ],
+        "best": {
+          "param": 10.0,
+          "ndcg": 0.09516461723933231,
+          "trees": null
+        }
+      },
+      "catboost": {
+        "parameter": "depth",
+        "trials": [
+          {
+            "param": 4,
+            "ndcg": 0.09690201295345063,
+            "trees": 120
+          },
+          {
+            "param": 6,
+            "ndcg": 0.09741228210218278,
+            "trees": 117
+          }
+        ],
+        "best": {
+          "param": 6,
+          "ndcg": 0.09741228210218278,
+          "trees": 117
+        }
+      },
+      "ranker": {
+        "parameter": "depth",
+        "trials": [
+          {
+            "param": 4,
+            "ndcg": 0.09172518514766867,
+            "trees": 41
+          },
+          {
+            "param": 6,
+            "ndcg": 0.09703655953376332,
+            "trees": 48
+          }
+        ],
+        "best": {
+          "param": 6,
+          "ndcg": 0.09703655953376332,
+          "trees": 48
+        }
+      }
+    },
+    "without_group_ndcg": {
+      "activity": 0.09823073436036844,
+      "movie": 0.08656904365960227,
+      "content": 0.09426157747726731,
+      "collaborative": 0.0768419472724389
+    },
+    "importance_loss_change": {
+      "user_mean_rating": -2.656823711677525e-05,
+      "user_activity": 0.00026836322680617863,
+      "days_since_last_rating": -0.0002912729359692001,
+      "movie_mean_rating": 0.0055673227973774275,
+      "movie_popularity": 0.0027668566172008857,
+      "movie_age": 0.01758473491024226,
+      "genre_affinity": 0.0001995726141045262,
+      "content_score": 0.001999772175051373,
+      "knn_score": 0.00960137659149124,
+      "audience_score": 0.02677693206174614,
+      "als_score": 0.057750754632062584
+    }
+  },
+  "tuning_seconds": 7.615045124999597,
+  "tests": {
+    "2020": {
+      "users": 600,
+      "with_targets": 392,
+      "targets": 10319,
+      "candidate_rows": 87099,
+      "positive_rows": 1986,
+      "catalog": 78828,
+      "retrieved_users": 315,
+      "preparation_s": 13.630024291000154,
+      "latency_ms": {
+        "retrieval_and_features": {
+          "median": 42.12739550348488,
+          "p95": 71.2822937486635
+        },
+        "ranker_and_sort": {
+          "median": 0.3121665031358134,
+          "p95": 0.5151687546458558
+        },
+        "combined": {
+          "median": 42.51700000168057,
+          "p95": 71.55828539871436
+        }
+      },
+      "retrieval": {
+        "popular": {
+          "mean_recall": 0.051159624464960175,
+          "mean_size": 40.0,
+          "hits": 567
+        },
+        "content": {
+          "mean_recall": 0.00954239321716533,
+          "mean_size": 40.0,
+          "hits": 99
+        },
+        "audience": {
+          "mean_recall": 0.09102019511477806,
+          "mean_size": 40.0,
+          "hits": 1003
+        },
+        "hybrid": {
+          "mean_recall": 0.0886694755897795,
+          "mean_size": 40.0,
+          "hits": 929
+        },
+        "als": {
+          "mean_recall": 0.0908260181619999,
+          "mean_size": 40.0,
+          "hits": 1033
+        },
+        "knn": {
+          "mean_recall": 0.07253760716346225,
+          "mean_size": 22.831666666666667,
+          "hits": 511
+        },
+        "union": {
+          "mean_recall": 0.2006522216083296,
+          "mean_size": 145.165,
+          "hits": 1986
+        }
+      },
+      "groups": {
+        "all": {
+          "users": 600,
+          "with_targets": 392,
+          "targets": 10319,
+          "retrieved": 1986,
+          "methods": {
+            "popular": {
+              "ndcg": 0.06627191453972248,
+              "recall": 0.012539449016403971,
+              "hits": 124,
+              "unique": 114,
+              "positions": 3000,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.010813984839601928,
+              "recall": 0.0019395535570552595,
+              "hits": 20,
+              "unique": 554,
+              "positions": 3000,
+              "head_share": 0.293
+            },
+            "audience": {
+              "ndcg": 0.12480932544349423,
+              "recall": 0.023280784601991823,
+              "hits": 226,
+              "unique": 239,
+              "positions": 3000,
+              "head_share": 0.9883333333333333
+            },
+            "hybrid": {
+              "ndcg": 0.11831442484380265,
+              "recall": 0.024520019843140693,
+              "hits": 215,
+              "unique": 328,
+              "positions": 3000,
+              "head_share": 0.9596666666666667
+            },
+            "als": {
+              "ndcg": 0.12610483168002123,
+              "recall": 0.025852025967571544,
+              "hits": 229,
+              "unique": 498,
+              "positions": 3000,
+              "head_share": 0.9463333333333334
+            },
+            "knn": {
+              "ndcg": 0.08146788099805302,
+              "recall": 0.019607687598926147,
+              "hits": 143,
+              "unique": 1137,
+              "positions": 2995,
+              "head_share": 0.5148580968280467
+            },
+            "logistic": {
+              "ndcg": 0.13326884715580767,
+              "recall": 0.026293219861336002,
+              "hits": 244,
+              "unique": 416,
+              "positions": 3000,
+              "head_share": 0.875
+            },
+            "catboost": {
+              "ndcg": 0.17853120177528692,
+              "recall": 0.043843723201564586,
+              "hits": 314,
+              "unique": 404,
+              "positions": 3000,
+              "head_share": 0.704
+            },
+            "ranker": {
+              "ndcg": 0.1641409214213243,
+              "recall": 0.04260270365784491,
+              "hits": 298,
+              "unique": 362,
+              "positions": 3000,
+              "head_share": 0.662
+            }
+          }
+        },
+        "0-5": {
+          "users": 5,
+          "with_targets": 2,
+          "targets": 48,
+          "retrieved": 14,
+          "methods": {
+            "popular": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 9,
+              "positions": 25,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 25,
+              "positions": 25,
+              "head_share": 0.2
+            },
+            "audience": {
+              "ndcg": 0.06560253875617089,
+              "recall": 0.011363636363636364,
+              "hits": 1,
+              "unique": 22,
+              "positions": 25,
+              "head_share": 0.8
+            },
+            "hybrid": {
+              "ndcg": 0.18002730728861702,
+              "recall": 0.022727272727272728,
+              "hits": 2,
+              "unique": 23,
+              "positions": 25,
+              "head_share": 0.6
+            },
+            "als": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 23,
+              "positions": 25,
+              "head_share": 0.8
+            },
+            "knn": {
+              "ndcg": 0.06560253875617089,
+              "recall": 0.011363636363636364,
+              "hits": 1,
+              "unique": 20,
+              "positions": 20,
+              "head_share": 0.45
+            },
+            "logistic": {
+              "ndcg": 0.07303417492135322,
+              "recall": 0.011363636363636364,
+              "hits": 1,
+              "unique": 23,
+              "positions": 25,
+              "head_share": 0.56
+            },
+            "catboost": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 21,
+              "positions": 25,
+              "head_share": 0.6
+            },
+            "ranker": {
+              "ndcg": 0.07303417492135322,
+              "recall": 0.011363636363636364,
+              "hits": 1,
+              "unique": 24,
+              "positions": 25,
+              "head_share": 0.56
+            }
+          }
+        },
+        "6-50": {
+          "users": 131,
+          "with_targets": 47,
+          "targets": 1144,
+          "retrieved": 322,
+          "methods": {
+            "popular": {
+              "ndcg": 0.09511201486680844,
+              "recall": 0.0193916545662781,
+              "hits": 21,
+              "unique": 23,
+              "positions": 655,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.0410783340511963,
+              "recall": 0.006306368358030769,
+              "hits": 7,
+              "unique": 320,
+              "positions": 655,
+              "head_share": 0.3755725190839695
+            },
+            "audience": {
+              "ndcg": 0.16687417246849717,
+              "recall": 0.031485065176024424,
+              "hits": 39,
+              "unique": 105,
+              "positions": 655,
+              "head_share": 0.9847328244274809
+            },
+            "hybrid": {
+              "ndcg": 0.19190412818301414,
+              "recall": 0.045961307038248855,
+              "hits": 43,
+              "unique": 146,
+              "positions": 655,
+              "head_share": 0.9679389312977099
+            },
+            "als": {
+              "ndcg": 0.1631358164198413,
+              "recall": 0.03619352761537721,
+              "hits": 36,
+              "unique": 125,
+              "positions": 655,
+              "head_share": 0.9938931297709923
+            },
+            "knn": {
+              "ndcg": 0.1513001563229992,
+              "recall": 0.028610251292884928,
+              "hits": 32,
+              "unique": 300,
+              "positions": 655,
+              "head_share": 0.7862595419847328
+            },
+            "logistic": {
+              "ndcg": 0.1840593814800148,
+              "recall": 0.037379707045509934,
+              "hits": 43,
+              "unique": 168,
+              "positions": 655,
+              "head_share": 0.932824427480916
+            },
+            "catboost": {
+              "ndcg": 0.20648085858775855,
+              "recall": 0.054235734062270564,
+              "hits": 46,
+              "unique": 163,
+              "positions": 655,
+              "head_share": 0.8259541984732824
+            },
+            "ranker": {
+              "ndcg": 0.19018175726099834,
+              "recall": 0.046493968146629615,
+              "hits": 44,
+              "unique": 164,
+              "positions": 655,
+              "head_share": 0.8473282442748091
+            }
+          }
+        },
+        "51+": {
+          "users": 464,
+          "with_targets": 343,
+          "targets": 9127,
+          "retrieved": 1650,
+          "methods": {
+            "popular": {
+              "ndcg": 0.06270648921525135,
+              "recall": 0.01167363338138567,
+              "hits": 103,
+              "unique": 114,
+              "positions": 2320,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.006730030194512333,
+              "recall": 0.0013524946983621447,
+              "hits": 13,
+              "unique": 387,
+              "positions": 2320,
+              "head_share": 0.2706896551724138
+            },
+            "audience": {
+              "ndcg": 0.1193905667356211,
+              "recall": 0.022226070635511304,
+              "hits": 186,
+              "unique": 215,
+              "positions": 2320,
+              "head_share": 0.9913793103448276
+            },
+            "hybrid": {
+              "ndcg": 0.10787086268102546,
+              "recall": 0.021592454233991,
+              "hits": 170,
+              "unique": 294,
+              "positions": 2320,
+              "head_share": 0.9612068965517241
+            },
+            "als": {
+              "ndcg": 0.12176592025316552,
+              "recall": 0.024585709566662728,
+              "hits": 193,
+              "unique": 484,
+              "positions": 2320,
+              "head_share": 0.9344827586206896
+            },
+            "knn": {
+              "ndcg": 0.07199153622898975,
+              "recall": 0.018422170423574885,
+              "hits": 110,
+              "unique": 1035,
+              "positions": 2320,
+              "head_share": 0.4387931034482759
+            },
+            "logistic": {
+              "ndcg": 0.12666043383578188,
+              "recall": 0.024861133183024704,
+              "hits": 200,
+              "unique": 389,
+              "positions": 2320,
+              "head_share": 0.8620689655172413
+            },
+            "catboost": {
+              "ndcg": 0.17574236368013937,
+              "recall": 0.04267539356876559,
+              "hits": 268,
+              "unique": 383,
+              "positions": 2320,
+              "head_share": 0.6706896551724137
+            },
+            "ranker": {
+              "ndcg": 0.1611038782975204,
+              "recall": 0.04225165031561615,
+              "hits": 253,
+              "unique": 334,
+              "positions": 2320,
+              "head_share": 0.6107758620689655
+            }
+          }
+        },
+        "cold": {
+          "users": 600,
+          "with_targets": 81,
+          "targets": 188,
+          "retrieved": 0,
+          "methods": {
+            "popular": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "content": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 36,
+              "positions": 121,
+              "head_share": 0.0
+            },
+            "audience": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "hybrid": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "als": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "knn": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "logistic": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "catboost": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "ranker": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            }
+          }
+        }
+      },
+      "ranker_minus_hybrid": {
+        "users_count": 392,
+        "ndcg": {
+          "mean_difference": 0.04582649657752169,
+          "interval_95": [
+            0.025506590354090874,
+            0.06607562217253901
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.01808268381470421,
+          "interval_95": [
+            0.010148508552987209,
+            0.026034219172032674
+          ]
+        }
+      },
+      "hybrid_minus_audience": {
+        "users_count": 392,
+        "ndcg": {
+          "mean_difference": -0.006494900599691607,
+          "interval_95": [
+            -0.019296859729750333,
+            0.006175825874792598
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.001239235241148865,
+          "interval_95": [
+            -0.0018116137233836046,
+            0.004623646185290685
+          ]
+        }
+      }
+    },
+    "2021": {
+      "users": 600,
+      "with_targets": 375,
+      "targets": 8602,
+      "candidate_rows": 86311,
+      "positive_rows": 1768,
+      "catalog": 81457,
+      "retrieved_users": 290,
+      "preparation_s": 10.305700375000015,
+      "latency_ms": {
+        "retrieval_and_features": {
+          "median": 49.99602049792884,
+          "p95": 97.8529979038285
+        },
+        "ranker_and_sort": {
+          "median": 0.3072915023949463,
+          "p95": 0.4625982488505535
+        },
+        "combined": {
+          "median": 50.35545799910324,
+          "p95": 98.14459195404196
+        }
+      },
+      "retrieval": {
+        "popular": {
+          "mean_recall": 0.056863885244055404,
+          "mean_size": 40.0,
+          "hits": 528
+        },
+        "content": {
+          "mean_recall": 0.012817055269601342,
+          "mean_size": 40.0,
+          "hits": 93
+        },
+        "audience": {
+          "mean_recall": 0.12245563045416866,
+          "mean_size": 40.0,
+          "hits": 893
+        },
+        "hybrid": {
+          "mean_recall": 0.12036153086716801,
+          "mean_size": 40.0,
+          "hits": 887
+        },
+        "als": {
+          "mean_recall": 0.12144044043304211,
+          "mean_size": 40.0,
+          "hits": 925
+        },
+        "knn": {
+          "mean_recall": 0.07366848433967664,
+          "mean_size": 22.99,
+          "hits": 423
+        },
+        "union": {
+          "mean_recall": 0.23489016751245118,
+          "mean_size": 143.85166666666666,
+          "hits": 1768
+        }
+      },
+      "groups": {
+        "all": {
+          "users": 600,
+          "with_targets": 375,
+          "targets": 8602,
+          "retrieved": 1768,
+          "methods": {
+            "popular": {
+              "ndcg": 0.054737791578321045,
+              "recall": 0.010366532680600962,
+              "hits": 98,
+              "unique": 101,
+              "positions": 3000,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.01565634140543682,
+              "recall": 0.005328557613123356,
+              "hits": 22,
+              "unique": 598,
+              "positions": 3000,
+              "head_share": 0.26066666666666666
+            },
+            "audience": {
+              "ndcg": 0.11254573810905155,
+              "recall": 0.028123830230665822,
+              "hits": 197,
+              "unique": 224,
+              "positions": 3000,
+              "head_share": 0.9893333333333333
+            },
+            "hybrid": {
+              "ndcg": 0.10408086822734204,
+              "recall": 0.02426067155603551,
+              "hits": 181,
+              "unique": 316,
+              "positions": 3000,
+              "head_share": 0.977
+            },
+            "als": {
+              "ndcg": 0.09226759936025644,
+              "recall": 0.024925768756336418,
+              "hits": 163,
+              "unique": 477,
+              "positions": 3000,
+              "head_share": 0.9436666666666667
+            },
+            "knn": {
+              "ndcg": 0.09097841952819385,
+              "recall": 0.03263528851698919,
+              "hits": 150,
+              "unique": 1186,
+              "positions": 3000,
+              "head_share": 0.555
+            },
+            "logistic": {
+              "ndcg": 0.10790836835697033,
+              "recall": 0.03347538515741384,
+              "hits": 185,
+              "unique": 400,
+              "positions": 3000,
+              "head_share": 0.8343333333333334
+            },
+            "catboost": {
+              "ndcg": 0.11738222475370906,
+              "recall": 0.03404197786125888,
+              "hits": 199,
+              "unique": 396,
+              "positions": 3000,
+              "head_share": 0.8056666666666666
+            },
+            "ranker": {
+              "ndcg": 0.11931080448647098,
+              "recall": 0.04485644000812432,
+              "hits": 204,
+              "unique": 343,
+              "positions": 3000,
+              "head_share": 0.7456666666666667
+            }
+          }
+        },
+        "0-5": {
+          "users": 1,
+          "with_targets": 1,
+          "targets": 27,
+          "retrieved": 5,
+          "methods": {
+            "popular": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 0.2
+            },
+            "audience": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            },
+            "hybrid": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            },
+            "als": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            },
+            "knn": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            },
+            "logistic": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            },
+            "catboost": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            },
+            "ranker": {
+              "ndcg": 0.13120507751234178,
+              "recall": 0.037037037037037035,
+              "hits": 1,
+              "unique": 5,
+              "positions": 5,
+              "head_share": 1.0
+            }
+          }
+        },
+        "6-50": {
+          "users": 145,
+          "with_targets": 48,
+          "targets": 1031,
+          "retrieved": 298,
+          "methods": {
+            "popular": {
+              "ndcg": 0.03681526530713899,
+              "recall": 0.005534403339129294,
+              "hits": 8,
+              "unique": 18,
+              "positions": 725,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.03284704630838011,
+              "recall": 0.0040954835084110455,
+              "hits": 6,
+              "unique": 372,
+              "positions": 725,
+              "head_share": 0.3158620689655172
+            },
+            "audience": {
+              "ndcg": 0.12278762477020642,
+              "recall": 0.051065261973126476,
+              "hits": 29,
+              "unique": 105,
+              "positions": 725,
+              "head_share": 0.9820689655172414
+            },
+            "hybrid": {
+              "ndcg": 0.12607937809599726,
+              "recall": 0.02454698457732209,
+              "hits": 30,
+              "unique": 156,
+              "positions": 725,
+              "head_share": 0.9793103448275862
+            },
+            "als": {
+              "ndcg": 0.12266375420935634,
+              "recall": 0.057689628486879335,
+              "hits": 28,
+              "unique": 138,
+              "positions": 725,
+              "head_share": 0.9806896551724138
+            },
+            "knn": {
+              "ndcg": 0.09317455607430782,
+              "recall": 0.020202528006528008,
+              "hits": 22,
+              "unique": 295,
+              "positions": 725,
+              "head_share": 0.7655172413793103
+            },
+            "logistic": {
+              "ndcg": 0.1309705587823529,
+              "recall": 0.06343725053889072,
+              "hits": 30,
+              "unique": 159,
+              "positions": 725,
+              "head_share": 0.886896551724138
+            },
+            "catboost": {
+              "ndcg": 0.15790323836501466,
+              "recall": 0.05555972014663432,
+              "hits": 32,
+              "unique": 150,
+              "positions": 725,
+              "head_share": 0.863448275862069
+            },
+            "ranker": {
+              "ndcg": 0.14478944446676342,
+              "recall": 0.052493743021214255,
+              "hits": 31,
+              "unique": 150,
+              "positions": 725,
+              "head_share": 0.8441379310344828
+            }
+          }
+        },
+        "51+": {
+          "users": 454,
+          "with_targets": 326,
+          "targets": 7544,
+          "retrieved": 1465,
+          "methods": {
+            "popular": {
+              "ndcg": 0.05754459848812184,
+              "recall": 0.01110981102744526,
+              "hits": 90,
+              "unique": 101,
+              "positions": 2270,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.013173220258394357,
+              "recall": 0.005526459805268493,
+              "hits": 16,
+              "unique": 416,
+              "positions": 2270,
+              "head_share": 0.2431718061674009
+            },
+            "audience": {
+              "ndcg": 0.11138296258259027,
+              "recall": 0.024832220128189,
+              "hits": 168,
+              "unique": 203,
+              "positions": 2270,
+              "head_share": 0.9916299559471365
+            },
+            "hybrid": {
+              "ndcg": 0.10116109029645834,
+              "recall": 0.024292934275465815,
+              "hits": 151,
+              "unique": 286,
+              "positions": 2270,
+              "head_share": 0.9762114537444934
+            },
+            "als": {
+              "ndcg": 0.08807512134370263,
+              "recall": 0.0201781015836072,
+              "hits": 135,
+              "unique": 468,
+              "positions": 2270,
+              "head_share": 0.9317180616740088
+            },
+            "knn": {
+              "ndcg": 0.09093413690645993,
+              "recall": 0.03456598726858161,
+              "hits": 128,
+              "unique": 1109,
+              "positions": 2270,
+              "head_share": 0.486784140969163
+            },
+            "logistic": {
+              "ndcg": 0.1048437156819354,
+              "recall": 0.0291665073870044,
+              "hits": 155,
+              "unique": 380,
+              "positions": 2270,
+              "head_share": 0.8171806167400881
+            },
+            "catboost": {
+              "ndcg": 0.11177600871509262,
+              "recall": 0.030978144573416064,
+              "hits": 167,
+              "unique": 375,
+              "positions": 2270,
+              "head_share": 0.786784140969163
+            },
+            "ranker": {
+              "ndcg": 0.11552286279297434,
+              "recall": 0.04375591503371564,
+              "hits": 172,
+              "unique": 325,
+              "positions": 2270,
+              "head_share": 0.7136563876651982
+            }
+          }
+        },
+        "cold": {
+          "users": 600,
+          "with_targets": 83,
+          "targets": 141,
+          "retrieved": 3,
+          "methods": {
+            "popular": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "content": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 26,
+              "positions": 83,
+              "head_share": 0.0
+            },
+            "audience": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "hybrid": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "als": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "knn": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "logistic": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "catboost": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "ranker": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            }
+          }
+        }
+      },
+      "ranker_minus_hybrid": {
+        "users_count": 375,
+        "ndcg": {
+          "mean_difference": 0.015229936259128872,
+          "interval_95": [
+            -0.003218163921313089,
+            0.03360084345310872
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.020595768452088804,
+          "interval_95": [
+            0.0075394852181555555,
+            0.03510661405120257
+          ]
+        }
+      },
+      "hybrid_minus_audience": {
+        "users_count": 375,
+        "ndcg": {
+          "mean_difference": -0.008464869881709483,
+          "interval_95": [
+            -0.021748548181847058,
+            0.004468901527531258
+          ]
+        },
+        "recall": {
+          "mean_difference": -0.003863158674630304,
+          "interval_95": [
+            -0.01224739212037431,
+            0.003604914185819598
+          ]
+        }
+      }
+    },
+    "2022": {
+      "users": 600,
+      "with_targets": 395,
+      "targets": 6854,
+      "candidate_rows": 86884,
+      "positive_rows": 1318,
+      "catalog": 83771,
+      "retrieved_users": 287,
+      "preparation_s": 13.4171235419999,
+      "latency_ms": {
+        "retrieval_and_features": {
+          "median": 49.32431199995335,
+          "p95": 82.84468540223314
+        },
+        "ranker_and_sort": {
+          "median": 0.3527920016495045,
+          "p95": 0.8407285473367663
+        },
+        "combined": {
+          "median": 49.72766599530587,
+          "p95": 83.58198575151619
+        }
+      },
+      "retrieval": {
+        "popular": {
+          "mean_recall": 0.05077409454911442,
+          "mean_size": 40.0,
+          "hits": 356
+        },
+        "content": {
+          "mean_recall": 0.010967394296354153,
+          "mean_size": 40.0,
+          "hits": 59
+        },
+        "audience": {
+          "mean_recall": 0.10285104010789652,
+          "mean_size": 40.0,
+          "hits": 647
+        },
+        "hybrid": {
+          "mean_recall": 0.10305765253617133,
+          "mean_size": 40.0,
+          "hits": 668
+        },
+        "als": {
+          "mean_recall": 0.11050969418607523,
+          "mean_size": 40.0,
+          "hits": 710
+        },
+        "knn": {
+          "mean_recall": 0.06526217584462826,
+          "mean_size": 23.138333333333332,
+          "hits": 361
+        },
+        "union": {
+          "mean_recall": 0.20207160576944536,
+          "mean_size": 144.80666666666667,
+          "hits": 1318
+        }
+      },
+      "groups": {
+        "all": {
+          "users": 600,
+          "with_targets": 395,
+          "targets": 6854,
+          "retrieved": 1318,
+          "methods": {
+            "popular": {
+              "ndcg": 0.044235773529428354,
+              "recall": 0.01221329533374891,
+              "hits": 80,
+              "unique": 118,
+              "positions": 3000,
+              "head_share": 0.9986666666666667
+            },
+            "content": {
+              "ndcg": 0.007594934368745683,
+              "recall": 0.004078308318951846,
+              "hits": 14,
+              "unique": 520,
+              "positions": 3000,
+              "head_share": 0.2996666666666667
+            },
+            "audience": {
+              "ndcg": 0.07581345193512391,
+              "recall": 0.01921482933137103,
+              "hits": 136,
+              "unique": 249,
+              "positions": 3000,
+              "head_share": 0.9856666666666667
+            },
+            "hybrid": {
+              "ndcg": 0.08004910522460525,
+              "recall": 0.021565257806037783,
+              "hits": 148,
+              "unique": 336,
+              "positions": 3000,
+              "head_share": 0.9666666666666667
+            },
+            "als": {
+              "ndcg": 0.07175444284305708,
+              "recall": 0.0242411925173716,
+              "hits": 133,
+              "unique": 521,
+              "positions": 3000,
+              "head_share": 0.9433333333333334
+            },
+            "knn": {
+              "ndcg": 0.05891139298502717,
+              "recall": 0.019332608082984662,
+              "hits": 103,
+              "unique": 1217,
+              "positions": 3000,
+              "head_share": 0.5636666666666666
+            },
+            "logistic": {
+              "ndcg": 0.08548916428154248,
+              "recall": 0.029362476713192653,
+              "hits": 157,
+              "unique": 441,
+              "positions": 3000,
+              "head_share": 0.8266666666666667
+            },
+            "catboost": {
+              "ndcg": 0.10118663128890008,
+              "recall": 0.02951116237487301,
+              "hits": 172,
+              "unique": 417,
+              "positions": 3000,
+              "head_share": 0.799
+            },
+            "ranker": {
+              "ndcg": 0.10522311068708162,
+              "recall": 0.03318381697563118,
+              "hits": 188,
+              "unique": 381,
+              "positions": 3000,
+              "head_share": 0.7516666666666667
+            }
+          }
+        },
+        "0-5": {
+          "users": 0,
+          "with_targets": 0,
+          "targets": 0,
+          "retrieved": 0,
+          "methods": {
+            "popular": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "content": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "audience": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "hybrid": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "als": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "knn": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "logistic": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "catboost": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "ranker": {
+              "ndcg": null,
+              "recall": null,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            }
+          }
+        },
+        "6-50": {
+          "users": 122,
+          "with_targets": 40,
+          "targets": 507,
+          "retrieved": 138,
+          "methods": {
+            "popular": {
+              "ndcg": 0.05751962950372874,
+              "recall": 0.02012511938844581,
+              "hits": 11,
+              "unique": 20,
+              "positions": 610,
+              "head_share": 1.0
+            },
+            "content": {
+              "ndcg": 0.00967132018086354,
+              "recall": 0.0125,
+              "hits": 1,
+              "unique": 313,
+              "positions": 610,
+              "head_share": 0.36885245901639346
+            },
+            "audience": {
+              "ndcg": 0.09723512732129849,
+              "recall": 0.03253544081366662,
+              "hits": 18,
+              "unique": 114,
+              "positions": 610,
+              "head_share": 0.9819672131147541
+            },
+            "hybrid": {
+              "ndcg": 0.09829139273687827,
+              "recall": 0.036353888754203666,
+              "hits": 19,
+              "unique": 156,
+              "positions": 610,
+              "head_share": 0.9754098360655737
+            },
+            "als": {
+              "ndcg": 0.10808092432386782,
+              "recall": 0.0439696330736853,
+              "hits": 20,
+              "unique": 137,
+              "positions": 610,
+              "head_share": 0.9950819672131147
+            },
+            "knn": {
+              "ndcg": 0.04036832357918447,
+              "recall": 0.020055916305916306,
+              "hits": 7,
+              "unique": 270,
+              "positions": 610,
+              "head_share": 0.7885245901639344
+            },
+            "logistic": {
+              "ndcg": 0.08838276032385964,
+              "recall": 0.03231089633640475,
+              "hits": 16,
+              "unique": 175,
+              "positions": 610,
+              "head_share": 0.8967213114754098
+            },
+            "catboost": {
+              "ndcg": 0.08551995904149627,
+              "recall": 0.03969666367904691,
+              "hits": 17,
+              "unique": 160,
+              "positions": 610,
+              "head_share": 0.8688524590163934
+            },
+            "ranker": {
+              "ndcg": 0.10397618194546025,
+              "recall": 0.041176685828380195,
+              "hits": 19,
+              "unique": 157,
+              "positions": 610,
+              "head_share": 0.8590163934426229
+            }
+          }
+        },
+        "51+": {
+          "users": 478,
+          "with_targets": 355,
+          "targets": 6347,
+          "retrieved": 1180,
+          "methods": {
+            "popular": {
+              "ndcg": 0.042739001025281845,
+              "recall": 0.011321822200825317,
+              "hits": 69,
+              "unique": 118,
+              "positions": 2390,
+              "head_share": 0.998326359832636
+            },
+            "content": {
+              "ndcg": 0.007360975404000008,
+              "recall": 0.0031293853126365613,
+              "hits": 13,
+              "unique": 396,
+              "positions": 2390,
+              "head_share": 0.2820083682008368
+            },
+            "audience": {
+              "ndcg": 0.07339974203245635,
+              "recall": 0.017713915361534913,
+              "hits": 118,
+              "unique": 225,
+              "positions": 2390,
+              "head_share": 0.9866108786610879
+            },
+            "hybrid": {
+              "ndcg": 0.07799363620913785,
+              "recall": 0.019898933192159945,
+              "hits": 129,
+              "unique": 307,
+              "positions": 2390,
+              "head_share": 0.9644351464435147
+            },
+            "als": {
+              "ndcg": 0.06766131816916295,
+              "recall": 0.022018269637786952,
+              "hits": 113,
+              "unique": 511,
+              "positions": 2390,
+              "head_share": 0.9301255230125522
+            },
+            "knn": {
+              "ndcg": 0.061000752918079874,
+              "recall": 0.01925110856490786,
+              "hits": 96,
+              "unique": 1138,
+              "positions": 2390,
+              "head_share": 0.5062761506276151
+            },
+            "logistic": {
+              "ndcg": 0.08516312529085886,
+              "recall": 0.02903026041761946,
+              "hits": 141,
+              "unique": 420,
+              "positions": 2390,
+              "head_share": 0.8087866108786611
+            },
+            "catboost": {
+              "ndcg": 0.10295189013367798,
+              "recall": 0.028363500256092848,
+              "hits": 155,
+              "unique": 399,
+              "positions": 2390,
+              "head_share": 0.7811715481171548
+            },
+            "ranker": {
+              "ndcg": 0.1053636097002221,
+              "recall": 0.032283212034476365,
+              "hits": 169,
+              "unique": 356,
+              "positions": 2390,
+              "head_share": 0.7242677824267783
+            }
+          }
+        },
+        "cold": {
+          "users": 600,
+          "with_targets": 54,
+          "targets": 109,
+          "retrieved": 0,
+          "methods": {
+            "popular": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "content": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 18,
+              "positions": 55,
+              "head_share": 0.0
+            },
+            "audience": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "hybrid": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "als": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "knn": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "logistic": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "catboost": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            },
+            "ranker": {
+              "ndcg": 0.0,
+              "recall": 0.0,
+              "hits": 0,
+              "unique": 0,
+              "positions": 0,
+              "head_share": null
+            }
+          }
+        }
+      },
+      "ranker_minus_hybrid": {
+        "users_count": 395,
+        "ndcg": {
+          "mean_difference": 0.02517400546247639,
+          "interval_95": [
+            0.0077583187355414794,
+            0.04326151762100697
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.011618559169593394,
+          "interval_95": [
+            0.0035810255378534274,
+            0.020020626236972008
+          ]
+        }
+      },
+      "hybrid_minus_audience": {
+        "users_count": 395,
+        "ndcg": {
+          "mean_difference": 0.004235653289481358,
+          "interval_95": [
+            -0.006897482864173967,
+            0.015248809014202409
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.0023504284746667563,
+          "interval_95": [
+            -0.0033590095575618873,
+            0.008238847367283595
+          ]
+        }
+      }
+    }
+  }
+}

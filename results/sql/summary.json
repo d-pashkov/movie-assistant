@@ -1,0 +1,3617 @@
+{
+  "dataset": "MovieLens 32M",
+  "cutoff_unix_seconds_exclusive": 1577836800,
+  "privacy": "No user identifiers or user-level outputs are included.",
+  "popular_movies_top10": [
+    {
+      "movie_id": 318,
+      "rating_count": 102929,
+      "mean_rating": 4.404613860039444
+    },
+    {
+      "movie_id": 356,
+      "rating_count": 100296,
+      "mean_rating": 4.052743878120762
+    },
+    {
+      "movie_id": 296,
+      "rating_count": 98409,
+      "mean_rating": 4.196968773181315
+    },
+    {
+      "movie_id": 2571,
+      "rating_count": 93808,
+      "mean_rating": 4.156436551253624
+    },
+    {
+      "movie_id": 593,
+      "rating_count": 90330,
+      "mean_rating": 4.148367098416916
+    },
+    {
+      "movie_id": 260,
+      "rating_count": 85010,
+      "mean_rating": 4.099823550170568
+    },
+    {
+      "movie_id": 2959,
+      "rating_count": 77332,
+      "mean_rating": 4.228779806548388
+    },
+    {
+      "movie_id": 480,
+      "rating_count": 75233,
+      "mean_rating": 3.6986229447184082
+    },
+    {
+      "movie_id": 527,
+      "rating_count": 73849,
+      "mean_rating": 4.23699034516378
+    },
+    {
+      "movie_id": 4993,
+      "rating_count": 73122,
+      "mean_rating": 4.0921336943737865
+    }
+  ],
+  "genre_top10_min_ratings": 100,
+  "genre_top10": [
+    {
+      "genre": "Action",
+      "genre_rank": 1,
+      "movie_id": 170705,
+      "title": "Band of Brothers (2001)",
+      "rating_count": 2811,
+      "mean_rating": 4.426538598363572
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 2,
+      "movie_id": 2019,
+      "title": "Seven Samurai (Shichinin no samurai) (1954)",
+      "rating_count": 16531,
+      "mean_rating": 4.249621922448733
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 3,
+      "movie_id": 2959,
+      "title": "Fight Club (1999)",
+      "rating_count": 77332,
+      "mean_rating": 4.228779806548388
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 4,
+      "movie_id": 286897,
+      "title": "Spider-Man: Across the Spider-Verse (2023)",
+      "rating_count": 1133,
+      "mean_rating": 4.207413945278023
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 5,
+      "movie_id": 908,
+      "title": "North by Northwest (1959)",
+      "rating_count": 20093,
+      "mean_rating": 4.187254267655402
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 6,
+      "movie_id": 195159,
+      "title": "Spider-Man: Into the Spider-Verse (2018)",
+      "rating_count": 10434,
+      "mean_rating": 4.1852597278129196
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 7,
+      "movie_id": 6016,
+      "title": "City of God (Cidade de Deus) (2002)",
+      "rating_count": 25688,
+      "mean_rating": 4.178663189037683
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 8,
+      "movie_id": 228099,
+      "title": "Firefly (2002)",
+      "rating_count": 922,
+      "mean_rating": 4.1757049891540134
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 9,
+      "movie_id": 58559,
+      "title": "Dark Knight, The (2008)",
+      "rating_count": 59334,
+      "mean_rating": 4.173349175851957
+    },
+    {
+      "genre": "Action",
+      "genre_rank": 10,
+      "movie_id": 3030,
+      "title": "Yojimbo (1961)",
+      "rating_count": 5053,
+      "mean_rating": 4.171581238867999
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 1,
+      "movie_id": 163809,
+      "title": "Over the Garden Wall (2013)",
+      "rating_count": 1397,
+      "mean_rating": 4.2637795275590555
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 2,
+      "movie_id": 2019,
+      "title": "Seven Samurai (Shichinin no samurai) (1954)",
+      "rating_count": 16531,
+      "mean_rating": 4.249621922448733
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 3,
+      "movie_id": 5618,
+      "title": "Spirited Away (Sen to Chihiro no kamikakushi) (2001)",
+      "rating_count": 33333,
+      "mean_rating": 4.213107131071311
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 4,
+      "movie_id": 286897,
+      "title": "Spider-Man: Across the Spider-Verse (2023)",
+      "rating_count": 1133,
+      "mean_rating": 4.207413945278023
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 5,
+      "movie_id": 908,
+      "title": "North by Northwest (1959)",
+      "rating_count": 20093,
+      "mean_rating": 4.187254267655402
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 6,
+      "movie_id": 195159,
+      "title": "Spider-Man: Into the Spider-Verse (2018)",
+      "rating_count": 10434,
+      "mean_rating": 4.1852597278129196
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 7,
+      "movie_id": 6016,
+      "title": "City of God (Cidade de Deus) (2002)",
+      "rating_count": 25688,
+      "mean_rating": 4.178663189037683
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 8,
+      "movie_id": 228099,
+      "title": "Firefly (2002)",
+      "rating_count": 922,
+      "mean_rating": 4.1757049891540134
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 9,
+      "movie_id": 3030,
+      "title": "Yojimbo (1961)",
+      "rating_count": 5053,
+      "mean_rating": 4.171581238867999
+    },
+    {
+      "genre": "Adventure",
+      "genre_rank": 10,
+      "movie_id": 3000,
+      "title": "Princess Mononoke (Mononoke-hime) (1997)",
+      "rating_count": 17730,
+      "mean_rating": 4.164156796390299
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 1,
+      "movie_id": 163809,
+      "title": "Over the Garden Wall (2013)",
+      "rating_count": 1397,
+      "mean_rating": 4.2637795275590555
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 2,
+      "movie_id": 5618,
+      "title": "Spirited Away (Sen to Chihiro no kamikakushi) (2001)",
+      "rating_count": 33333,
+      "mean_rating": 4.213107131071311
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 3,
+      "movie_id": 286897,
+      "title": "Spider-Man: Across the Spider-Verse (2023)",
+      "rating_count": 1133,
+      "mean_rating": 4.207413945278023
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 4,
+      "movie_id": 195159,
+      "title": "Spider-Man: Into the Spider-Verse (2018)",
+      "rating_count": 10434,
+      "mean_rating": 4.1852597278129196
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 5,
+      "movie_id": 157373,
+      "title": "It's Such a Beautiful Day (2011)",
+      "rating_count": 330,
+      "mean_rating": 4.180303030303031
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 6,
+      "movie_id": 3000,
+      "title": "Princess Mononoke (Mononoke-hime) (1997)",
+      "rating_count": 17730,
+      "mean_rating": 4.164156796390299
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 7,
+      "movie_id": 5971,
+      "title": "My Neighbor Totoro (Tonari no Totoro) (1988)",
+      "rating_count": 13556,
+      "mean_rating": 4.161773384479197
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 8,
+      "movie_id": 170777,
+      "title": "There Once Was a Dog (1982)",
+      "rating_count": 428,
+      "mean_rating": 4.161214953271028
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 9,
+      "movie_id": 160718,
+      "title": "Piper (2016)",
+      "rating_count": 1918,
+      "mean_rating": 4.15354535974974
+    },
+    {
+      "genre": "Animation",
+      "genre_rank": 10,
+      "movie_id": 163134,
+      "title": "Your Name. (2016)",
+      "rating_count": 3764,
+      "mean_rating": 4.143597236981934
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 1,
+      "movie_id": 5971,
+      "title": "My Neighbor Totoro (Tonari no Totoro) (1988)",
+      "rating_count": 13556,
+      "mean_rating": 4.161773384479197
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 2,
+      "movie_id": 170777,
+      "title": "There Once Was a Dog (1982)",
+      "rating_count": 428,
+      "mean_rating": 4.161214953271028
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 3,
+      "movie_id": 1148,
+      "title": "Wallace & Gromit: The Wrong Trousers (1993)",
+      "rating_count": 17652,
+      "mean_rating": 4.111800362565148
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 4,
+      "movie_id": 745,
+      "title": "Wallace & Gromit: A Close Shave (1995)",
+      "rating_count": 13944,
+      "mean_rating": 4.095309810671257
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 5,
+      "movie_id": 6350,
+      "title": "Laputa: Castle in the Sky (Tenkû no shiro Rapyuta) (1986)",
+      "rating_count": 7539,
+      "mean_rating": 4.080183048149622
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 6,
+      "movie_id": 134849,
+      "title": "Duck Amuck (1953)",
+      "rating_count": 406,
+      "mean_rating": 4.054187192118227
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 7,
+      "movie_id": 1223,
+      "title": "Grand Day Out with Wallace and Gromit, A (1989)",
+      "rating_count": 8854,
+      "mean_rating": 4.042918454935623
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 8,
+      "movie_id": 167792,
+      "title": "What's Opera, Doc? (1957)",
+      "rating_count": 199,
+      "mean_rating": 4.040201005025126
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 9,
+      "movie_id": 953,
+      "title": "It's a Wonderful Life (1946)",
+      "rating_count": 18374,
+      "mean_rating": 4.039131381299662
+    },
+    {
+      "genre": "Children",
+      "genre_rank": 10,
+      "movie_id": 26662,
+      "title": "Kiki's Delivery Service (Majo no takkyûbin) (1989)",
+      "rating_count": 6855,
+      "mean_rating": 4.037417943107221
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 1,
+      "movie_id": 202439,
+      "title": "Parasite (2019)",
+      "rating_count": 11670,
+      "mean_rating": 4.312253641816624
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 2,
+      "movie_id": 750,
+      "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+      "rating_count": 32830,
+      "mean_rating": 4.2026804751751445
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 3,
+      "movie_id": 296,
+      "title": "Pulp Fiction (1994)",
+      "rating_count": 98409,
+      "mean_rating": 4.196968773181315
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 4,
+      "movie_id": 157373,
+      "title": "It's Such a Beautiful Day (2011)",
+      "rating_count": 330,
+      "mean_rating": 4.180303030303031
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 5,
+      "movie_id": 170777,
+      "title": "There Once Was a Dog (1982)",
+      "rating_count": 428,
+      "mean_rating": 4.161214953271028
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 6,
+      "movie_id": 2324,
+      "title": "Life Is Beautiful (La Vita è bella) (1997)",
+      "rating_count": 29819,
+      "mean_rating": 4.150373922666756
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 7,
+      "movie_id": 950,
+      "title": "Thin Man, The (1934)",
+      "rating_count": 3837,
+      "mean_rating": 4.143992702632265
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 8,
+      "movie_id": 1234,
+      "title": "Sting, The (1973)",
+      "rating_count": 18416,
+      "mean_rating": 4.143217854039965
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 9,
+      "movie_id": 1136,
+      "title": "Monty Python and the Holy Grail (1975)",
+      "rating_count": 46508,
+      "mean_rating": 4.1356325793411886
+    },
+    {
+      "genre": "Comedy",
+      "genre_rank": 10,
+      "movie_id": 898,
+      "title": "Philadelphia Story, The (1940)",
+      "rating_count": 7445,
+      "mean_rating": 4.131497649429147
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 1,
+      "movie_id": 318,
+      "title": "Shawshank Redemption, The (1994)",
+      "rating_count": 102929,
+      "mean_rating": 4.404613860039444
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 2,
+      "movie_id": 858,
+      "title": "Godfather, The (1972)",
+      "rating_count": 66440,
+      "mean_rating": 4.317030403371463
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 3,
+      "movie_id": 50,
+      "title": "Usual Suspects, The (1995)",
+      "rating_count": 67750,
+      "mean_rating": 4.265070110701107
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 4,
+      "movie_id": 1221,
+      "title": "Godfather: Part II, The (1974)",
+      "rating_count": 43111,
+      "mean_rating": 4.26446846512491
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 5,
+      "movie_id": 2959,
+      "title": "Fight Club (1999)",
+      "rating_count": 77332,
+      "mean_rating": 4.228779806548388
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 6,
+      "movie_id": 296,
+      "title": "Pulp Fiction (1994)",
+      "rating_count": 98409,
+      "mean_rating": 4.196968773181315
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 7,
+      "movie_id": 1213,
+      "title": "Goodfellas (1990)",
+      "rating_count": 42003,
+      "mean_rating": 4.188427017117825
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 8,
+      "movie_id": 3435,
+      "title": "Double Indemnity (1944)",
+      "rating_count": 6586,
+      "mean_rating": 4.183495293045855
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 9,
+      "movie_id": 6016,
+      "title": "City of God (Cidade de Deus) (2002)",
+      "rating_count": 25688,
+      "mean_rating": 4.178663189037683
+    },
+    {
+      "genre": "Crime",
+      "genre_rank": 10,
+      "movie_id": 58559,
+      "title": "Dark Knight, The (2008)",
+      "rating_count": 59334,
+      "mean_rating": 4.173349175851957
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 1,
+      "movie_id": 171011,
+      "title": "Planet Earth II (2016)",
+      "rating_count": 1956,
+      "mean_rating": 4.4468302658486705
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 2,
+      "movie_id": 159817,
+      "title": "Planet Earth (2006)",
+      "rating_count": 2948,
+      "mean_rating": 4.444369063772049
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 3,
+      "movie_id": 179135,
+      "title": "Blue Planet II (2017)",
+      "rating_count": 1163,
+      "mean_rating": 4.300085984522786
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 4,
+      "movie_id": 142115,
+      "title": "The Blue Planet (2001)",
+      "rating_count": 1061,
+      "mean_rating": 4.247408105560791
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 5,
+      "movie_id": 105250,
+      "title": "Century of the Self, The (2002)",
+      "rating_count": 395,
+      "mean_rating": 4.232911392405064
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 6,
+      "movie_id": 100044,
+      "title": "Human Planet (2011)",
+      "rating_count": 489,
+      "mean_rating": 4.173824130879345
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 7,
+      "movie_id": 92475,
+      "title": "All Watched Over by Machines of Loving Grace (2011)",
+      "rating_count": 235,
+      "mean_rating": 4.134042553191489
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 8,
+      "movie_id": 131724,
+      "title": "The Jinx: The Life and Deaths of Robert Durst (2015)",
+      "rating_count": 1285,
+      "mean_rating": 4.131128404669261
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 9,
+      "movie_id": 93040,
+      "title": "Civil War, The (1990)",
+      "rating_count": 545,
+      "mean_rating": 4.130275229357798
+    },
+    {
+      "genre": "Documentary",
+      "genre_rank": 10,
+      "movie_id": 1147,
+      "title": "When We Were Kings (1996)",
+      "rating_count": 3998,
+      "mean_rating": 4.12631315657829
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 1,
+      "movie_id": 170705,
+      "title": "Band of Brothers (2001)",
+      "rating_count": 2811,
+      "mean_rating": 4.426538598363572
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 2,
+      "movie_id": 318,
+      "title": "Shawshank Redemption, The (1994)",
+      "rating_count": 102929,
+      "mean_rating": 4.404613860039444
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 3,
+      "movie_id": 858,
+      "title": "Godfather, The (1972)",
+      "rating_count": 66440,
+      "mean_rating": 4.317030403371463
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 4,
+      "movie_id": 202439,
+      "title": "Parasite (2019)",
+      "rating_count": 11670,
+      "mean_rating": 4.312253641816624
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 5,
+      "movie_id": 198185,
+      "title": "Twin Peaks (1989)",
+      "rating_count": 1140,
+      "mean_rating": 4.298684210526316
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 6,
+      "movie_id": 220528,
+      "title": "Twelve Angry Men (1954)",
+      "rating_count": 449,
+      "mean_rating": 4.28619153674833
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 7,
+      "movie_id": 1203,
+      "title": "12 Angry Men (1957)",
+      "rating_count": 21863,
+      "mean_rating": 4.265311256460687
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 8,
+      "movie_id": 1221,
+      "title": "Godfather: Part II, The (1974)",
+      "rating_count": 43111,
+      "mean_rating": 4.26446846512491
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 9,
+      "movie_id": 163809,
+      "title": "Over the Garden Wall (2013)",
+      "rating_count": 1397,
+      "mean_rating": 4.2637795275590555
+    },
+    {
+      "genre": "Drama",
+      "genre_rank": 10,
+      "movie_id": 2019,
+      "title": "Seven Samurai (Shichinin no samurai) (1954)",
+      "rating_count": 16531,
+      "mean_rating": 4.249621922448733
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 1,
+      "movie_id": 5618,
+      "title": "Spirited Away (Sen to Chihiro no kamikakushi) (2001)",
+      "rating_count": 33333,
+      "mean_rating": 4.213107131071311
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 2,
+      "movie_id": 3000,
+      "title": "Princess Mononoke (Mononoke-hime) (1997)",
+      "rating_count": 17730,
+      "mean_rating": 4.164156796390299
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 3,
+      "movie_id": 5971,
+      "title": "My Neighbor Totoro (Tonari no Totoro) (1988)",
+      "rating_count": 13556,
+      "mean_rating": 4.161773384479197
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 4,
+      "movie_id": 163134,
+      "title": "Your Name. (2016)",
+      "rating_count": 3764,
+      "mean_rating": 4.143597236981934
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 5,
+      "movie_id": 1136,
+      "title": "Monty Python and the Holy Grail (1975)",
+      "rating_count": 46508,
+      "mean_rating": 4.1356325793411886
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 6,
+      "movie_id": 1197,
+      "title": "Princess Bride, The (1987)",
+      "rating_count": 46957,
+      "mean_rating": 4.119108972038248
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 7,
+      "movie_id": 252710,
+      "title": "Attack On Titan (2013)",
+      "rating_count": 283,
+      "mean_rating": 4.118374558303887
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 8,
+      "movie_id": 31658,
+      "title": "Howl's Moving Castle (Hauru no ugoku shiro) (2004)",
+      "rating_count": 16009,
+      "mean_rating": 4.112218127303392
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 9,
+      "movie_id": 7099,
+      "title": "Nausicaä of the Valley of the Wind (Kaze no tani no Naushika) (1984)",
+      "rating_count": 7392,
+      "mean_rating": 4.108901515151516
+    },
+    {
+      "genre": "Fantasy",
+      "genre_rank": 10,
+      "movie_id": 7153,
+      "title": "Lord of the Rings: The Return of the King, The (2003)",
+      "rating_count": 67449,
+      "mean_rating": 4.094360183249567
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 1,
+      "movie_id": 922,
+      "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+      "rating_count": 9072,
+      "mean_rating": 4.195767195767195
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 2,
+      "movie_id": 1212,
+      "title": "Third Man, The (1949)",
+      "rating_count": 8823,
+      "mean_rating": 4.184687747931543
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 3,
+      "movie_id": 3435,
+      "title": "Double Indemnity (1944)",
+      "rating_count": 6586,
+      "mean_rating": 4.183495293045855
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 4,
+      "movie_id": 7926,
+      "title": "High and Low (Tengoku to jigoku) (1963)",
+      "rating_count": 1260,
+      "mean_rating": 4.164285714285715
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 5,
+      "movie_id": 1252,
+      "title": "Chinatown (1974)",
+      "rating_count": 20730,
+      "mean_rating": 4.154630969609262
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 6,
+      "movie_id": 1260,
+      "title": "M (1931)",
+      "rating_count": 5728,
+      "mean_rating": 4.151099860335195
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 7,
+      "movie_id": 1284,
+      "title": "Big Sleep, The (1946)",
+      "rating_count": 6665,
+      "mean_rating": 4.150637659414854
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 8,
+      "movie_id": 930,
+      "title": "Notorious (1946)",
+      "rating_count": 5962,
+      "mean_rating": 4.146511237839651
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 9,
+      "movie_id": 913,
+      "title": "Maltese Falcon, The (1941)",
+      "rating_count": 14190,
+      "mean_rating": 4.145630725863284
+    },
+    {
+      "genre": "Film-Noir",
+      "genre_rank": 10,
+      "movie_id": 1248,
+      "title": "Touch of Evil (1958)",
+      "rating_count": 5718,
+      "mean_rating": 4.1243441762854145
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 1,
+      "movie_id": 593,
+      "title": "Silence of the Lambs, The (1991)",
+      "rating_count": 90330,
+      "mean_rating": 4.148367098416916
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 2,
+      "movie_id": 1214,
+      "title": "Alien (1979)",
+      "rating_count": 45211,
+      "mean_rating": 4.068401495211343
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 3,
+      "movie_id": 1219,
+      "title": "Psycho (1960)",
+      "rating_count": 27027,
+      "mean_rating": 4.062511562511562
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 4,
+      "movie_id": 1258,
+      "title": "Shining, The (1980)",
+      "rating_count": 38640,
+      "mean_rating": 4.036438923395445
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 5,
+      "movie_id": 115122,
+      "title": "What We Do in the Shadows (2014)",
+      "rating_count": 4918,
+      "mean_rating": 4.010166734444896
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 6,
+      "movie_id": 1200,
+      "title": "Aliens (1986)",
+      "rating_count": 38846,
+      "mean_rating": 4.00725943469083
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 7,
+      "movie_id": 2762,
+      "title": "Sixth Sense, The (1999)",
+      "rating_count": 57010,
+      "mean_rating": 4.003209963164357
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 8,
+      "movie_id": 168250,
+      "title": "Get Out (2017)",
+      "rating_count": 11679,
+      "mean_rating": 3.991137939892114
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 9,
+      "movie_id": 27033,
+      "title": "Kingdom II, The (Riget II) (1997)",
+      "rating_count": 283,
+      "mean_rating": 3.9858657243816253
+    },
+    {
+      "genre": "Horror",
+      "genre_rank": 10,
+      "movie_id": 2810,
+      "title": "Perfect Blue (1997)",
+      "rating_count": 2826,
+      "mean_rating": 3.976645435244161
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 1,
+      "movie_id": 58559,
+      "title": "Dark Knight, The (2008)",
+      "rating_count": 59334,
+      "mean_rating": 4.173349175851957
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 2,
+      "movie_id": 79132,
+      "title": "Inception (2010)",
+      "rating_count": 57931,
+      "mean_rating": 4.157169736410557
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 3,
+      "movie_id": 109487,
+      "title": "Interstellar (2014)",
+      "rating_count": 37157,
+      "mean_rating": 4.133447264310897
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 4,
+      "movie_id": 91529,
+      "title": "Dark Knight Rises, The (2012)",
+      "rating_count": 30369,
+      "mean_rating": 3.963564819388192
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 5,
+      "movie_id": 111759,
+      "title": "Edge of Tomorrow (2014)",
+      "rating_count": 19760,
+      "mean_rating": 3.9581983805668015
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 6,
+      "movie_id": 33794,
+      "title": "Batman Begins (2005)",
+      "rating_count": 41686,
+      "mean_rating": 3.9204049321115004
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 7,
+      "movie_id": 44191,
+      "title": "V for Vendetta (2006)",
+      "rating_count": 35173,
+      "mean_rating": 3.903846700594206
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 8,
+      "movie_id": 76093,
+      "title": "How to Train Your Dragon (2010)",
+      "rating_count": 20142,
+      "mean_rating": 3.899736868235528
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 9,
+      "movie_id": 88125,
+      "title": "Harry Potter and the Deathly Hallows: Part 2 (2011)",
+      "rating_count": 20227,
+      "mean_rating": 3.891531121767934
+    },
+    {
+      "genre": "IMAX",
+      "genre_rank": 10,
+      "movie_id": 1797,
+      "title": "Everest (1998)",
+      "rating_count": 1934,
+      "mean_rating": 3.8790072388831436
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 1,
+      "movie_id": 2859,
+      "title": "Stop Making Sense (1984)",
+      "rating_count": 2622,
+      "mean_rating": 4.122616323417239
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 2,
+      "movie_id": 1256,
+      "title": "Duck Soup (1933)",
+      "rating_count": 6391,
+      "mean_rating": 4.076748552652167
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 3,
+      "movie_id": 899,
+      "title": "Singin' in the Rain (1952)",
+      "rating_count": 12913,
+      "mean_rating": 4.044915976148068
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 4,
+      "movie_id": 945,
+      "title": "Top Hat (1935)",
+      "rating_count": 2308,
+      "mean_rating": 4.034662045060658
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 5,
+      "movie_id": 7132,
+      "title": "Night at the Opera, A (1935)",
+      "rating_count": 1989,
+      "mean_rating": 3.9798893916540976
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 6,
+      "movie_id": 1066,
+      "title": "Shall We Dance (1937)",
+      "rating_count": 1477,
+      "mean_rating": 3.9739336492890995
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 7,
+      "movie_id": 6660,
+      "title": "Red Shoes, The (1948)",
+      "rating_count": 901,
+      "mean_rating": 3.960044395116537
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 8,
+      "movie_id": 8542,
+      "title": "Day at the Races, A (1937)",
+      "rating_count": 1040,
+      "mean_rating": 3.957692307692308
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 9,
+      "movie_id": 118302,
+      "title": "The Pokrovsky Gates (1983)",
+      "rating_count": 118,
+      "mean_rating": 3.957627118644068
+    },
+    {
+      "genre": "Musical",
+      "genre_rank": 10,
+      "movie_id": 2677,
+      "title": "Buena Vista Social Club (1999)",
+      "rating_count": 2877,
+      "mean_rating": 3.954466458116093
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 1,
+      "movie_id": 198185,
+      "title": "Twin Peaks (1989)",
+      "rating_count": 1140,
+      "mean_rating": 4.298684210526316
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 2,
+      "movie_id": 50,
+      "title": "Usual Suspects, The (1995)",
+      "rating_count": 67750,
+      "mean_rating": 4.265070110701107
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 3,
+      "movie_id": 904,
+      "title": "Rear Window (1954)",
+      "rating_count": 24883,
+      "mean_rating": 4.226700960495117
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 4,
+      "movie_id": 908,
+      "title": "North by Northwest (1959)",
+      "rating_count": 20093,
+      "mean_rating": 4.187254267655402
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 5,
+      "movie_id": 1212,
+      "title": "Third Man, The (1949)",
+      "rating_count": 8823,
+      "mean_rating": 4.184687747931543
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 6,
+      "movie_id": 79132,
+      "title": "Inception (2010)",
+      "rating_count": 57931,
+      "mean_rating": 4.157169736410557
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 7,
+      "movie_id": 1252,
+      "title": "Chinatown (1974)",
+      "rating_count": 20730,
+      "mean_rating": 4.154630969609262
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 8,
+      "movie_id": 1284,
+      "title": "Big Sleep, The (1946)",
+      "rating_count": 6665,
+      "mean_rating": 4.150637659414854
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 9,
+      "movie_id": 913,
+      "title": "Maltese Falcon, The (1941)",
+      "rating_count": 14190,
+      "mean_rating": 4.145630725863284
+    },
+    {
+      "genre": "Mystery",
+      "genre_rank": 10,
+      "movie_id": 4226,
+      "title": "Memento (2000)",
+      "rating_count": 53658,
+      "mean_rating": 4.14160050691416
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 1,
+      "movie_id": 44555,
+      "title": "Lives of Others, The (Das leben der Anderen) (2006)",
+      "rating_count": 12273,
+      "mean_rating": 4.198769656970586
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 2,
+      "movie_id": 922,
+      "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+      "rating_count": 9072,
+      "mean_rating": 4.195767195767195
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 3,
+      "movie_id": 912,
+      "title": "Casablanca (1942)",
+      "rating_count": 32190,
+      "mean_rating": 4.194516930723827
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 4,
+      "movie_id": 908,
+      "title": "North by Northwest (1959)",
+      "rating_count": 20093,
+      "mean_rating": 4.187254267655402
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 5,
+      "movie_id": 26587,
+      "title": "Decalogue, The (Dekalog) (1989)",
+      "rating_count": 654,
+      "mean_rating": 4.168960244648318
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 6,
+      "movie_id": 2324,
+      "title": "Life Is Beautiful (La Vita è bella) (1997)",
+      "rating_count": 29819,
+      "mean_rating": 4.150373922666756
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 7,
+      "movie_id": 930,
+      "title": "Notorious (1946)",
+      "rating_count": 5962,
+      "mean_rating": 4.146511237839651
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 8,
+      "movie_id": 163134,
+      "title": "Your Name. (2016)",
+      "rating_count": 3764,
+      "mean_rating": 4.143597236981934
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 9,
+      "movie_id": 2920,
+      "title": "Children of Paradise (Les enfants du paradis) (1945)",
+      "rating_count": 1239,
+      "mean_rating": 4.1392251815980625
+    },
+    {
+      "genre": "Romance",
+      "genre_rank": 10,
+      "movie_id": 898,
+      "title": "Philadelphia Story, The (1940)",
+      "rating_count": 7445,
+      "mean_rating": 4.131497649429147
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 1,
+      "movie_id": 286897,
+      "title": "Spider-Man: Across the Spider-Verse (2023)",
+      "rating_count": 1133,
+      "mean_rating": 4.207413945278023
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 2,
+      "movie_id": 195159,
+      "title": "Spider-Man: Into the Spider-Verse (2018)",
+      "rating_count": 10434,
+      "mean_rating": 4.1852597278129196
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 3,
+      "movie_id": 228099,
+      "title": "Firefly (2002)",
+      "rating_count": 922,
+      "mean_rating": 4.1757049891540134
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 4,
+      "movie_id": 79132,
+      "title": "Inception (2010)",
+      "rating_count": 57931,
+      "mean_rating": 4.157169736410557
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 5,
+      "movie_id": 2571,
+      "title": "Matrix, The (1999)",
+      "rating_count": 93808,
+      "mean_rating": 4.156436551253624
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 6,
+      "movie_id": 109487,
+      "title": "Interstellar (2014)",
+      "rating_count": 37157,
+      "mean_rating": 4.133447264310897
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 7,
+      "movie_id": 1196,
+      "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+      "rating_count": 72151,
+      "mean_rating": 4.13035162367812
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 8,
+      "movie_id": 252710,
+      "title": "Attack On Titan (2013)",
+      "rating_count": 283,
+      "mean_rating": 4.118374558303887
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 9,
+      "movie_id": 48780,
+      "title": "Prestige, The (2006)",
+      "rating_count": 32965,
+      "mean_rating": 4.1177309267404825
+    },
+    {
+      "genre": "Sci-Fi",
+      "genre_rank": 10,
+      "movie_id": 541,
+      "title": "Blade Runner (1982)",
+      "rating_count": 46289,
+      "mean_rating": 4.110004536714986
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 1,
+      "movie_id": 50,
+      "title": "Usual Suspects, The (1995)",
+      "rating_count": 67750,
+      "mean_rating": 4.265070110701107
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 2,
+      "movie_id": 2959,
+      "title": "Fight Club (1999)",
+      "rating_count": 77332,
+      "mean_rating": 4.228779806548388
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 3,
+      "movie_id": 904,
+      "title": "Rear Window (1954)",
+      "rating_count": 24883,
+      "mean_rating": 4.226700960495117
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 4,
+      "movie_id": 44555,
+      "title": "Lives of Others, The (Das leben der Anderen) (2006)",
+      "rating_count": 12273,
+      "mean_rating": 4.198769656970586
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 5,
+      "movie_id": 296,
+      "title": "Pulp Fiction (1994)",
+      "rating_count": 98409,
+      "mean_rating": 4.196968773181315
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 6,
+      "movie_id": 908,
+      "title": "North by Northwest (1959)",
+      "rating_count": 20093,
+      "mean_rating": 4.187254267655402
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 7,
+      "movie_id": 1212,
+      "title": "Third Man, The (1949)",
+      "rating_count": 8823,
+      "mean_rating": 4.184687747931543
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 8,
+      "movie_id": 6016,
+      "title": "City of God (Cidade de Deus) (2002)",
+      "rating_count": 25688,
+      "mean_rating": 4.178663189037683
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 9,
+      "movie_id": 7926,
+      "title": "High and Low (Tengoku to jigoku) (1963)",
+      "rating_count": 1260,
+      "mean_rating": 4.164285714285715
+    },
+    {
+      "genre": "Thriller",
+      "genre_rank": 10,
+      "movie_id": 79132,
+      "title": "Inception (2010)",
+      "rating_count": 57931,
+      "mean_rating": 4.157169736410557
+    },
+    {
+      "genre": "War",
+      "genre_rank": 1,
+      "movie_id": 170705,
+      "title": "Band of Brothers (2001)",
+      "rating_count": 2811,
+      "mean_rating": 4.426538598363572
+    },
+    {
+      "genre": "War",
+      "genre_rank": 2,
+      "movie_id": 527,
+      "title": "Schindler's List (1993)",
+      "rating_count": 73849,
+      "mean_rating": 4.23699034516378
+    },
+    {
+      "genre": "War",
+      "genre_rank": 3,
+      "movie_id": 750,
+      "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+      "rating_count": 32830,
+      "mean_rating": 4.2026804751751445
+    },
+    {
+      "genre": "War",
+      "genre_rank": 4,
+      "movie_id": 1178,
+      "title": "Paths of Glory (1957)",
+      "rating_count": 5490,
+      "mean_rating": 4.178506375227687
+    },
+    {
+      "genre": "War",
+      "genre_rank": 5,
+      "movie_id": 6818,
+      "title": "Come and See (Idi i smotri) (1985)",
+      "rating_count": 1498,
+      "mean_rating": 4.173898531375167
+    },
+    {
+      "genre": "War",
+      "genre_rank": 6,
+      "movie_id": 2324,
+      "title": "Life Is Beautiful (La Vita è bella) (1997)",
+      "rating_count": 29819,
+      "mean_rating": 4.150373922666756
+    },
+    {
+      "genre": "War",
+      "genre_rank": 7,
+      "movie_id": 1217,
+      "title": "Ran (1985)",
+      "rating_count": 6350,
+      "mean_rating": 4.1411811023622045
+    },
+    {
+      "genre": "War",
+      "genre_rank": 8,
+      "movie_id": 1204,
+      "title": "Lawrence of Arabia (1962)",
+      "rating_count": 15772,
+      "mean_rating": 4.134256910981486
+    },
+    {
+      "genre": "War",
+      "genre_rank": 9,
+      "movie_id": 93040,
+      "title": "Civil War, The (1990)",
+      "rating_count": 545,
+      "mean_rating": 4.130275229357798
+    },
+    {
+      "genre": "War",
+      "genre_rank": 10,
+      "movie_id": 1233,
+      "title": "Boot, Das (Boat, The) (1981)",
+      "rating_count": 15804,
+      "mean_rating": 4.1293343457352565
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 1,
+      "movie_id": 228099,
+      "title": "Firefly (2002)",
+      "rating_count": 922,
+      "mean_rating": 4.1757049891540134
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 2,
+      "movie_id": 1201,
+      "title": "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "rating_count": 22922,
+      "mean_rating": 4.134063345257831
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 3,
+      "movie_id": 1254,
+      "title": "Treasure of the Sierra Madre, The (1948)",
+      "rating_count": 6377,
+      "mean_rating": 4.114552297318489
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 4,
+      "movie_id": 1209,
+      "title": "Once Upon a Time in the West (C'era una volta il West) (1968)",
+      "rating_count": 7227,
+      "mean_rating": 4.114501176145012
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 5,
+      "movie_id": 800,
+      "title": "Lone Star (1996)",
+      "rating_count": 7322,
+      "mean_rating": 4.053673859601202
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 6,
+      "movie_id": 1304,
+      "title": "Butch Cassidy and the Sundance Kid (1969)",
+      "rating_count": 17587,
+      "mean_rating": 4.0419343833513395
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 7,
+      "movie_id": 56782,
+      "title": "There Will Be Blood (2007)",
+      "rating_count": 15494,
+      "mean_rating": 4.031560604104815
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 8,
+      "movie_id": 1283,
+      "title": "High Noon (1952)",
+      "rating_count": 5840,
+      "mean_rating": 4.030393835616438
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 9,
+      "movie_id": 99114,
+      "title": "Django Unchained (2012)",
+      "rating_count": 32043,
+      "mean_rating": 4.026370814218394
+    },
+    {
+      "genre": "Western",
+      "genre_rank": 10,
+      "movie_id": 3681,
+      "title": "For a Few Dollars More (Per qualche dollaro in più) (1965)",
+      "rating_count": 6977,
+      "mean_rating": 4.003511537910277
+    }
+  ],
+  "monthly_activity_utc": [
+    {
+      "month_utc": "1995-01",
+      "rating_count": 4,
+      "active_users": 2,
+      "mean_rating": 3.75
+    },
+    {
+      "month_utc": "1996-01",
+      "rating_count": 42,
+      "active_users": 6,
+      "mean_rating": 4.166666666666667
+    },
+    {
+      "month_utc": "1996-02",
+      "rating_count": 449,
+      "active_users": 24,
+      "mean_rating": 3.6035634743875278
+    },
+    {
+      "month_utc": "1996-03",
+      "rating_count": 9184,
+      "active_users": 242,
+      "mean_rating": 3.9135452961672472
+    },
+    {
+      "month_utc": "1996-04",
+      "rating_count": 51197,
+      "active_users": 1259,
+      "mean_rating": 3.7981327030880716
+    },
+    {
+      "month_utc": "1996-05",
+      "rating_count": 181762,
+      "active_users": 3530,
+      "mean_rating": 3.501001309404606
+    },
+    {
+      "month_utc": "1996-06",
+      "rating_count": 254261,
+      "active_users": 4478,
+      "mean_rating": 3.516091732511081
+    },
+    {
+      "month_utc": "1996-07",
+      "rating_count": 216201,
+      "active_users": 4257,
+      "mean_rating": 3.534937396219259
+    },
+    {
+      "month_utc": "1996-08",
+      "rating_count": 209688,
+      "active_users": 4139,
+      "mean_rating": 3.5065001335317234
+    },
+    {
+      "month_utc": "1996-09",
+      "rating_count": 146852,
+      "active_users": 3179,
+      "mean_rating": 3.5054340424372836
+    },
+    {
+      "month_utc": "1996-10",
+      "rating_count": 185866,
+      "active_users": 3865,
+      "mean_rating": 3.574575231618478
+    },
+    {
+      "month_utc": "1996-11",
+      "rating_count": 180014,
+      "active_users": 3586,
+      "mean_rating": 3.561400779939338
+    },
+    {
+      "month_utc": "1996-12",
+      "rating_count": 135852,
+      "active_users": 2902,
+      "mean_rating": 3.606947266142567
+    },
+    {
+      "month_utc": "1997-01",
+      "rating_count": 108439,
+      "active_users": 2511,
+      "mean_rating": 3.5894650448639327
+    },
+    {
+      "month_utc": "1997-02",
+      "rating_count": 66509,
+      "active_users": 1815,
+      "mean_rating": 3.596144882647461
+    },
+    {
+      "month_utc": "1997-03",
+      "rating_count": 99565,
+      "active_users": 2355,
+      "mean_rating": 3.596595189072465
+    },
+    {
+      "month_utc": "1997-04",
+      "rating_count": 83630,
+      "active_users": 1989,
+      "mean_rating": 3.6195504005739565
+    },
+    {
+      "month_utc": "1997-05",
+      "rating_count": 94695,
+      "active_users": 2067,
+      "mean_rating": 3.581266170336343
+    },
+    {
+      "month_utc": "1997-06",
+      "rating_count": 80303,
+      "active_users": 1855,
+      "mean_rating": 3.580077954746398
+    },
+    {
+      "month_utc": "1997-07",
+      "rating_count": 55381,
+      "active_users": 1391,
+      "mean_rating": 3.6051714486917894
+    },
+    {
+      "month_utc": "1997-09",
+      "rating_count": 18167,
+      "active_users": 240,
+      "mean_rating": 3.60208069576705
+    },
+    {
+      "month_utc": "1997-10",
+      "rating_count": 20795,
+      "active_users": 309,
+      "mean_rating": 3.5603750901659055
+    },
+    {
+      "month_utc": "1997-11",
+      "rating_count": 37920,
+      "active_users": 503,
+      "mean_rating": 3.5425896624472575
+    },
+    {
+      "month_utc": "1997-12",
+      "rating_count": 19984,
+      "active_users": 344,
+      "mean_rating": 3.524119295436349
+    },
+    {
+      "month_utc": "1998-01",
+      "rating_count": 23495,
+      "active_users": 431,
+      "mean_rating": 3.411576931261971
+    },
+    {
+      "month_utc": "1998-02",
+      "rating_count": 17146,
+      "active_users": 299,
+      "mean_rating": 3.4075002916132044
+    },
+    {
+      "month_utc": "1998-03",
+      "rating_count": 19739,
+      "active_users": 402,
+      "mean_rating": 3.5452150564871574
+    },
+    {
+      "month_utc": "1998-04",
+      "rating_count": 18484,
+      "active_users": 337,
+      "mean_rating": 3.542360960830989
+    },
+    {
+      "month_utc": "1998-05",
+      "rating_count": 10015,
+      "active_users": 1291,
+      "mean_rating": 3.4762855716425363
+    },
+    {
+      "month_utc": "1998-06",
+      "rating_count": 14492,
+      "active_users": 371,
+      "mean_rating": 3.4529395528567486
+    },
+    {
+      "month_utc": "1998-07",
+      "rating_count": 79681,
+      "active_users": 833,
+      "mean_rating": 3.548675342929933
+    },
+    {
+      "month_utc": "1998-08",
+      "rating_count": 38339,
+      "active_users": 534,
+      "mean_rating": 3.5346253162575967
+    },
+    {
+      "month_utc": "1998-09",
+      "rating_count": 18837,
+      "active_users": 309,
+      "mean_rating": 3.5075648988692465
+    },
+    {
+      "month_utc": "1998-10",
+      "rating_count": 13904,
+      "active_users": 268,
+      "mean_rating": 3.498705408515535
+    },
+    {
+      "month_utc": "1998-11",
+      "rating_count": 15396,
+      "active_users": 272,
+      "mean_rating": 3.597362951415952
+    },
+    {
+      "month_utc": "1998-12",
+      "rating_count": 32163,
+      "active_users": 429,
+      "mean_rating": 3.509405217175015
+    },
+    {
+      "month_utc": "1999-01",
+      "rating_count": 25805,
+      "active_users": 361,
+      "mean_rating": 3.463824840147258
+    },
+    {
+      "month_utc": "1999-02",
+      "rating_count": 16918,
+      "active_users": 294,
+      "mean_rating": 3.6120108759900695
+    },
+    {
+      "month_utc": "1999-03",
+      "rating_count": 8529,
+      "active_users": 231,
+      "mean_rating": 3.5638410130144216
+    },
+    {
+      "month_utc": "1999-04",
+      "rating_count": 14002,
+      "active_users": 248,
+      "mean_rating": 3.5362805313526637
+    },
+    {
+      "month_utc": "1999-05",
+      "rating_count": 13219,
+      "active_users": 236,
+      "mean_rating": 3.498146607156366
+    },
+    {
+      "month_utc": "1999-06",
+      "rating_count": 11241,
+      "active_users": 230,
+      "mean_rating": 3.5232630548883552
+    },
+    {
+      "month_utc": "1999-07",
+      "rating_count": 10210,
+      "active_users": 239,
+      "mean_rating": 3.514299706170421
+    },
+    {
+      "month_utc": "1999-08",
+      "rating_count": 11162,
+      "active_users": 244,
+      "mean_rating": 3.463537000537538
+    },
+    {
+      "month_utc": "1999-09",
+      "rating_count": 31307,
+      "active_users": 624,
+      "mean_rating": 3.6504615581179927
+    },
+    {
+      "month_utc": "1999-10",
+      "rating_count": 351183,
+      "active_users": 3306,
+      "mean_rating": 3.663856166158385
+    },
+    {
+      "month_utc": "1999-11",
+      "rating_count": 236372,
+      "active_users": 2576,
+      "mean_rating": 3.6107237743895215
+    },
+    {
+      "month_utc": "1999-12",
+      "rating_count": 444681,
+      "active_users": 4188,
+      "mean_rating": 3.604905539026853
+    },
+    {
+      "month_utc": "2000-01",
+      "rating_count": 168455,
+      "active_users": 2676,
+      "mean_rating": 3.6161348728146985
+    },
+    {
+      "month_utc": "2000-02",
+      "rating_count": 122555,
+      "active_users": 2127,
+      "mean_rating": 3.6124515523642446
+    },
+    {
+      "month_utc": "2000-03",
+      "rating_count": 148181,
+      "active_users": 2200,
+      "mean_rating": 3.580540015251618
+    },
+    {
+      "month_utc": "2000-04",
+      "rating_count": 172599,
+      "active_users": 2447,
+      "mean_rating": 3.6359017143784147
+    },
+    {
+      "month_utc": "2000-05",
+      "rating_count": 108832,
+      "active_users": 1857,
+      "mean_rating": 3.599906277565422
+    },
+    {
+      "month_utc": "2000-06",
+      "rating_count": 91350,
+      "active_users": 1693,
+      "mean_rating": 3.5879584017515054
+    },
+    {
+      "month_utc": "2000-07",
+      "rating_count": 149077,
+      "active_users": 2099,
+      "mean_rating": 3.5896147628406796
+    },
+    {
+      "month_utc": "2000-08",
+      "rating_count": 242674,
+      "active_users": 2552,
+      "mean_rating": 3.5502814475386733
+    },
+    {
+      "month_utc": "2000-09",
+      "rating_count": 78345,
+      "active_users": 1510,
+      "mean_rating": 3.574739932350501
+    },
+    {
+      "month_utc": "2000-10",
+      "rating_count": 64415,
+      "active_users": 1409,
+      "mean_rating": 3.5669797407436157
+    },
+    {
+      "month_utc": "2000-11",
+      "rating_count": 400851,
+      "active_users": 3952,
+      "mean_rating": 3.539217814100501
+    },
+    {
+      "month_utc": "2000-12",
+      "rating_count": 164988,
+      "active_users": 2485,
+      "mean_rating": 3.543457706014983
+    },
+    {
+      "month_utc": "2001-01",
+      "rating_count": 131690,
+      "active_users": 2421,
+      "mean_rating": 3.531877895056572
+    },
+    {
+      "month_utc": "2001-02",
+      "rating_count": 81853,
+      "active_users": 2030,
+      "mean_rating": 3.57983213810123
+    },
+    {
+      "month_utc": "2001-03",
+      "rating_count": 71335,
+      "active_users": 1747,
+      "mean_rating": 3.5031891778229483
+    },
+    {
+      "month_utc": "2001-04",
+      "rating_count": 61981,
+      "active_users": 1601,
+      "mean_rating": 3.5515722560139396
+    },
+    {
+      "month_utc": "2001-05",
+      "rating_count": 52269,
+      "active_users": 1462,
+      "mean_rating": 3.529663854292219
+    },
+    {
+      "month_utc": "2001-06",
+      "rating_count": 161172,
+      "active_users": 2354,
+      "mean_rating": 3.534137443228352
+    },
+    {
+      "month_utc": "2001-07",
+      "rating_count": 150684,
+      "active_users": 2396,
+      "mean_rating": 3.5047118473096015
+    },
+    {
+      "month_utc": "2001-08",
+      "rating_count": 107517,
+      "active_users": 2070,
+      "mean_rating": 3.5248844368797494
+    },
+    {
+      "month_utc": "2001-09",
+      "rating_count": 92568,
+      "active_users": 1791,
+      "mean_rating": 3.482596577651024
+    },
+    {
+      "month_utc": "2001-10",
+      "rating_count": 72599,
+      "active_users": 1811,
+      "mean_rating": 3.531921927299274
+    },
+    {
+      "month_utc": "2001-11",
+      "rating_count": 87680,
+      "active_users": 2002,
+      "mean_rating": 3.5761975364963505
+    },
+    {
+      "month_utc": "2001-12",
+      "rating_count": 88750,
+      "active_users": 1958,
+      "mean_rating": 3.577701408450704
+    },
+    {
+      "month_utc": "2002-01",
+      "rating_count": 97046,
+      "active_users": 2260,
+      "mean_rating": 3.526492591142345
+    },
+    {
+      "month_utc": "2002-02",
+      "rating_count": 75944,
+      "active_users": 1890,
+      "mean_rating": 3.5158406194037712
+    },
+    {
+      "month_utc": "2002-03",
+      "rating_count": 63565,
+      "active_users": 1787,
+      "mean_rating": 3.529568158577834
+    },
+    {
+      "month_utc": "2002-04",
+      "rating_count": 89377,
+      "active_users": 1869,
+      "mean_rating": 3.435313335645636
+    },
+    {
+      "month_utc": "2002-05",
+      "rating_count": 64646,
+      "active_users": 1658,
+      "mean_rating": 3.5190885746991305
+    },
+    {
+      "month_utc": "2002-06",
+      "rating_count": 58255,
+      "active_users": 1618,
+      "mean_rating": 3.518358939146854
+    },
+    {
+      "month_utc": "2002-07",
+      "rating_count": 62866,
+      "active_users": 1719,
+      "mean_rating": 3.432920815703242
+    },
+    {
+      "month_utc": "2002-08",
+      "rating_count": 73148,
+      "active_users": 1697,
+      "mean_rating": 3.363400229671351
+    },
+    {
+      "month_utc": "2002-09",
+      "rating_count": 58174,
+      "active_users": 1586,
+      "mean_rating": 3.5009798191632
+    },
+    {
+      "month_utc": "2002-10",
+      "rating_count": 58048,
+      "active_users": 1600,
+      "mean_rating": 3.4640814498346195
+    },
+    {
+      "month_utc": "2002-11",
+      "rating_count": 67904,
+      "active_users": 1715,
+      "mean_rating": 3.537818096135721
+    },
+    {
+      "month_utc": "2002-12",
+      "rating_count": 80789,
+      "active_users": 1750,
+      "mean_rating": 3.4816992412333363
+    },
+    {
+      "month_utc": "2003-01",
+      "rating_count": 111774,
+      "active_users": 2263,
+      "mean_rating": 3.5479718002397695
+    },
+    {
+      "month_utc": "2003-02",
+      "rating_count": 88955,
+      "active_users": 1990,
+      "mean_rating": 3.4823674891799223
+    },
+    {
+      "month_utc": "2003-03",
+      "rating_count": 95143,
+      "active_users": 2039,
+      "mean_rating": 3.471821363631586
+    },
+    {
+      "month_utc": "2003-04",
+      "rating_count": 68250,
+      "active_users": 1730,
+      "mean_rating": 3.4516263736263735
+    },
+    {
+      "month_utc": "2003-05",
+      "rating_count": 86240,
+      "active_users": 1773,
+      "mean_rating": 3.4467764378478662
+    },
+    {
+      "month_utc": "2003-06",
+      "rating_count": 87735,
+      "active_users": 1752,
+      "mean_rating": 3.4626659827890807
+    },
+    {
+      "month_utc": "2003-07",
+      "rating_count": 94996,
+      "active_users": 1949,
+      "mean_rating": 3.4846519853467512
+    },
+    {
+      "month_utc": "2003-08",
+      "rating_count": 76761,
+      "active_users": 1799,
+      "mean_rating": 3.4292218704811037
+    },
+    {
+      "month_utc": "2003-09",
+      "rating_count": 75417,
+      "active_users": 1813,
+      "mean_rating": 3.4602012808783167
+    },
+    {
+      "month_utc": "2003-10",
+      "rating_count": 73982,
+      "active_users": 1792,
+      "mean_rating": 3.470702332999919
+    },
+    {
+      "month_utc": "2003-11",
+      "rating_count": 77456,
+      "active_users": 1857,
+      "mean_rating": 3.4895166287957036
+    },
+    {
+      "month_utc": "2003-12",
+      "rating_count": 74291,
+      "active_users": 1877,
+      "mean_rating": 3.4538302082351833
+    },
+    {
+      "month_utc": "2004-01",
+      "rating_count": 92898,
+      "active_users": 2143,
+      "mean_rating": 3.478654007621262
+    },
+    {
+      "month_utc": "2004-02",
+      "rating_count": 127092,
+      "active_users": 2384,
+      "mean_rating": 3.4431907594498474
+    },
+    {
+      "month_utc": "2004-03",
+      "rating_count": 111746,
+      "active_users": 2169,
+      "mean_rating": 3.4191201474773147
+    },
+    {
+      "month_utc": "2004-04",
+      "rating_count": 78997,
+      "active_users": 1807,
+      "mean_rating": 3.4527070648252467
+    },
+    {
+      "month_utc": "2004-05",
+      "rating_count": 95772,
+      "active_users": 1870,
+      "mean_rating": 3.4143591028693145
+    },
+    {
+      "month_utc": "2004-06",
+      "rating_count": 85276,
+      "active_users": 1882,
+      "mean_rating": 3.4931047422486983
+    },
+    {
+      "month_utc": "2004-07",
+      "rating_count": 91035,
+      "active_users": 1900,
+      "mean_rating": 3.406371175921349
+    },
+    {
+      "month_utc": "2004-08",
+      "rating_count": 107935,
+      "active_users": 1974,
+      "mean_rating": 3.3733960253856488
+    },
+    {
+      "month_utc": "2004-09",
+      "rating_count": 95483,
+      "active_users": 1895,
+      "mean_rating": 3.38619963763183
+    },
+    {
+      "month_utc": "2004-10",
+      "rating_count": 85643,
+      "active_users": 1871,
+      "mean_rating": 3.413530586270915
+    },
+    {
+      "month_utc": "2004-11",
+      "rating_count": 87837,
+      "active_users": 2069,
+      "mean_rating": 3.466915992121771
+    },
+    {
+      "month_utc": "2004-12",
+      "rating_count": 79354,
+      "active_users": 1903,
+      "mean_rating": 3.439284724147491
+    },
+    {
+      "month_utc": "2005-01",
+      "rating_count": 135821,
+      "active_users": 2373,
+      "mean_rating": 3.4221696203090834
+    },
+    {
+      "month_utc": "2005-02",
+      "rating_count": 139491,
+      "active_users": 2189,
+      "mean_rating": 3.452502311977117
+    },
+    {
+      "month_utc": "2005-03",
+      "rating_count": 338383,
+      "active_users": 3697,
+      "mean_rating": 3.395715801325717
+    },
+    {
+      "month_utc": "2005-04",
+      "rating_count": 212679,
+      "active_users": 2910,
+      "mean_rating": 3.4395991141579563
+    },
+    {
+      "month_utc": "2005-05",
+      "rating_count": 157625,
+      "active_users": 2631,
+      "mean_rating": 3.404466296590008
+    },
+    {
+      "month_utc": "2005-06",
+      "rating_count": 142620,
+      "active_users": 2701,
+      "mean_rating": 3.407961716449306
+    },
+    {
+      "month_utc": "2005-07",
+      "rating_count": 121708,
+      "active_users": 2517,
+      "mean_rating": 3.4242736714102606
+    },
+    {
+      "month_utc": "2005-08",
+      "rating_count": 98028,
+      "active_users": 2306,
+      "mean_rating": 3.4646580568817074
+    },
+    {
+      "month_utc": "2005-09",
+      "rating_count": 104895,
+      "active_users": 2239,
+      "mean_rating": 3.4805329138662473
+    },
+    {
+      "month_utc": "2005-10",
+      "rating_count": 98290,
+      "active_users": 2285,
+      "mean_rating": 3.4870180079357005
+    },
+    {
+      "month_utc": "2005-11",
+      "rating_count": 105829,
+      "active_users": 2280,
+      "mean_rating": 3.4680805828270134
+    },
+    {
+      "month_utc": "2005-12",
+      "rating_count": 97204,
+      "active_users": 2381,
+      "mean_rating": 3.4722850911485126
+    },
+    {
+      "month_utc": "2006-01",
+      "rating_count": 122758,
+      "active_users": 2603,
+      "mean_rating": 3.469276951400316
+    },
+    {
+      "month_utc": "2006-02",
+      "rating_count": 96146,
+      "active_users": 2392,
+      "mean_rating": 3.5165737524181973
+    },
+    {
+      "month_utc": "2006-03",
+      "rating_count": 113285,
+      "active_users": 2424,
+      "mean_rating": 3.4631195656971356
+    },
+    {
+      "month_utc": "2006-04",
+      "rating_count": 102773,
+      "active_users": 2267,
+      "mean_rating": 3.4337812460471135
+    },
+    {
+      "month_utc": "2006-05",
+      "rating_count": 81946,
+      "active_users": 2131,
+      "mean_rating": 3.4500036609474534
+    },
+    {
+      "month_utc": "2006-06",
+      "rating_count": 84031,
+      "active_users": 2059,
+      "mean_rating": 3.445067891611429
+    },
+    {
+      "month_utc": "2006-07",
+      "rating_count": 106136,
+      "active_users": 2223,
+      "mean_rating": 3.437580085927489
+    },
+    {
+      "month_utc": "2006-08",
+      "rating_count": 79803,
+      "active_users": 2187,
+      "mean_rating": 3.4694936280590953
+    },
+    {
+      "month_utc": "2006-09",
+      "rating_count": 74761,
+      "active_users": 2042,
+      "mean_rating": 3.5006554219445967
+    },
+    {
+      "month_utc": "2006-10",
+      "rating_count": 90720,
+      "active_users": 2179,
+      "mean_rating": 3.540895061728395
+    },
+    {
+      "month_utc": "2006-11",
+      "rating_count": 80049,
+      "active_users": 2123,
+      "mean_rating": 3.475721120813502
+    },
+    {
+      "month_utc": "2006-12",
+      "rating_count": 109296,
+      "active_users": 2600,
+      "mean_rating": 3.40864258527302
+    },
+    {
+      "month_utc": "2007-01",
+      "rating_count": 116243,
+      "active_users": 2510,
+      "mean_rating": 3.4493001729136377
+    },
+    {
+      "month_utc": "2007-02",
+      "rating_count": 103061,
+      "active_users": 2328,
+      "mean_rating": 3.4480744413502684
+    },
+    {
+      "month_utc": "2007-03",
+      "rating_count": 95960,
+      "active_users": 2294,
+      "mean_rating": 3.4309035014589413
+    },
+    {
+      "month_utc": "2007-04",
+      "rating_count": 79306,
+      "active_users": 2170,
+      "mean_rating": 3.490826671374171
+    },
+    {
+      "month_utc": "2007-05",
+      "rating_count": 82287,
+      "active_users": 2190,
+      "mean_rating": 3.4697825902025836
+    },
+    {
+      "month_utc": "2007-06",
+      "rating_count": 91825,
+      "active_users": 2203,
+      "mean_rating": 3.4579961884018515
+    },
+    {
+      "month_utc": "2007-07",
+      "rating_count": 91923,
+      "active_users": 2180,
+      "mean_rating": 3.481152703893476
+    },
+    {
+      "month_utc": "2007-08",
+      "rating_count": 58930,
+      "active_users": 1904,
+      "mean_rating": 3.4246903105379265
+    },
+    {
+      "month_utc": "2007-09",
+      "rating_count": 59930,
+      "active_users": 1847,
+      "mean_rating": 3.5672367762389454
+    },
+    {
+      "month_utc": "2007-10",
+      "rating_count": 78432,
+      "active_users": 1868,
+      "mean_rating": 3.4898638310893513
+    },
+    {
+      "month_utc": "2007-11",
+      "rating_count": 80794,
+      "active_users": 1977,
+      "mean_rating": 3.4864470133920835
+    },
+    {
+      "month_utc": "2007-12",
+      "rating_count": 85122,
+      "active_users": 2076,
+      "mean_rating": 3.485403303493809
+    },
+    {
+      "month_utc": "2008-01",
+      "rating_count": 103575,
+      "active_users": 2463,
+      "mean_rating": 3.548134202268887
+    },
+    {
+      "month_utc": "2008-02",
+      "rating_count": 85911,
+      "active_users": 2213,
+      "mean_rating": 3.5045454016365776
+    },
+    {
+      "month_utc": "2008-03",
+      "rating_count": 80601,
+      "active_users": 2446,
+      "mean_rating": 3.517233036810958
+    },
+    {
+      "month_utc": "2008-04",
+      "rating_count": 68857,
+      "active_users": 2020,
+      "mean_rating": 3.5609887157442235
+    },
+    {
+      "month_utc": "2008-05",
+      "rating_count": 65557,
+      "active_users": 2008,
+      "mean_rating": 3.504309227084827
+    },
+    {
+      "month_utc": "2008-06",
+      "rating_count": 76528,
+      "active_users": 2011,
+      "mean_rating": 3.5168304411457245
+    },
+    {
+      "month_utc": "2008-07",
+      "rating_count": 94479,
+      "active_users": 2220,
+      "mean_rating": 3.5139660665333037
+    },
+    {
+      "month_utc": "2008-08",
+      "rating_count": 87228,
+      "active_users": 2362,
+      "mean_rating": 3.551273673591049
+    },
+    {
+      "month_utc": "2008-09",
+      "rating_count": 71002,
+      "active_users": 2016,
+      "mean_rating": 3.5389777752739358
+    },
+    {
+      "month_utc": "2008-10",
+      "rating_count": 159489,
+      "active_users": 2835,
+      "mean_rating": 3.5994645398742233
+    },
+    {
+      "month_utc": "2008-11",
+      "rating_count": 132426,
+      "active_users": 2674,
+      "mean_rating": 3.5641377070967937
+    },
+    {
+      "month_utc": "2008-12",
+      "rating_count": 91418,
+      "active_users": 2412,
+      "mean_rating": 3.5010555908026864
+    },
+    {
+      "month_utc": "2009-01",
+      "rating_count": 111426,
+      "active_users": 2752,
+      "mean_rating": 3.473134636440328
+    },
+    {
+      "month_utc": "2009-02",
+      "rating_count": 79314,
+      "active_users": 2264,
+      "mean_rating": 3.5215661799934437
+    },
+    {
+      "month_utc": "2009-03",
+      "rating_count": 95285,
+      "active_users": 2410,
+      "mean_rating": 3.526929737104476
+    },
+    {
+      "month_utc": "2009-04",
+      "rating_count": 74423,
+      "active_users": 2227,
+      "mean_rating": 3.4787834406030393
+    },
+    {
+      "month_utc": "2009-05",
+      "rating_count": 72743,
+      "active_users": 2242,
+      "mean_rating": 3.538388573470987
+    },
+    {
+      "month_utc": "2009-06",
+      "rating_count": 68013,
+      "active_users": 2193,
+      "mean_rating": 3.5272227368297235
+    },
+    {
+      "month_utc": "2009-07",
+      "rating_count": 67334,
+      "active_users": 2181,
+      "mean_rating": 3.465470638904565
+    },
+    {
+      "month_utc": "2009-08",
+      "rating_count": 68962,
+      "active_users": 2134,
+      "mean_rating": 3.499144456367275
+    },
+    {
+      "month_utc": "2009-09",
+      "rating_count": 65297,
+      "active_users": 2080,
+      "mean_rating": 3.5231557345666724
+    },
+    {
+      "month_utc": "2009-10",
+      "rating_count": 63624,
+      "active_users": 2044,
+      "mean_rating": 3.51242455677103
+    },
+    {
+      "month_utc": "2009-11",
+      "rating_count": 59193,
+      "active_users": 2028,
+      "mean_rating": 3.5454361157569307
+    },
+    {
+      "month_utc": "2009-12",
+      "rating_count": 65082,
+      "active_users": 2103,
+      "mean_rating": 3.4902046648843
+    },
+    {
+      "month_utc": "2010-01",
+      "rating_count": 81078,
+      "active_users": 2404,
+      "mean_rating": 3.5507289276992524
+    },
+    {
+      "month_utc": "2010-02",
+      "rating_count": 60470,
+      "active_users": 2068,
+      "mean_rating": 3.5525053745659005
+    },
+    {
+      "month_utc": "2010-03",
+      "rating_count": 67014,
+      "active_users": 2224,
+      "mean_rating": 3.3777792700032827
+    },
+    {
+      "month_utc": "2010-04",
+      "rating_count": 61535,
+      "active_users": 2074,
+      "mean_rating": 3.5297310473714147
+    },
+    {
+      "month_utc": "2010-05",
+      "rating_count": 60411,
+      "active_users": 2066,
+      "mean_rating": 3.5365827415536906
+    },
+    {
+      "month_utc": "2010-06",
+      "rating_count": 64198,
+      "active_users": 1958,
+      "mean_rating": 3.5054363064269913
+    },
+    {
+      "month_utc": "2010-07",
+      "rating_count": 70616,
+      "active_users": 2142,
+      "mean_rating": 3.5562691174804577
+    },
+    {
+      "month_utc": "2010-08",
+      "rating_count": 80001,
+      "active_users": 2264,
+      "mean_rating": 3.558118023524706
+    },
+    {
+      "month_utc": "2010-09",
+      "rating_count": 91499,
+      "active_users": 2373,
+      "mean_rating": 3.5795582465382134
+    },
+    {
+      "month_utc": "2010-10",
+      "rating_count": 84075,
+      "active_users": 2251,
+      "mean_rating": 3.5059054415700266
+    },
+    {
+      "month_utc": "2010-11",
+      "rating_count": 71889,
+      "active_users": 2252,
+      "mean_rating": 3.553972095870022
+    },
+    {
+      "month_utc": "2010-12",
+      "rating_count": 67287,
+      "active_users": 2317,
+      "mean_rating": 3.5809368823101044
+    },
+    {
+      "month_utc": "2011-01",
+      "rating_count": 79163,
+      "active_users": 2488,
+      "mean_rating": 3.5437072874954207
+    },
+    {
+      "month_utc": "2011-02",
+      "rating_count": 63768,
+      "active_users": 2234,
+      "mean_rating": 3.5628371597039266
+    },
+    {
+      "month_utc": "2011-03",
+      "rating_count": 73849,
+      "active_users": 2425,
+      "mean_rating": 3.54848406884318
+    },
+    {
+      "month_utc": "2011-04",
+      "rating_count": 73177,
+      "active_users": 2203,
+      "mean_rating": 3.578262295530016
+    },
+    {
+      "month_utc": "2011-05",
+      "rating_count": 67706,
+      "active_users": 2208,
+      "mean_rating": 3.544951702950994
+    },
+    {
+      "month_utc": "2011-06",
+      "rating_count": 58749,
+      "active_users": 2071,
+      "mean_rating": 3.59807826516196
+    },
+    {
+      "month_utc": "2011-07",
+      "rating_count": 58593,
+      "active_users": 2104,
+      "mean_rating": 3.5200535900192857
+    },
+    {
+      "month_utc": "2011-08",
+      "rating_count": 54040,
+      "active_users": 2131,
+      "mean_rating": 3.582522205773501
+    },
+    {
+      "month_utc": "2011-09",
+      "rating_count": 49477,
+      "active_users": 1904,
+      "mean_rating": 3.5784708046162863
+    },
+    {
+      "month_utc": "2011-10",
+      "rating_count": 49156,
+      "active_users": 1940,
+      "mean_rating": 3.588992188135731
+    },
+    {
+      "month_utc": "2011-11",
+      "rating_count": 51649,
+      "active_users": 1892,
+      "mean_rating": 3.564735038432496
+    },
+    {
+      "month_utc": "2011-12",
+      "rating_count": 49974,
+      "active_users": 2005,
+      "mean_rating": 3.550516268459599
+    },
+    {
+      "month_utc": "2012-01",
+      "rating_count": 50158,
+      "active_users": 1889,
+      "mean_rating": 3.5730292276406557
+    },
+    {
+      "month_utc": "2012-02",
+      "rating_count": 61225,
+      "active_users": 2013,
+      "mean_rating": 3.5460514495712534
+    },
+    {
+      "month_utc": "2012-03",
+      "rating_count": 58785,
+      "active_users": 1955,
+      "mean_rating": 3.608097303733946
+    },
+    {
+      "month_utc": "2012-04",
+      "rating_count": 59268,
+      "active_users": 1930,
+      "mean_rating": 3.5552659107781603
+    },
+    {
+      "month_utc": "2012-05",
+      "rating_count": 86398,
+      "active_users": 2241,
+      "mean_rating": 3.68603439894442
+    },
+    {
+      "month_utc": "2012-06",
+      "rating_count": 52253,
+      "active_users": 1886,
+      "mean_rating": 3.6184429602128105
+    },
+    {
+      "month_utc": "2012-07",
+      "rating_count": 56253,
+      "active_users": 1897,
+      "mean_rating": 3.6292286633601765
+    },
+    {
+      "month_utc": "2012-08",
+      "rating_count": 48157,
+      "active_users": 1778,
+      "mean_rating": 3.6313723861536227
+    },
+    {
+      "month_utc": "2012-09",
+      "rating_count": 49524,
+      "active_users": 1699,
+      "mean_rating": 3.60577699701155
+    },
+    {
+      "month_utc": "2012-10",
+      "rating_count": 54531,
+      "active_users": 1815,
+      "mean_rating": 3.6273679191652453
+    },
+    {
+      "month_utc": "2012-11",
+      "rating_count": 57948,
+      "active_users": 1851,
+      "mean_rating": 3.596370884241044
+    },
+    {
+      "month_utc": "2012-12",
+      "rating_count": 60993,
+      "active_users": 1938,
+      "mean_rating": 3.599331070778614
+    },
+    {
+      "month_utc": "2013-01",
+      "rating_count": 61253,
+      "active_users": 1999,
+      "mean_rating": 3.6059866455520546
+    },
+    {
+      "month_utc": "2013-02",
+      "rating_count": 50221,
+      "active_users": 1743,
+      "mean_rating": 3.6073256207562574
+    },
+    {
+      "month_utc": "2013-03",
+      "rating_count": 46814,
+      "active_users": 1802,
+      "mean_rating": 3.6962767548169353
+    },
+    {
+      "month_utc": "2013-04",
+      "rating_count": 53180,
+      "active_users": 1740,
+      "mean_rating": 3.5731572019556226
+    },
+    {
+      "month_utc": "2013-05",
+      "rating_count": 47704,
+      "active_users": 1736,
+      "mean_rating": 3.634412208619822
+    },
+    {
+      "month_utc": "2013-06",
+      "rating_count": 44342,
+      "active_users": 1661,
+      "mean_rating": 3.557236931126246
+    },
+    {
+      "month_utc": "2013-07",
+      "rating_count": 45651,
+      "active_users": 1717,
+      "mean_rating": 3.6909377669711505
+    },
+    {
+      "month_utc": "2013-08",
+      "rating_count": 39408,
+      "active_users": 1576,
+      "mean_rating": 3.6642306130734874
+    },
+    {
+      "month_utc": "2013-09",
+      "rating_count": 61398,
+      "active_users": 1889,
+      "mean_rating": 3.7333626502491937
+    },
+    {
+      "month_utc": "2013-10",
+      "rating_count": 35281,
+      "active_users": 1625,
+      "mean_rating": 3.671267821206882
+    },
+    {
+      "month_utc": "2013-11",
+      "rating_count": 37660,
+      "active_users": 1619,
+      "mean_rating": 3.671229421136484
+    },
+    {
+      "month_utc": "2013-12",
+      "rating_count": 40389,
+      "active_users": 1721,
+      "mean_rating": 3.6482334298942782
+    },
+    {
+      "month_utc": "2014-01",
+      "rating_count": 43948,
+      "active_users": 1790,
+      "mean_rating": 3.661725220715391
+    },
+    {
+      "month_utc": "2014-02",
+      "rating_count": 39208,
+      "active_users": 1594,
+      "mean_rating": 3.6922056723117733
+    },
+    {
+      "month_utc": "2014-03",
+      "rating_count": 41582,
+      "active_users": 1559,
+      "mean_rating": 3.6135707758164592
+    },
+    {
+      "month_utc": "2014-04",
+      "rating_count": 36063,
+      "active_users": 1485,
+      "mean_rating": 3.51386462579375
+    },
+    {
+      "month_utc": "2014-05",
+      "rating_count": 38083,
+      "active_users": 1588,
+      "mean_rating": 3.6388546070425125
+    },
+    {
+      "month_utc": "2014-06",
+      "rating_count": 35724,
+      "active_users": 1386,
+      "mean_rating": 3.5935085656701378
+    },
+    {
+      "month_utc": "2014-07",
+      "rating_count": 39277,
+      "active_users": 1442,
+      "mean_rating": 3.699837054764875
+    },
+    {
+      "month_utc": "2014-08",
+      "rating_count": 35139,
+      "active_users": 1507,
+      "mean_rating": 3.650843791798287
+    },
+    {
+      "month_utc": "2014-09",
+      "rating_count": 30392,
+      "active_users": 1324,
+      "mean_rating": 3.6001908396946565
+    },
+    {
+      "month_utc": "2014-10",
+      "rating_count": 35649,
+      "active_users": 1379,
+      "mean_rating": 3.6802014081741423
+    },
+    {
+      "month_utc": "2014-11",
+      "rating_count": 70822,
+      "active_users": 1787,
+      "mean_rating": 3.562607664285109
+    },
+    {
+      "month_utc": "2014-12",
+      "rating_count": 72650,
+      "active_users": 1805,
+      "mean_rating": 3.5320371644872677
+    },
+    {
+      "month_utc": "2015-01",
+      "rating_count": 98821,
+      "active_users": 2015,
+      "mean_rating": 3.4519889497171654
+    },
+    {
+      "month_utc": "2015-02",
+      "rating_count": 81606,
+      "active_users": 1901,
+      "mean_rating": 3.5360328897385
+    },
+    {
+      "month_utc": "2015-03",
+      "rating_count": 83917,
+      "active_users": 2027,
+      "mean_rating": 3.5281647342016518
+    },
+    {
+      "month_utc": "2015-04",
+      "rating_count": 91620,
+      "active_users": 2128,
+      "mean_rating": 3.553994760969221
+    },
+    {
+      "month_utc": "2015-05",
+      "rating_count": 101784,
+      "active_users": 2198,
+      "mean_rating": 3.536680617778826
+    },
+    {
+      "month_utc": "2015-06",
+      "rating_count": 110504,
+      "active_users": 2135,
+      "mean_rating": 3.47315934264823
+    },
+    {
+      "month_utc": "2015-07",
+      "rating_count": 168193,
+      "active_users": 2670,
+      "mean_rating": 3.539463592420612
+    },
+    {
+      "month_utc": "2015-08",
+      "rating_count": 205569,
+      "active_users": 3361,
+      "mean_rating": 3.5868589135521405
+    },
+    {
+      "month_utc": "2015-09",
+      "rating_count": 162541,
+      "active_users": 2862,
+      "mean_rating": 3.56834890889068
+    },
+    {
+      "month_utc": "2015-10",
+      "rating_count": 181336,
+      "active_users": 3132,
+      "mean_rating": 3.536049102219085
+    },
+    {
+      "month_utc": "2015-11",
+      "rating_count": 284051,
+      "active_users": 4109,
+      "mean_rating": 3.679062914758265
+    },
+    {
+      "month_utc": "2015-12",
+      "rating_count": 173924,
+      "active_users": 3309,
+      "mean_rating": 3.5240881074492307
+    },
+    {
+      "month_utc": "2016-01",
+      "rating_count": 183871,
+      "active_users": 3549,
+      "mean_rating": 3.5247292939071415
+    },
+    {
+      "month_utc": "2016-02",
+      "rating_count": 174466,
+      "active_users": 3304,
+      "mean_rating": 3.5511102449760985
+    },
+    {
+      "month_utc": "2016-03",
+      "rating_count": 174715,
+      "active_users": 3206,
+      "mean_rating": 3.4514809833156854
+    },
+    {
+      "month_utc": "2016-04",
+      "rating_count": 173847,
+      "active_users": 3135,
+      "mean_rating": 3.581215091430971
+    },
+    {
+      "month_utc": "2016-05",
+      "rating_count": 203985,
+      "active_users": 3294,
+      "mean_rating": 3.509561977596392
+    },
+    {
+      "month_utc": "2016-06",
+      "rating_count": 162299,
+      "active_users": 2909,
+      "mean_rating": 3.4208559510533028
+    },
+    {
+      "month_utc": "2016-07",
+      "rating_count": 152747,
+      "active_users": 3059,
+      "mean_rating": 3.541221758856148
+    },
+    {
+      "month_utc": "2016-08",
+      "rating_count": 155499,
+      "active_users": 2963,
+      "mean_rating": 3.5663637708281084
+    },
+    {
+      "month_utc": "2016-09",
+      "rating_count": 131986,
+      "active_users": 2848,
+      "mean_rating": 3.5897443668267845
+    },
+    {
+      "month_utc": "2016-10",
+      "rating_count": 130691,
+      "active_users": 2879,
+      "mean_rating": 3.5460666763587394
+    },
+    {
+      "month_utc": "2016-11",
+      "rating_count": 129535,
+      "active_users": 2712,
+      "mean_rating": 3.5923611379163933
+    },
+    {
+      "month_utc": "2016-12",
+      "rating_count": 145098,
+      "active_users": 3038,
+      "mean_rating": 3.605194420322816
+    },
+    {
+      "month_utc": "2017-01",
+      "rating_count": 185817,
+      "active_users": 3457,
+      "mean_rating": 3.5494895515480285
+    },
+    {
+      "month_utc": "2017-02",
+      "rating_count": 173512,
+      "active_users": 3253,
+      "mean_rating": 3.5588518373368987
+    },
+    {
+      "month_utc": "2017-03",
+      "rating_count": 168709,
+      "active_users": 3222,
+      "mean_rating": 3.533311797236662
+    },
+    {
+      "month_utc": "2017-04",
+      "rating_count": 136782,
+      "active_users": 3077,
+      "mean_rating": 3.597483587021684
+    },
+    {
+      "month_utc": "2017-05",
+      "rating_count": 186865,
+      "active_users": 3164,
+      "mean_rating": 3.580453803548016
+    },
+    {
+      "month_utc": "2017-06",
+      "rating_count": 137942,
+      "active_users": 2807,
+      "mean_rating": 3.525169998985081
+    },
+    {
+      "month_utc": "2017-07",
+      "rating_count": 174571,
+      "active_users": 3207,
+      "mean_rating": 3.5491232793533865
+    },
+    {
+      "month_utc": "2017-08",
+      "rating_count": 132831,
+      "active_users": 3062,
+      "mean_rating": 3.585157079296249
+    },
+    {
+      "month_utc": "2017-09",
+      "rating_count": 141499,
+      "active_users": 3015,
+      "mean_rating": 3.4945547318355605
+    },
+    {
+      "month_utc": "2017-10",
+      "rating_count": 139522,
+      "active_users": 3191,
+      "mean_rating": 3.567802927136939
+    },
+    {
+      "month_utc": "2017-11",
+      "rating_count": 124124,
+      "active_users": 2904,
+      "mean_rating": 3.517119976797396
+    },
+    {
+      "month_utc": "2017-12",
+      "rating_count": 125779,
+      "active_users": 3035,
+      "mean_rating": 3.5078272207602224
+    },
+    {
+      "month_utc": "2018-01",
+      "rating_count": 118595,
+      "active_users": 3017,
+      "mean_rating": 3.559753783886336
+    },
+    {
+      "month_utc": "2018-02",
+      "rating_count": 101207,
+      "active_users": 2864,
+      "mean_rating": 3.645236989536297
+    },
+    {
+      "month_utc": "2018-03",
+      "rating_count": 135039,
+      "active_users": 3575,
+      "mean_rating": 3.5516036108087294
+    },
+    {
+      "month_utc": "2018-04",
+      "rating_count": 107254,
+      "active_users": 3027,
+      "mean_rating": 3.5685755309825273
+    },
+    {
+      "month_utc": "2018-05",
+      "rating_count": 98879,
+      "active_users": 2738,
+      "mean_rating": 3.5421019630052895
+    },
+    {
+      "month_utc": "2018-06",
+      "rating_count": 93635,
+      "active_users": 2675,
+      "mean_rating": 3.5877396272761253
+    },
+    {
+      "month_utc": "2018-07",
+      "rating_count": 116764,
+      "active_users": 2817,
+      "mean_rating": 3.560887773628858
+    },
+    {
+      "month_utc": "2018-08",
+      "rating_count": 119233,
+      "active_users": 2774,
+      "mean_rating": 3.5232737581038807
+    },
+    {
+      "month_utc": "2018-09",
+      "rating_count": 113146,
+      "active_users": 2694,
+      "mean_rating": 3.4843255616636912
+    },
+    {
+      "month_utc": "2018-10",
+      "rating_count": 119753,
+      "active_users": 2790,
+      "mean_rating": 3.5760231476455706
+    },
+    {
+      "month_utc": "2018-11",
+      "rating_count": 117814,
+      "active_users": 2964,
+      "mean_rating": 3.634992445719524
+    },
+    {
+      "month_utc": "2018-12",
+      "rating_count": 149738,
+      "active_users": 3228,
+      "mean_rating": 3.611708450760662
+    },
+    {
+      "month_utc": "2019-01",
+      "rating_count": 155644,
+      "active_users": 3326,
+      "mean_rating": 3.6193364344272827
+    },
+    {
+      "month_utc": "2019-02",
+      "rating_count": 117818,
+      "active_users": 2913,
+      "mean_rating": 3.604487429764552
+    },
+    {
+      "month_utc": "2019-03",
+      "rating_count": 130726,
+      "active_users": 2951,
+      "mean_rating": 3.5567828894022613
+    },
+    {
+      "month_utc": "2019-04",
+      "rating_count": 120561,
+      "active_users": 2640,
+      "mean_rating": 3.5227892933867504
+    },
+    {
+      "month_utc": "2019-05",
+      "rating_count": 131306,
+      "active_users": 2739,
+      "mean_rating": 3.6402335003731743
+    },
+    {
+      "month_utc": "2019-06",
+      "rating_count": 89814,
+      "active_users": 2494,
+      "mean_rating": 3.545744538713341
+    },
+    {
+      "month_utc": "2019-07",
+      "rating_count": 102046,
+      "active_users": 2660,
+      "mean_rating": 3.5930364737471336
+    },
+    {
+      "month_utc": "2019-08",
+      "rating_count": 109857,
+      "active_users": 2701,
+      "mean_rating": 3.545946093557989
+    },
+    {
+      "month_utc": "2019-09",
+      "rating_count": 134965,
+      "active_users": 2802,
+      "mean_rating": 3.5971251806023785
+    },
+    {
+      "month_utc": "2019-10",
+      "rating_count": 97809,
+      "active_users": 2647,
+      "mean_rating": 3.5641454262900143
+    },
+    {
+      "month_utc": "2019-11",
+      "rating_count": 101087,
+      "active_users": 2675,
+      "mean_rating": 3.572353517267304
+    },
+    {
+      "month_utc": "2019-12",
+      "rating_count": 93834,
+      "active_users": 2772,
+      "mean_rating": 3.5484472579235673
+    },
+    {
+      "month_utc": "2020-01",
+      "rating_count": 125929,
+      "active_users": 3027,
+      "mean_rating": 3.6365968124895773
+    },
+    {
+      "month_utc": "2020-02",
+      "rating_count": 101901,
+      "active_users": 2847,
+      "mean_rating": 3.5596853809089213
+    },
+    {
+      "month_utc": "2020-03",
+      "rating_count": 147415,
+      "active_users": 3311,
+      "mean_rating": 3.5798256622460403
+    },
+    {
+      "month_utc": "2020-04",
+      "rating_count": 196780,
+      "active_users": 3771,
+      "mean_rating": 3.6182564284988312
+    },
+    {
+      "month_utc": "2020-05",
+      "rating_count": 179170,
+      "active_users": 3648,
+      "mean_rating": 3.6392671764246245
+    },
+    {
+      "month_utc": "2020-06",
+      "rating_count": 127165,
+      "active_users": 3179,
+      "mean_rating": 3.5966539535249478
+    },
+    {
+      "month_utc": "2020-07",
+      "rating_count": 137284,
+      "active_users": 3178,
+      "mean_rating": 3.520683400833309
+    },
+    {
+      "month_utc": "2020-08",
+      "rating_count": 140801,
+      "active_users": 3255,
+      "mean_rating": 3.5826663162903674
+    },
+    {
+      "month_utc": "2020-09",
+      "rating_count": 124030,
+      "active_users": 3195,
+      "mean_rating": 3.6264814964121586
+    },
+    {
+      "month_utc": "2020-10",
+      "rating_count": 137357,
+      "active_users": 3301,
+      "mean_rating": 3.5301295165153577
+    },
+    {
+      "month_utc": "2020-11",
+      "rating_count": 137105,
+      "active_users": 3290,
+      "mean_rating": 3.631213303672368
+    },
+    {
+      "month_utc": "2020-12",
+      "rating_count": 133222,
+      "active_users": 3501,
+      "mean_rating": 3.6419810541802407
+    },
+    {
+      "month_utc": "2021-01",
+      "rating_count": 151055,
+      "active_users": 3749,
+      "mean_rating": 3.5962795008440636
+    },
+    {
+      "month_utc": "2021-02",
+      "rating_count": 131295,
+      "active_users": 3296,
+      "mean_rating": 3.604090026276705
+    },
+    {
+      "month_utc": "2021-03",
+      "rating_count": 123259,
+      "active_users": 3266,
+      "mean_rating": 3.5518298866614204
+    },
+    {
+      "month_utc": "2021-04",
+      "rating_count": 117140,
+      "active_users": 3267,
+      "mean_rating": 3.5888552159808778
+    },
+    {
+      "month_utc": "2021-05",
+      "rating_count": 104979,
+      "active_users": 3154,
+      "mean_rating": 3.610464950132884
+    },
+    {
+      "month_utc": "2021-06",
+      "rating_count": 92078,
+      "active_users": 2842,
+      "mean_rating": 3.6399845782923173
+    },
+    {
+      "month_utc": "2021-07",
+      "rating_count": 99408,
+      "active_users": 2987,
+      "mean_rating": 3.581306333494286
+    },
+    {
+      "month_utc": "2021-08",
+      "rating_count": 100589,
+      "active_users": 3072,
+      "mean_rating": 3.6281203710147234
+    },
+    {
+      "month_utc": "2021-09",
+      "rating_count": 87140,
+      "active_users": 2822,
+      "mean_rating": 3.5582338765205415
+    },
+    {
+      "month_utc": "2021-10",
+      "rating_count": 72193,
+      "active_users": 2755,
+      "mean_rating": 3.498912636959262
+    },
+    {
+      "month_utc": "2021-11",
+      "rating_count": 73419,
+      "active_users": 2794,
+      "mean_rating": 3.5456217055530583
+    },
+    {
+      "month_utc": "2021-12",
+      "rating_count": 87357,
+      "active_users": 2908,
+      "mean_rating": 3.5444612337877905
+    },
+    {
+      "month_utc": "2022-01",
+      "rating_count": 105045,
+      "active_users": 3069,
+      "mean_rating": 3.458408301204246
+    },
+    {
+      "month_utc": "2022-02",
+      "rating_count": 89586,
+      "active_users": 2696,
+      "mean_rating": 3.4383385796887906
+    },
+    {
+      "month_utc": "2022-03",
+      "rating_count": 73954,
+      "active_users": 2630,
+      "mean_rating": 3.4935770884603943
+    },
+    {
+      "month_utc": "2022-04",
+      "rating_count": 78431,
+      "active_users": 2653,
+      "mean_rating": 3.5436944575486735
+    },
+    {
+      "month_utc": "2022-05",
+      "rating_count": 64867,
+      "active_users": 2534,
+      "mean_rating": 3.5127722879121897
+    },
+    {
+      "month_utc": "2022-06",
+      "rating_count": 70348,
+      "active_users": 2478,
+      "mean_rating": 3.515579689543413
+    },
+    {
+      "month_utc": "2022-07",
+      "rating_count": 62898,
+      "active_users": 2564,
+      "mean_rating": 3.494586473337785
+    },
+    {
+      "month_utc": "2022-08",
+      "rating_count": 80105,
+      "active_users": 2571,
+      "mean_rating": 3.5164409212908057
+    },
+    {
+      "month_utc": "2022-09",
+      "rating_count": 68369,
+      "active_users": 2418,
+      "mean_rating": 3.4888765376120756
+    },
+    {
+      "month_utc": "2022-10",
+      "rating_count": 63799,
+      "active_users": 2450,
+      "mean_rating": 3.47548550917726
+    },
+    {
+      "month_utc": "2022-11",
+      "rating_count": 74303,
+      "active_users": 2514,
+      "mean_rating": 3.5091853626367713
+    },
+    {
+      "month_utc": "2022-12",
+      "rating_count": 81400,
+      "active_users": 2705,
+      "mean_rating": 3.566105651105651
+    },
+    {
+      "month_utc": "2023-01",
+      "rating_count": 100992,
+      "active_users": 3037,
+      "mean_rating": 3.5768773764258555
+    },
+    {
+      "month_utc": "2023-02",
+      "rating_count": 76015,
+      "active_users": 2687,
+      "mean_rating": 3.63409853318424
+    },
+    {
+      "month_utc": "2023-03",
+      "rating_count": 80679,
+      "active_users": 2666,
+      "mean_rating": 3.547472080714932
+    },
+    {
+      "month_utc": "2023-04",
+      "rating_count": 76535,
+      "active_users": 2612,
+      "mean_rating": 3.5471679623701573
+    },
+    {
+      "month_utc": "2023-05",
+      "rating_count": 77421,
+      "active_users": 2498,
+      "mean_rating": 3.5535707366218467
+    },
+    {
+      "month_utc": "2023-06",
+      "rating_count": 67301,
+      "active_users": 2448,
+      "mean_rating": 3.4959361673674985
+    },
+    {
+      "month_utc": "2023-07",
+      "rating_count": 90409,
+      "active_users": 2703,
+      "mean_rating": 3.582458604784922
+    },
+    {
+      "month_utc": "2023-08",
+      "rating_count": 96315,
+      "active_users": 2743,
+      "mean_rating": 3.6086331308726574
+    },
+    {
+      "month_utc": "2023-09",
+      "rating_count": 94583,
+      "active_users": 2664,
+      "mean_rating": 3.5874998678409438
+    },
+    {
+      "month_utc": "2023-10",
+      "rating_count": 33804,
+      "active_users": 1481,
+      "mean_rating": 3.4919092415098807
+    }
+  ],
+  "latest_ratings_by_user_count": 200948,
+  "cutoff_feature_entity_counts": {
+    "user": 179419,
+    "movie": 59952
+  },
+  "benchmark": {
+    "aggregation": "movie_id -> rating_count, rating_sum, mean_rating",
+    "chunksize": 500000,
+    "results_match": true,
+    "environment": {
+      "python": "3.12.13",
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "pandas": "3.0.6",
+      "duckdb": "2.0.1"
+    },
+    "measurement_notes": "One run per isolated process; wall time includes reading and aggregation; peak RSS includes interpreter and imported libraries; OS file cache is uncontrolled.",
+    "processes": [
+      {
+        "engine": "pandas",
+        "wall_seconds": 2.930792749997636,
+        "peak_rss_bytes": 396476416,
+        "movie_count": 84432
+      },
+      {
+        "engine": "duckdb",
+        "wall_seconds": 0.5677495420022751,
+        "peak_rss_bytes": 659193856,
+        "movie_count": 84432
+      }
+    ]
+  }
+}

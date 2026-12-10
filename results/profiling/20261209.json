@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-09",
+  "dataset": "MovieLens 32M",
+  "python": "3.12.13",
+  "system": "Darwin",
+  "machine": "arm64",
+  "baseline": "per-pair dict increments with pre-filter",
+  "current": "Counter.update with exclusion before similarity",
+  "full_current": {
+    "users": 50,
+    "k": 5,
+    "top_k": 5,
+    "history_end": 1577836800,
+    "evaluation_end": 1735689600,
+    "index_seconds": 11.153298667000854,
+    "neighbors_seconds": 237.96727762499904,
+    "ranking_seconds": 0.022793583000748185,
+    "evaluation_seconds": 0.00022304199956124648,
+    "total_seconds": 249.1435929170002,
+    "peak_rss_bytes": 2532884480,
+    "distinct_sources": 1915,
+    "ndcg": 0.43673462944750746,
+    "rankings_sha256": "aa02cb6ceeb62561f294ec8140a3c82731da80ed9a9e5bf85312dbc03a61ac36"
+  },
+  "first_500000_events": {
+    "settings": {
+      "first_user_id": 1,
+      "last_user_id": 50,
+      "k": 5,
+      "top_k": 5,
+      "history_end": 1577836800,
+      "evaluation_end": 1735689600
+    },
+    "wall_time_protocol": "Five pairs of fresh processes, alternating order. Concurrent analysis on this machine.",
+    "ranking_digest_all_runs": "d51bdccc647db57ce07dbe615a37878d5aaa8ea1324e6b97d380ca170a600f03",
+    "wall_measurements": {
+      "baseline": [
+        {
+          "index_seconds": 0.2350174999992305,
+          "neighbors_seconds": 7.934488250000868,
+          "ranking_seconds": 0.012381541999275214,
+          "evaluation_seconds": 0.0003839170003629988,
+          "total_seconds": 8.182271208999737,
+          "peak_rss_bytes": 164462592
+        },
+        {
+          "index_seconds": 0.17267554200043378,
+          "neighbors_seconds": 6.206740666999394,
+          "ranking_seconds": 0.0072144160003517754,
+          "evaluation_seconds": 0.00013566699999500997,
+          "total_seconds": 6.386766292000175,
+          "peak_rss_bytes": 170885120
+        },
+        {
+          "index_seconds": 0.12028558400015754,
+          "neighbors_seconds": 4.939897250000286,
+          "ranking_seconds": 0.006801665998864337,
+          "evaluation_seconds": 0.0001134590002038749,
+          "total_seconds": 5.067097958999511,
+          "peak_rss_bytes": 168443904
+        },
+        {
+          "index_seconds": 0.11649816599856422,
+          "neighbors_seconds": 5.726959542000259,
+          "ranking_seconds": 0.007329333000598126,
+          "evaluation_seconds": 0.00011962499957007822,
+          "total_seconds": 5.850906665998991,
+          "peak_rss_bytes": 164872192
+        },
+        {
+          "index_seconds": 0.16812966599900392,
+          "neighbors_seconds": 4.831333166999684,
+          "ranking_seconds": 0.006941958001334569,
+          "evaluation_seconds": 0.0001156250000349246,
+          "total_seconds": 5.006520416000058,
+          "peak_rss_bytes": 169902080
+        }
+      ],
+      "current": [
+        {
+          "index_seconds": 0.20663520800007973,
+          "neighbors_seconds": 6.995777416999772,
+          "ranking_seconds": 0.014518624999254826,
+          "evaluation_seconds": 0.00026666600024327636,
+          "total_seconds": 7.21719791599935,
+          "peak_rss_bytes": 169000960
+        },
+        {
+          "index_seconds": 0.14975008300098125,
+          "neighbors_seconds": 8.341865499998676,
+          "ranking_seconds": 0.01163095800075098,
+          "evaluation_seconds": 0.0005271249992802041,
+          "total_seconds": 8.503773665999688,
+          "peak_rss_bytes": 166985728
+        },
+        {
+          "index_seconds": 0.10535991600045236,
+          "neighbors_seconds": 3.9843420420002076,
+          "ranking_seconds": 0.007914249999885214,
+          "evaluation_seconds": 0.00012554199929581955,
+          "total_seconds": 4.097741749999841,
+          "peak_rss_bytes": 165625856
+        },
+        {
+          "index_seconds": 0.12449712499983434,
+          "neighbors_seconds": 4.012335000001258,
+          "ranking_seconds": 0.006623374998525833,
+          "evaluation_seconds": 0.00015183300092758145,
+          "total_seconds": 4.143607333000546,
+          "peak_rss_bytes": 168738816
+        },
+        {
+          "index_seconds": 0.11995354200007569,
+          "neighbors_seconds": 5.766885375000129,
+          "ranking_seconds": 0.02651624999998603,
+          "evaluation_seconds": 0.0006605829985346645,
+          "total_seconds": 5.914015749998725,
+          "peak_rss_bytes": 164233216
+        }
+      ]
+    },
+    "cpu_time_protocol": "Seven alternating pairs of collect_neighbors_by_user calls on the same in-memory index, process_time. All neighbor IDs, order and float scores equal.",
+    "neighbor_process_seconds": {
+      "baseline": [
+        5.153154,
+        5.227120999999999,
+        5.062052000000001,
+        4.817917000000001,
+        5.388103000000001,
+        5.991030000000002,
+        6.358902000000008
+      ],
+      "current": [
+        4.6602820000000005,
+        4.698036999999999,
+        4.618416,
+        5.841259999999998,
+        4.717462999999995,
+        5.075240000000001,
+        4.8979949999999945
+      ]
+    }
+  }
+}

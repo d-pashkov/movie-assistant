@@ -61,6 +61,12 @@ uv run --locked --extra neural python -m scripts.compare_rankers --neural
 
 Команда `scripts.ranking_experiment` обучает модели и перезаписывает отчёт и веса ранжировщика в `results/ranking/`.
 
+## Эксперименты
+
+[Анализ MovieLens](notebooks/movielens_eda.ipynb) · [Сравнение kNN и популярности](notebooks/knn_comparison.ipynb) · [Подбор параметров](notebooks/ml_experiments.ipynb)
+
+Для запуска ноутбуков выполните `uv sync --locked --extra notebook` и выберите ядро из `.venv`.
+
 ## Проверки
 
 ```sh

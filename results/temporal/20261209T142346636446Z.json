@@ -1,0 +1,385 @@
+{
+  "saved_at": "2026-12-09T14:23:46.636446+00:00",
+  "dataset": "MovieLens 32M",
+  "fixed_k": 5,
+  "top_k": 5,
+  "rating_threshold": 4.0,
+  "short_history_limit": 5,
+  "per_group": 1000,
+  "bootstrap_repeats": 5000,
+  "bootstrap_seed": 42,
+  "folds": [
+    {
+      "year": 2020,
+      "history_end": 1577836800,
+      "evaluation_end": 1609459200,
+      "sample_seed": 2062,
+      "population": {
+        "cold": 227,
+        "long": 176451,
+        "short": 2741
+      },
+      "sample": {
+        "targets_before_filtering": 2325,
+        "targets_count": 2276,
+        "models": {
+          "popularity": {
+            "all": {
+              "users_count": 2227,
+              "evaluated_users_count": 61,
+              "total_hits_count": 47,
+              "mean_recall": 0.026311871606905627,
+              "mean_ndcg": 0.1580513865584637,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "cold": {
+              "users_count": 227,
+              "evaluated_users_count": 5,
+              "total_hits_count": 13,
+              "mean_recall": 0.043486223921006525,
+              "mean_ndcg": 0.5368703095040971,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "short": {
+              "users_count": 1000,
+              "evaluated_users_count": 26,
+              "total_hits_count": 26,
+              "mean_recall": 0.03623156908405511,
+              "mean_ndcg": 0.19597874599532156,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "long": {
+              "users_count": 1000,
+              "evaluated_users_count": 30,
+              "total_hits_count": 8,
+              "mean_recall": 0.014852408407692592,
+              "mean_ndcg": 0.06204452122224805,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            }
+          },
+          "5": {
+            "all": {
+              "users_count": 2227,
+              "evaluated_users_count": 61,
+              "total_hits_count": 53,
+              "mean_recall": 0.02723981468667582,
+              "mean_ndcg": 0.18083266274879467,
+              "fill_rate": 1.0,
+              "personal_rate": 0.898069151324652
+            },
+            "cold": {
+              "users_count": 227,
+              "evaluated_users_count": 5,
+              "total_hits_count": 13,
+              "mean_recall": 0.043486223921006525,
+              "mean_ndcg": 0.5368703095040971,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "short": {
+              "users_count": 1000,
+              "evaluated_users_count": 26,
+              "total_hits_count": 20,
+              "mean_recall": 0.02845589110511538,
+              "mean_ndcg": 0.15632507460558898,
+              "fill_rate": 1.0,
+              "personal_rate": 1.0
+            },
+            "long": {
+              "users_count": 1000,
+              "evaluated_users_count": 30,
+              "total_hits_count": 20,
+              "mean_recall": 0.023478146918306422,
+              "mean_ndcg": 0.14273296468035576,
+              "fill_rate": 1.0,
+              "personal_rate": 1.0
+            }
+          }
+        },
+        "users_with_hits": {
+          "popularity": 23,
+          "5": 26
+        },
+        "ndcg_changes": {
+          "5": {
+            "better": 15,
+            "same": 34,
+            "worse": 12
+          }
+        }
+      },
+      "weighted": {
+        "ndcg": {
+          "popularity": 0.06426417452082535,
+          "knn": 0.1432803489813703,
+          "mean_difference": 0.07901617446054494,
+          "interval_95": [
+            0.02253097233287908,
+            0.14965438293636849
+          ]
+        },
+        "recall": {
+          "popularity": 0.01516280685529251,
+          "knn": 0.023562839949890987,
+          "mean_difference": 0.008400033094598478,
+          "interval_95": [
+            0.002777658904751905,
+            0.015385726812282759
+          ]
+        }
+      }
+    },
+    {
+      "year": 2021,
+      "history_end": 1609459200,
+      "evaluation_end": 1640995200,
+      "sample_seed": 2063,
+      "population": {
+        "cold": 229,
+        "long": 184990,
+        "short": 2731
+      },
+      "sample": {
+        "targets_before_filtering": 2620,
+        "targets_count": 2531,
+        "models": {
+          "popularity": {
+            "all": {
+              "users_count": 2229,
+              "evaluated_users_count": 60,
+              "total_hits_count": 49,
+              "mean_recall": 0.021797582564400446,
+              "mean_ndcg": 0.17138841322180423,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "cold": {
+              "users_count": 229,
+              "evaluated_users_count": 8,
+              "total_hits_count": 5,
+              "mean_recall": 0.0271401862026862,
+              "mean_ndcg": 0.1268579090412956,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "short": {
+              "users_count": 1000,
+              "evaluated_users_count": 19,
+              "total_hits_count": 23,
+              "mean_recall": 0.035756888668514585,
+              "mean_ndcg": 0.2428964867329848,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "long": {
+              "users_count": 1000,
+              "evaluated_users_count": 33,
+              "total_hits_count": 21,
+              "mean_recall": 0.012465229683053327,
+              "mean_ndcg": 0.14101237191064175,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            }
+          },
+          "5": {
+            "all": {
+              "users_count": 2229,
+              "evaluated_users_count": 60,
+              "total_hits_count": 53,
+              "mean_recall": 0.028222086515615308,
+              "mean_ndcg": 0.18783069842799735,
+              "fill_rate": 1.0,
+              "personal_rate": 0.8972633467922836
+            },
+            "cold": {
+              "users_count": 229,
+              "evaluated_users_count": 8,
+              "total_hits_count": 5,
+              "mean_recall": 0.0271401862026862,
+              "mean_ndcg": 0.1268579090412956,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "short": {
+              "users_count": 1000,
+              "evaluated_users_count": 19,
+              "total_hits_count": 26,
+              "mean_recall": 0.053779600693264394,
+              "mean_ndcg": 0.29350832751590766,
+              "fill_rate": 1.0,
+              "personal_rate": 1.0
+            },
+            "long": {
+              "users_count": 1000,
+              "evaluated_users_count": 33,
+              "total_hits_count": 22,
+              "mean_recall": 0.01376943297404259,
+              "mean_ndcg": 0.14176728516809795,
+              "fill_rate": 1.0,
+              "personal_rate": 1.0
+            }
+          }
+        },
+        "users_with_hits": {
+          "popularity": 29,
+          "5": 27
+        },
+        "ndcg_changes": {
+          "5": {
+            "better": 15,
+            "same": 32,
+            "worse": 13
+          }
+        }
+      },
+      "weighted": {
+        "ndcg": {
+          "popularity": 0.14185159319655397,
+          "knn": 0.14302518795358046,
+          "mean_difference": 0.001173594757026497,
+          "interval_95": [
+            -0.04947322153517344,
+            0.05405233785865535
+          ]
+        },
+        "recall": {
+          "popularity": 0.01268032707205612,
+          "knn": 0.01412356270475193,
+          "mean_difference": 0.00144323563269581,
+          "interval_95": [
+            -0.004967656282222249,
+            0.007942825905490603
+          ]
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "history_end": 1640995200,
+      "evaluation_end": 1672531200,
+      "sample_seed": 2064,
+      "population": {
+        "cold": 223,
+        "long": 190674,
+        "short": 2721
+      },
+      "sample": {
+        "targets_before_filtering": 1821,
+        "targets_count": 1742,
+        "models": {
+          "popularity": {
+            "all": {
+              "users_count": 2223,
+              "evaluated_users_count": 59,
+              "total_hits_count": 47,
+              "mean_recall": 0.027893423645485936,
+              "mean_ndcg": 0.17410235541278024,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "cold": {
+              "users_count": 223,
+              "evaluated_users_count": 2,
+              "total_hits_count": 1,
+              "mean_recall": 0.018518518518518517,
+              "mean_ndcg": 0.10699313236726378,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "short": {
+              "users_count": 1000,
+              "evaluated_users_count": 24,
+              "total_hits_count": 31,
+              "mean_recall": 0.04162004549092413,
+              "mean_ndcg": 0.28295117260125613,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "long": {
+              "users_count": 1000,
+              "evaluated_users_count": 33,
+              "total_hits_count": 15,
+              "mean_recall": 0.018478602008013774,
+              "mean_ndcg": 0.09900680491482905,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            }
+          },
+          "5": {
+            "all": {
+              "users_count": 2223,
+              "evaluated_users_count": 59,
+              "total_hits_count": 48,
+              "mean_recall": 0.02903112568954252,
+              "mean_ndcg": 0.1769497463117884,
+              "fill_rate": 1.0,
+              "personal_rate": 0.899685110211426
+            },
+            "cold": {
+              "users_count": 223,
+              "evaluated_users_count": 2,
+              "total_hits_count": 1,
+              "mean_recall": 0.018518518518518517,
+              "mean_ndcg": 0.10699313236726378,
+              "fill_rate": 1.0,
+              "personal_rate": 0.0
+            },
+            "short": {
+              "users_count": 1000,
+              "evaluated_users_count": 24,
+              "total_hits_count": 26,
+              "mean_recall": 0.03916038083725143,
+              "mean_ndcg": 0.23900789417805682,
+              "fill_rate": 1.0,
+              "personal_rate": 1.0
+            },
+            "long": {
+              "users_count": 1000,
+              "evaluated_users_count": 33,
+              "total_hits_count": 21,
+              "mean_recall": 0.022301522380361753,
+              "mean_ndcg": 0.1360563426481098,
+              "fill_rate": 1.0,
+              "personal_rate": 1.0
+            }
+          }
+        },
+        "users_with_hits": {
+          "popularity": 26,
+          "5": 25
+        },
+        "ndcg_changes": {
+          "5": {
+            "better": 17,
+            "same": 31,
+            "worse": 11
+          }
+        }
+      },
+      "weighted": {
+        "ndcg": {
+          "popularity": 0.10089817823649373,
+          "knn": 0.13710437684749288,
+          "mean_difference": 0.03620619861099915,
+          "interval_95": [
+            -0.020628624266605403,
+            0.09663396108254928
+          ]
+        },
+        "recall": {
+          "popularity": 0.018716246119437605,
+          "knn": 0.022473450515631946,
+          "mean_difference": 0.0037572043961943413,
+          "interval_95": [
+            -0.009767933103645534,
+            0.01652863264394927
+          ]
+        }
+      }
+    }
+  ]
+}

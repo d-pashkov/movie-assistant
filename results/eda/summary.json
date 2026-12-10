@@ -1,0 +1,3883 @@
+{
+  "dataset": "MovieLens 32M",
+  "privacy": "No user IDs or user-level records are included; user counts are aggregated.",
+  "definitions": {
+    "positive_rating_threshold": 4.0,
+    "rating_event": "One raw CSV row; repeated user–movie ratings remain separate events.",
+    "unique_user_movie_pair": "Distinct (userId, movieId) pair across all raw events.",
+    "catalog_sparsity": "One minus distinct user–movie pairs divided by users × all catalog movies.",
+    "yearly_genre_share": "High-rating events for the genre divided by all high-rating events in that calendar year; multi-genre events count in each genre numerator.",
+    "liked_movie_share": "Users with the bucketed number of distinct movies rated at least 4 divided by all users with any rating."
+  },
+  "counts": {
+    "rating_events": 32000204,
+    "users": 200948,
+    "catalog_movies": 87585,
+    "rated_movies": 84432,
+    "unique_user_movie_pairs": 32000204,
+    "pair_density": 0.0018181902499853498,
+    "catalog_sparsity": 0.9981818097500147,
+    "denominators": {
+      "pair_density": "unique user–movie pairs / (users with at least one rating × all catalog movies)",
+      "catalog_sparsity": "1 − pair_density; catalog includes unrated movies"
+    }
+  },
+  "rating_distribution": [
+    {
+      "rating": 0.5,
+      "events": 525132,
+      "share_of_all_events": 0.016410270384526297
+    },
+    {
+      "rating": 1.0,
+      "events": 946675,
+      "share_of_all_events": 0.029583405155792133
+    },
+    {
+      "rating": 1.5,
+      "events": 531063,
+      "share_of_all_events": 0.016595612952967426
+    },
+    {
+      "rating": 2.0,
+      "events": 2028622,
+      "share_of_all_events": 0.06339403336303731
+    },
+    {
+      "rating": 2.5,
+      "events": 1685386,
+      "share_of_all_events": 0.05266797674164827
+    },
+    {
+      "rating": 3.0,
+      "events": 6054990,
+      "share_of_all_events": 0.18921723124015086
+    },
+    {
+      "rating": 3.5,
+      "events": 4290105,
+      "share_of_all_events": 0.134064926586093
+    },
+    {
+      "rating": 4.0,
+      "events": 8367654,
+      "share_of_all_events": 0.2614875205170567
+    },
+    {
+      "rating": 4.5,
+      "events": 2974000,
+      "share_of_all_events": 0.09293690752721451
+    },
+    {
+      "rating": 5.0,
+      "events": 4596577,
+      "share_of_all_events": 0.1436421155315135
+    }
+  ],
+  "user_activity_distribution": {
+    "unit": "raw rating events per user",
+    "denominator_users": 200948,
+    "buckets": [
+      {
+        "bucket": "11–25",
+        "users": 23039,
+        "share_of_users": 0.11465155164520174
+      },
+      {
+        "bucket": "26–50",
+        "users": 51321,
+        "share_of_users": 0.25539443039990445
+      },
+      {
+        "bucket": "51–100",
+        "users": 46874,
+        "share_of_users": 0.23326432708959532
+      },
+      {
+        "bucket": "101–500",
+        "users": 67171,
+        "share_of_users": 0.334270557557179
+      },
+      {
+        "bucket": "501+",
+        "users": 12543,
+        "share_of_users": 0.06241913330811951
+      }
+    ]
+  },
+  "liked_movies_per_user": {
+    "threshold": 4.0,
+    "unit": "distinct movies rated at least 4",
+    "denominator_users": 200948,
+    "buckets": [
+      {
+        "bucket": "0",
+        "users": 222,
+        "share_of_users": 0.0011047634213826461
+      },
+      {
+        "bucket": "1–5",
+        "users": 2676,
+        "share_of_users": 0.013316877998288115
+      },
+      {
+        "bucket": "6+",
+        "users": 198050,
+        "share_of_users": 0.9855783585803293
+      }
+    ]
+  },
+  "popularity_concentration": {
+    "unit": "fraction of all raw rating events on the top share of catalog movies, ranked by event count",
+    "curve": [
+      {
+        "catalog_share": 0.001,
+        "movies_in_top": 88,
+        "rating_events": 4725885,
+        "share_of_all_rating_events": 0.14768296477109957
+      },
+      {
+        "catalog_share": 0.01,
+        "movies_in_top": 876,
+        "rating_events": 17842253,
+        "share_of_all_rating_events": 0.55756685176132
+      },
+      {
+        "catalog_share": 0.05,
+        "movies_in_top": 4380,
+        "rating_events": 28511218,
+        "share_of_all_rating_events": 0.8909698825669986
+      },
+      {
+        "catalog_share": 0.1,
+        "movies_in_top": 8759,
+        "rating_events": 30700988,
+        "share_of_all_rating_events": 0.9593997588265375
+      },
+      {
+        "catalog_share": 0.2,
+        "movies_in_top": 17517,
+        "rating_events": 31564193,
+        "share_of_all_rating_events": 0.9863747431110127
+      },
+      {
+        "catalog_share": 0.5,
+        "movies_in_top": 43793,
+        "rating_events": 31921012,
+        "share_of_all_rating_events": 0.9975252657764306
+      },
+      {
+        "catalog_share": 1.0,
+        "movies_in_top": 87585,
+        "rating_events": 32000204,
+        "share_of_all_rating_events": 1.0
+      }
+    ]
+  },
+  "yearly_genre_preferences": {
+    "years": [
+      1996,
+      2022
+    ],
+    "unit": "high-rating events by movie genre and calendar year",
+    "rows": [
+      {
+        "year": 1996,
+        "genre": "Action",
+        "high_rating_events": 207080,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.26945893509849667
+      },
+      {
+        "year": 1996,
+        "genre": "Adventure",
+        "high_rating_events": 159381,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.2073915131105539
+      },
+      {
+        "year": 1996,
+        "genre": "Animation",
+        "high_rating_events": 47264,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.06150138646173144
+      },
+      {
+        "year": 1996,
+        "genre": "Children",
+        "high_rating_events": 77404,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.10072049165715684
+      },
+      {
+        "year": 1996,
+        "genre": "Comedy",
+        "high_rating_events": 253204,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.32947691811222596
+      },
+      {
+        "year": 1996,
+        "genre": "Crime",
+        "high_rating_events": 146259,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.19031675868539225
+      },
+      {
+        "year": 1996,
+        "genre": "Documentary",
+        "high_rating_events": 4502,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.005858142388513773
+      },
+      {
+        "year": 1996,
+        "genre": "Drama",
+        "high_rating_events": 380227,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.494763195459224
+      },
+      {
+        "year": 1996,
+        "genre": "Fantasy",
+        "high_rating_events": 60205,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.07834061805874538
+      },
+      {
+        "year": 1996,
+        "genre": "Film-Noir",
+        "high_rating_events": 1909,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.00248405015985624
+      },
+      {
+        "year": 1996,
+        "genre": "Horror",
+        "high_rating_events": 31494,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.040980972097701636
+      },
+      {
+        "year": 1996,
+        "genre": "IMAX",
+        "high_rating_events": 29499,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.03838501606369787
+      },
+      {
+        "year": 1996,
+        "genre": "Musical",
+        "high_rating_events": 43140,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.056135109427028915
+      },
+      {
+        "year": 1996,
+        "genre": "Mystery",
+        "high_rating_events": 44009,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.05726587924835687
+      },
+      {
+        "year": 1996,
+        "genre": "Romance",
+        "high_rating_events": 178048,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.23168159395604182
+      },
+      {
+        "year": 1996,
+        "genre": "Sci-Fi",
+        "high_rating_events": 79662,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.1036586714690769
+      },
+      {
+        "year": 1996,
+        "genre": "Thriller",
+        "high_rating_events": 260233,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.33862327147714455
+      },
+      {
+        "year": 1996,
+        "genre": "War",
+        "high_rating_events": 55137,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.07174597887060949
+      },
+      {
+        "year": 1996,
+        "genre": "Western",
+        "high_rating_events": 27902,
+        "all_high_rating_events": 768503,
+        "share_of_all_high_rating_events": 0.03630695000540011
+      },
+      {
+        "year": 1997,
+        "genre": "Action",
+        "high_rating_events": 93250,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.26282931173952134
+      },
+      {
+        "year": 1997,
+        "genre": "Adventure",
+        "high_rating_events": 80032,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.22557378527761257
+      },
+      {
+        "year": 1997,
+        "genre": "Animation",
+        "high_rating_events": 16246,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.04579008041308594
+      },
+      {
+        "year": 1997,
+        "genre": "Children",
+        "high_rating_events": 29762,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.08388553325460198
+      },
+      {
+        "year": 1997,
+        "genre": "Comedy",
+        "high_rating_events": 118629,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.3343611627061413
+      },
+      {
+        "year": 1997,
+        "genre": "Crime",
+        "high_rating_events": 58174,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.16396603089688916
+      },
+      {
+        "year": 1997,
+        "genre": "Documentary",
+        "high_rating_events": 2514,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.0070858218735995356
+      },
+      {
+        "year": 1997,
+        "genre": "Drama",
+        "high_rating_events": 168034,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.47361137339237247
+      },
+      {
+        "year": 1997,
+        "genre": "Fantasy",
+        "high_rating_events": 31006,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.08739180310772761
+      },
+      {
+        "year": 1997,
+        "genre": "Film-Noir",
+        "high_rating_events": 3579,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.0100875721899812
+      },
+      {
+        "year": 1997,
+        "genre": "Horror",
+        "high_rating_events": 15106,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.042576939229353454
+      },
+      {
+        "year": 1997,
+        "genre": "IMAX",
+        "high_rating_events": 2668,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.007519877787893222
+      },
+      {
+        "year": 1997,
+        "genre": "Musical",
+        "high_rating_events": 18038,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.05084091287032157
+      },
+      {
+        "year": 1997,
+        "genre": "Mystery",
+        "high_rating_events": 24259,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.0683750806808477
+      },
+      {
+        "year": 1997,
+        "genre": "Romance",
+        "high_rating_events": 78999,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.22266222839796726
+      },
+      {
+        "year": 1997,
+        "genre": "Sci-Fi",
+        "high_rating_events": 49849,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.140501644620948
+      },
+      {
+        "year": 1997,
+        "genre": "Thriller",
+        "high_rating_events": 98246,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.27691076204998405
+      },
+      {
+        "year": 1997,
+        "genre": "War",
+        "high_rating_events": 21571,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.060798831994994265
+      },
+      {
+        "year": 1997,
+        "genre": "Western",
+        "high_rating_events": 6931,
+        "all_high_rating_events": 354793,
+        "share_of_all_high_rating_events": 0.019535334688113914
+      },
+      {
+        "year": 1998,
+        "genre": "Action",
+        "high_rating_events": 40686,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.24752390918161243
+      },
+      {
+        "year": 1998,
+        "genre": "Adventure",
+        "high_rating_events": 31721,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.1929829898036162
+      },
+      {
+        "year": 1998,
+        "genre": "Animation",
+        "high_rating_events": 6862,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.04174676952278977
+      },
+      {
+        "year": 1998,
+        "genre": "Children",
+        "high_rating_events": 13085,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.07960601562309882
+      },
+      {
+        "year": 1998,
+        "genre": "Comedy",
+        "high_rating_events": 54861,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.3337612245394593
+      },
+      {
+        "year": 1998,
+        "genre": "Crime",
+        "high_rating_events": 26548,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.16151169298907356
+      },
+      {
+        "year": 1998,
+        "genre": "Documentary",
+        "high_rating_events": 1152,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.007008492930669457
+      },
+      {
+        "year": 1998,
+        "genre": "Drama",
+        "high_rating_events": 82401,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.501308008663276
+      },
+      {
+        "year": 1998,
+        "genre": "Fantasy",
+        "high_rating_events": 12955,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.07881512666390869
+      },
+      {
+        "year": 1998,
+        "genre": "Film-Noir",
+        "high_rating_events": 2920,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.01776458277565522
+      },
+      {
+        "year": 1998,
+        "genre": "Horror",
+        "high_rating_events": 9844,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.05988854549436644
+      },
+      {
+        "year": 1998,
+        "genre": "IMAX",
+        "high_rating_events": 1460,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.00888229138782761
+      },
+      {
+        "year": 1998,
+        "genre": "Musical",
+        "high_rating_events": 8461,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.051474703720828366
+      },
+      {
+        "year": 1998,
+        "genre": "Mystery",
+        "high_rating_events": 13839,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.08419317158640158
+      },
+      {
+        "year": 1998,
+        "genre": "Romance",
+        "high_rating_events": 39501,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.24031465213053319
+      },
+      {
+        "year": 1998,
+        "genre": "Sci-Fi",
+        "high_rating_events": 23371,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.1421835835787117
+      },
+      {
+        "year": 1998,
+        "genre": "Thriller",
+        "high_rating_events": 42517,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.25866327598374417
+      },
+      {
+        "year": 1998,
+        "genre": "War",
+        "high_rating_events": 11815,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.0718796388679337
+      },
+      {
+        "year": 1998,
+        "genre": "Western",
+        "high_rating_events": 3871,
+        "all_high_rating_events": 164372,
+        "share_of_all_high_rating_events": 0.02355023970019225
+      },
+      {
+        "year": 1999,
+        "genre": "Action",
+        "high_rating_events": 146446,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.21121298263376587
+      },
+      {
+        "year": 1999,
+        "genre": "Adventure",
+        "high_rating_events": 120697,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.17407626951195415
+      },
+      {
+        "year": 1999,
+        "genre": "Animation",
+        "high_rating_events": 29761,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.04292305406882746
+      },
+      {
+        "year": 1999,
+        "genre": "Children",
+        "high_rating_events": 48541,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.07000866797335284
+      },
+      {
+        "year": 1999,
+        "genre": "Comedy",
+        "high_rating_events": 257057,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.3707426333043439
+      },
+      {
+        "year": 1999,
+        "genre": "Crime",
+        "high_rating_events": 113322,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.16343961335935167
+      },
+      {
+        "year": 1999,
+        "genre": "Documentary",
+        "high_rating_events": 9132,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.013170704269229271
+      },
+      {
+        "year": 1999,
+        "genre": "Drama",
+        "high_rating_events": 355369,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.5125339471585345
+      },
+      {
+        "year": 1999,
+        "genre": "Fantasy",
+        "high_rating_events": 57972,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.08361060752253169
+      },
+      {
+        "year": 1999,
+        "genre": "Film-Noir",
+        "high_rating_events": 16495,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.023790053320295317
+      },
+      {
+        "year": 1999,
+        "genre": "Horror",
+        "high_rating_events": 39406,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.05683363692873945
+      },
+      {
+        "year": 1999,
+        "genre": "IMAX",
+        "high_rating_events": 3604,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.005197899494776861
+      },
+      {
+        "year": 1999,
+        "genre": "Musical",
+        "high_rating_events": 35745,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.05155352870166451
+      },
+      {
+        "year": 1999,
+        "genre": "Mystery",
+        "high_rating_events": 57696,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.08321254418719361
+      },
+      {
+        "year": 1999,
+        "genre": "Romance",
+        "high_rating_events": 157279,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.22683696854578522
+      },
+      {
+        "year": 1999,
+        "genre": "Sci-Fi",
+        "high_rating_events": 91902,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.13254643711680997
+      },
+      {
+        "year": 1999,
+        "genre": "Thriller",
+        "high_rating_events": 151555,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.21858148111290432
+      },
+      {
+        "year": 1999,
+        "genre": "War",
+        "high_rating_events": 50127,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.07229608989308538
+      },
+      {
+        "year": 1999,
+        "genre": "Western",
+        "high_rating_events": 15353,
+        "all_high_rating_events": 693357,
+        "share_of_all_high_rating_events": 0.022142994157410972
+      },
+      {
+        "year": 2000,
+        "genre": "Action",
+        "high_rating_events": 255819,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.23297063768015636
+      },
+      {
+        "year": 2000,
+        "genre": "Adventure",
+        "high_rating_events": 211221,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.19235588858310096
+      },
+      {
+        "year": 2000,
+        "genre": "Animation",
+        "high_rating_events": 51315,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.046731823174030164
+      },
+      {
+        "year": 2000,
+        "genre": "Children",
+        "high_rating_events": 80363,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.07318541373350065
+      },
+      {
+        "year": 2000,
+        "genre": "Comedy",
+        "high_rating_events": 402686,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.36672027568269533
+      },
+      {
+        "year": 2000,
+        "genre": "Crime",
+        "high_rating_events": 170753,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.15550227033879319
+      },
+      {
+        "year": 2000,
+        "genre": "Documentary",
+        "high_rating_events": 11479,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.010453758125590807
+      },
+      {
+        "year": 2000,
+        "genre": "Drama",
+        "high_rating_events": 542769,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.49429182368401403
+      },
+      {
+        "year": 2000,
+        "genre": "Fantasy",
+        "high_rating_events": 93986,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.08559168143494883
+      },
+      {
+        "year": 2000,
+        "genre": "Film-Noir",
+        "high_rating_events": 22713,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.020684398319238958
+      },
+      {
+        "year": 2000,
+        "genre": "Horror",
+        "high_rating_events": 73676,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.0670956602196209
+      },
+      {
+        "year": 2000,
+        "genre": "IMAX",
+        "high_rating_events": 5445,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.004958682201745966
+      },
+      {
+        "year": 2000,
+        "genre": "Musical",
+        "high_rating_events": 55035,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.050119572997812535
+      },
+      {
+        "year": 2000,
+        "genre": "Mystery",
+        "high_rating_events": 87551,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.07973142065106724
+      },
+      {
+        "year": 2000,
+        "genre": "Romance",
+        "high_rating_events": 221649,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.2018525163149296
+      },
+      {
+        "year": 2000,
+        "genre": "Sci-Fi",
+        "high_rating_events": 156291,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.142331937556121
+      },
+      {
+        "year": 2000,
+        "genre": "Thriller",
+        "high_rating_events": 250776,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.22837805102388364
+      },
+      {
+        "year": 2000,
+        "genre": "War",
+        "high_rating_events": 73906,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.06730511787001604
+      },
+      {
+        "year": 2000,
+        "genre": "Western",
+        "high_rating_events": 27651,
+        "all_high_rating_events": 1098074,
+        "share_of_all_high_rating_events": 0.025181363004679103
+      },
+      {
+        "year": 2001,
+        "genre": "Action",
+        "high_rating_events": 154945,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.24041303656351096
+      },
+      {
+        "year": 2001,
+        "genre": "Adventure",
+        "high_rating_events": 122756,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.1904685063499329
+      },
+      {
+        "year": 2001,
+        "genre": "Animation",
+        "high_rating_events": 31238,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.04846895631463394
+      },
+      {
+        "year": 2001,
+        "genre": "Children",
+        "high_rating_events": 46625,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.0723434627111149
+      },
+      {
+        "year": 2001,
+        "genre": "Comedy",
+        "high_rating_events": 239475,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.3715699889060427
+      },
+      {
+        "year": 2001,
+        "genre": "Crime",
+        "high_rating_events": 107300,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.16648693938665157
+      },
+      {
+        "year": 2001,
+        "genre": "Documentary",
+        "high_rating_events": 5183,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.008041955329366404
+      },
+      {
+        "year": 2001,
+        "genre": "Drama",
+        "high_rating_events": 313036,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.48570741433215153
+      },
+      {
+        "year": 2001,
+        "genre": "Fantasy",
+        "high_rating_events": 53689,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.08330398218760425
+      },
+      {
+        "year": 2001,
+        "genre": "Film-Noir",
+        "high_rating_events": 10720,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.01663317791449119
+      },
+      {
+        "year": 2001,
+        "genre": "Horror",
+        "high_rating_events": 43901,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.06811689772612665
+      },
+      {
+        "year": 2001,
+        "genre": "IMAX",
+        "high_rating_events": 3013,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.0046749780836158545
+      },
+      {
+        "year": 2001,
+        "genre": "Musical",
+        "high_rating_events": 28502,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.04422377210063693
+      },
+      {
+        "year": 2001,
+        "genre": "Mystery",
+        "high_rating_events": 50092,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.0777228682922288
+      },
+      {
+        "year": 2001,
+        "genre": "Romance",
+        "high_rating_events": 129864,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.20149729633278768
+      },
+      {
+        "year": 2001,
+        "genre": "Sci-Fi",
+        "high_rating_events": 85602,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.13282027013398087
+      },
+      {
+        "year": 2001,
+        "genre": "Thriller",
+        "high_rating_events": 151724,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.23541532517707664
+      },
+      {
+        "year": 2001,
+        "genre": "War",
+        "high_rating_events": 41658,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.06463665350390616
+      },
+      {
+        "year": 2001,
+        "genre": "Western",
+        "high_rating_events": 15877,
+        "all_high_rating_events": 644495,
+        "share_of_all_high_rating_events": 0.02463479158100528
+      },
+      {
+        "year": 2002,
+        "genre": "Action",
+        "high_rating_events": 103968,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.22787057351197457
+      },
+      {
+        "year": 2002,
+        "genre": "Adventure",
+        "high_rating_events": 87811,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.19245866930844105
+      },
+      {
+        "year": 2002,
+        "genre": "Animation",
+        "high_rating_events": 22737,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.04983353753021858
+      },
+      {
+        "year": 2002,
+        "genre": "Children",
+        "high_rating_events": 32685,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.07163694305208226
+      },
+      {
+        "year": 2002,
+        "genre": "Comedy",
+        "high_rating_events": 167709,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.36757411908587007
+      },
+      {
+        "year": 2002,
+        "genre": "Crime",
+        "high_rating_events": 73964,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.16210967893236078
+      },
+      {
+        "year": 2002,
+        "genre": "Documentary",
+        "high_rating_events": 4663,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.010220072371175145
+      },
+      {
+        "year": 2002,
+        "genre": "Drama",
+        "high_rating_events": 219191,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.480409153572861
+      },
+      {
+        "year": 2002,
+        "genre": "Fantasy",
+        "high_rating_events": 42731,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.09365513885753486
+      },
+      {
+        "year": 2002,
+        "genre": "Film-Noir",
+        "high_rating_events": 7812,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.017121854034660138
+      },
+      {
+        "year": 2002,
+        "genre": "Horror",
+        "high_rating_events": 31609,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.06927863340777936
+      },
+      {
+        "year": 2002,
+        "genre": "IMAX",
+        "high_rating_events": 2869,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.006288095138945205
+      },
+      {
+        "year": 2002,
+        "genre": "Musical",
+        "high_rating_events": 20454,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.04482980061763165
+      },
+      {
+        "year": 2002,
+        "genre": "Mystery",
+        "high_rating_events": 40547,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.08886838396612451
+      },
+      {
+        "year": 2002,
+        "genre": "Romance",
+        "high_rating_events": 91403,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.20033139072325148
+      },
+      {
+        "year": 2002,
+        "genre": "Sci-Fi",
+        "high_rating_events": 65015,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.14249581926055158
+      },
+      {
+        "year": 2002,
+        "genre": "Thriller",
+        "high_rating_events": 108507,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.23781887042228209
+      },
+      {
+        "year": 2002,
+        "genre": "War",
+        "high_rating_events": 27317,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.05987169568161943
+      },
+      {
+        "year": 2002,
+        "genre": "Western",
+        "high_rating_events": 9699,
+        "all_high_rating_events": 456259,
+        "share_of_all_high_rating_events": 0.021257662862540792
+      },
+      {
+        "year": 2003,
+        "genre": "Action",
+        "high_rating_events": 110188,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.22643587693863165
+      },
+      {
+        "year": 2003,
+        "genre": "Adventure",
+        "high_rating_events": 97392,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.20014015071339178
+      },
+      {
+        "year": 2003,
+        "genre": "Animation",
+        "high_rating_events": 26344,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.054136809290225005
+      },
+      {
+        "year": 2003,
+        "genre": "Children",
+        "high_rating_events": 34689,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.07128574922064285
+      },
+      {
+        "year": 2003,
+        "genre": "Comedy",
+        "high_rating_events": 180851,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.371648044979748
+      },
+      {
+        "year": 2003,
+        "genre": "Crime",
+        "high_rating_events": 84420,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.173482745227786
+      },
+      {
+        "year": 2003,
+        "genre": "Documentary",
+        "high_rating_events": 7094,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.014578140187703316
+      },
+      {
+        "year": 2003,
+        "genre": "Drama",
+        "high_rating_events": 236953,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.48693741921297773
+      },
+      {
+        "year": 2003,
+        "genre": "Fantasy",
+        "high_rating_events": 48764,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.10020981507092817
+      },
+      {
+        "year": 2003,
+        "genre": "Film-Noir",
+        "high_rating_events": 7425,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.015258343796686936
+      },
+      {
+        "year": 2003,
+        "genre": "Horror",
+        "high_rating_events": 30828,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.06335141044636564
+      },
+      {
+        "year": 2003,
+        "genre": "IMAX",
+        "high_rating_events": 4296,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.00882826194620432
+      },
+      {
+        "year": 2003,
+        "genre": "Musical",
+        "high_rating_events": 22814,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.04688267412493141
+      },
+      {
+        "year": 2003,
+        "genre": "Mystery",
+        "high_rating_events": 41224,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.08471514675752488
+      },
+      {
+        "year": 2003,
+        "genre": "Romance",
+        "high_rating_events": 95796,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.19686037742052817
+      },
+      {
+        "year": 2003,
+        "genre": "Sci-Fi",
+        "high_rating_events": 68041,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.13982396905998326
+      },
+      {
+        "year": 2003,
+        "genre": "Thriller",
+        "high_rating_events": 112417,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.23101646257133404
+      },
+      {
+        "year": 2003,
+        "genre": "War",
+        "high_rating_events": 28722,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.05902358929675989
+      },
+      {
+        "year": 2003,
+        "genre": "Western",
+        "high_rating_events": 10493,
+        "all_high_rating_events": 486619,
+        "share_of_all_high_rating_events": 0.021563070903520002
+      },
+      {
+        "year": 2004,
+        "genre": "Action",
+        "high_rating_events": 123790,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.2486087429784448
+      },
+      {
+        "year": 2004,
+        "genre": "Adventure",
+        "high_rating_events": 108992,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.21888976585109182
+      },
+      {
+        "year": 2004,
+        "genre": "Animation",
+        "high_rating_events": 28909,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.058058245017884
+      },
+      {
+        "year": 2004,
+        "genre": "Children",
+        "high_rating_events": 36713,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.0737310992888573
+      },
+      {
+        "year": 2004,
+        "genre": "Comedy",
+        "high_rating_events": 181725,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.3649602053296541
+      },
+      {
+        "year": 2004,
+        "genre": "Crime",
+        "high_rating_events": 88932,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.17860305946004568
+      },
+      {
+        "year": 2004,
+        "genre": "Documentary",
+        "high_rating_events": 9732,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.019544876699783706
+      },
+      {
+        "year": 2004,
+        "genre": "Drama",
+        "high_rating_events": 243419,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.4888609064308107
+      },
+      {
+        "year": 2004,
+        "genre": "Fantasy",
+        "high_rating_events": 56203,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.11287306875852277
+      },
+      {
+        "year": 2004,
+        "genre": "Film-Noir",
+        "high_rating_events": 6649,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.013353255772386134
+      },
+      {
+        "year": 2004,
+        "genre": "Horror",
+        "high_rating_events": 30839,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.061934284067471194
+      },
+      {
+        "year": 2004,
+        "genre": "IMAX",
+        "high_rating_events": 6370,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.01279293717402612
+      },
+      {
+        "year": 2004,
+        "genre": "Musical",
+        "high_rating_events": 23588,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.047372025441276
+      },
+      {
+        "year": 2004,
+        "genre": "Mystery",
+        "high_rating_events": 41358,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.08305970104291559
+      },
+      {
+        "year": 2004,
+        "genre": "Romance",
+        "high_rating_events": 97127,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.19506116309287833
+      },
+      {
+        "year": 2004,
+        "genre": "Sci-Fi",
+        "high_rating_events": 68877,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.13832639462094146
+      },
+      {
+        "year": 2004,
+        "genre": "Thriller",
+        "high_rating_events": 117847,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.23667335434026
+      },
+      {
+        "year": 2004,
+        "genre": "War",
+        "high_rating_events": 31740,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.06374377172740801
+      },
+      {
+        "year": 2004,
+        "genre": "Western",
+        "high_rating_events": 10880,
+        "all_high_rating_events": 497931,
+        "share_of_all_high_rating_events": 0.021850417025652148
+      },
+      {
+        "year": 2005,
+        "genre": "Action",
+        "high_rating_events": 195891,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.2550790273477073
+      },
+      {
+        "year": 2005,
+        "genre": "Adventure",
+        "high_rating_events": 169416,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.22060466533500356
+      },
+      {
+        "year": 2005,
+        "genre": "Animation",
+        "high_rating_events": 48640,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.06333646716894846
+      },
+      {
+        "year": 2005,
+        "genre": "Children",
+        "high_rating_events": 58210,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.07579802125626008
+      },
+      {
+        "year": 2005,
+        "genre": "Comedy",
+        "high_rating_events": 272269,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.3545344691534216
+      },
+      {
+        "year": 2005,
+        "genre": "Crime",
+        "high_rating_events": 144949,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.18874501602943897
+      },
+      {
+        "year": 2005,
+        "genre": "Documentary",
+        "high_rating_events": 14790,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.0192587654076634
+      },
+      {
+        "year": 2005,
+        "genre": "Drama",
+        "high_rating_events": 374927,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.48821035415814845
+      },
+      {
+        "year": 2005,
+        "genre": "Fantasy",
+        "high_rating_events": 85159,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.11088960130839808
+      },
+      {
+        "year": 2005,
+        "genre": "Film-Noir",
+        "high_rating_events": 12440,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.016198718165742577
+      },
+      {
+        "year": 2005,
+        "genre": "Horror",
+        "high_rating_events": 48129,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.062671069662301
+      },
+      {
+        "year": 2005,
+        "genre": "IMAX",
+        "high_rating_events": 11749,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.015298934061841601
+      },
+      {
+        "year": 2005,
+        "genre": "Musical",
+        "high_rating_events": 34538,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.04497357942189848
+      },
+      {
+        "year": 2005,
+        "genre": "Mystery",
+        "high_rating_events": 68938,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.08976746245256927
+      },
+      {
+        "year": 2005,
+        "genre": "Romance",
+        "high_rating_events": 143916,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.18739989739075633
+      },
+      {
+        "year": 2005,
+        "genre": "Sci-Fi",
+        "high_rating_events": 103415,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.13466161086095405
+      },
+      {
+        "year": 2005,
+        "genre": "Thriller",
+        "high_rating_events": 185503,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.24155231639065475
+      },
+      {
+        "year": 2005,
+        "genre": "War",
+        "high_rating_events": 49929,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.0650149356348361
+      },
+      {
+        "year": 2005,
+        "genre": "Western",
+        "high_rating_events": 16244,
+        "all_high_rating_events": 767962,
+        "share_of_all_high_rating_events": 0.021152088254366753
+      },
+      {
+        "year": 2006,
+        "genre": "Action",
+        "high_rating_events": 136533,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.2659098345330467
+      },
+      {
+        "year": 2006,
+        "genre": "Adventure",
+        "high_rating_events": 115347,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.22464826586893522
+      },
+      {
+        "year": 2006,
+        "genre": "Animation",
+        "high_rating_events": 32070,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.06245910068243433
+      },
+      {
+        "year": 2006,
+        "genre": "Children",
+        "high_rating_events": 38063,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.074130986881057
+      },
+      {
+        "year": 2006,
+        "genre": "Comedy",
+        "high_rating_events": 173896,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.3386775108285812
+      },
+      {
+        "year": 2006,
+        "genre": "Crime",
+        "high_rating_events": 102589,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.19980095665451372
+      },
+      {
+        "year": 2006,
+        "genre": "Documentary",
+        "high_rating_events": 9648,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.018790315041600447
+      },
+      {
+        "year": 2006,
+        "genre": "Drama",
+        "high_rating_events": 254579,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.49581463650244617
+      },
+      {
+        "year": 2006,
+        "genre": "Fantasy",
+        "high_rating_events": 58651,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.11422789878782214
+      },
+      {
+        "year": 2006,
+        "genre": "Film-Noir",
+        "high_rating_events": 8659,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.016864151942912343
+      },
+      {
+        "year": 2006,
+        "genre": "Horror",
+        "high_rating_events": 31028,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.060429715496556666
+      },
+      {
+        "year": 2006,
+        "genre": "IMAX",
+        "high_rating_events": 11557,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.022508257766975164
+      },
+      {
+        "year": 2006,
+        "genre": "Musical",
+        "high_rating_events": 21651,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.04216719641020847
+      },
+      {
+        "year": 2006,
+        "genre": "Mystery",
+        "high_rating_events": 47125,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.09178001620392011
+      },
+      {
+        "year": 2006,
+        "genre": "Romance",
+        "high_rating_events": 96378,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.18770449658782837
+      },
+      {
+        "year": 2006,
+        "genre": "Sci-Fi",
+        "high_rating_events": 71194,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.13865647689383317
+      },
+      {
+        "year": 2006,
+        "genre": "Thriller",
+        "high_rating_events": 132169,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.2574105668255897
+      },
+      {
+        "year": 2006,
+        "genre": "War",
+        "high_rating_events": 32727,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.06373866504627465
+      },
+      {
+        "year": 2006,
+        "genre": "Western",
+        "high_rating_events": 9924,
+        "all_high_rating_events": 513456,
+        "share_of_all_high_rating_events": 0.01932784892960643
+      },
+      {
+        "year": 2007,
+        "genre": "Action",
+        "high_rating_events": 127531,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.2751869737654121
+      },
+      {
+        "year": 2007,
+        "genre": "Adventure",
+        "high_rating_events": 106136,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.2290207451330718
+      },
+      {
+        "year": 2007,
+        "genre": "Animation",
+        "high_rating_events": 28307,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.06108097377404334
+      },
+      {
+        "year": 2007,
+        "genre": "Children",
+        "high_rating_events": 31522,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.06801831544513351
+      },
+      {
+        "year": 2007,
+        "genre": "Comedy",
+        "high_rating_events": 148330,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.3200671508780107
+      },
+      {
+        "year": 2007,
+        "genre": "Crime",
+        "high_rating_events": 94096,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.2030407781906377
+      },
+      {
+        "year": 2007,
+        "genre": "Documentary",
+        "high_rating_events": 8582,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.018518278762455927
+      },
+      {
+        "year": 2007,
+        "genre": "Drama",
+        "high_rating_events": 235766,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.5087369506769033
+      },
+      {
+        "year": 2007,
+        "genre": "Fantasy",
+        "high_rating_events": 55326,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.11938269527052396
+      },
+      {
+        "year": 2007,
+        "genre": "Film-Noir",
+        "high_rating_events": 7405,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.015978542791422294
+      },
+      {
+        "year": 2007,
+        "genre": "Horror",
+        "high_rating_events": 28171,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.060787512353431127
+      },
+      {
+        "year": 2007,
+        "genre": "IMAX",
+        "high_rating_events": 12069,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.026042543274770517
+      },
+      {
+        "year": 2007,
+        "genre": "Musical",
+        "high_rating_events": 17387,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.03751774794253335
+      },
+      {
+        "year": 2007,
+        "genre": "Mystery",
+        "high_rating_events": 43937,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.09480745909881451
+      },
+      {
+        "year": 2007,
+        "genre": "Romance",
+        "high_rating_events": 83075,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.1792596140982319
+      },
+      {
+        "year": 2007,
+        "genre": "Sci-Fi",
+        "high_rating_events": 69525,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.15002136226517693
+      },
+      {
+        "year": 2007,
+        "genre": "Thriller",
+        "high_rating_events": 130577,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.28175964646530033
+      },
+      {
+        "year": 2007,
+        "genre": "War",
+        "high_rating_events": 30978,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.06684446976268466
+      },
+      {
+        "year": 2007,
+        "genre": "Western",
+        "high_rating_events": 7740,
+        "all_high_rating_events": 463434,
+        "share_of_all_high_rating_events": 0.0167014073201362
+      },
+      {
+        "year": 2008,
+        "genre": "Action",
+        "high_rating_events": 158485,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.2940025229102512
+      },
+      {
+        "year": 2008,
+        "genre": "Adventure",
+        "high_rating_events": 125574,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.23294994991281118
+      },
+      {
+        "year": 2008,
+        "genre": "Animation",
+        "high_rating_events": 35890,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.06657885949615998
+      },
+      {
+        "year": 2008,
+        "genre": "Children",
+        "high_rating_events": 38628,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.0716580714577227
+      },
+      {
+        "year": 2008,
+        "genre": "Comedy",
+        "high_rating_events": 171020,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.31725596408563056
+      },
+      {
+        "year": 2008,
+        "genre": "Crime",
+        "high_rating_events": 117981,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.2188643193707565
+      },
+      {
+        "year": 2008,
+        "genre": "Documentary",
+        "high_rating_events": 8679,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.016100248580862984
+      },
+      {
+        "year": 2008,
+        "genre": "Drama",
+        "high_rating_events": 269626,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.5001780877824361
+      },
+      {
+        "year": 2008,
+        "genre": "Fantasy",
+        "high_rating_events": 63285,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.11739880532779283
+      },
+      {
+        "year": 2008,
+        "genre": "Film-Noir",
+        "high_rating_events": 7618,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.014132007568730754
+      },
+      {
+        "year": 2008,
+        "genre": "Horror",
+        "high_rating_events": 34763,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.06448818313360294
+      },
+      {
+        "year": 2008,
+        "genre": "IMAX",
+        "high_rating_events": 17871,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.03315215374911883
+      },
+      {
+        "year": 2008,
+        "genre": "Musical",
+        "high_rating_events": 20442,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.03792156717248544
+      },
+      {
+        "year": 2008,
+        "genre": "Mystery",
+        "high_rating_events": 49730,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.09225318146402998
+      },
+      {
+        "year": 2008,
+        "genre": "Romance",
+        "high_rating_events": 94923,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.17608986012688754
+      },
+      {
+        "year": 2008,
+        "genre": "Sci-Fi",
+        "high_rating_events": 86184,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.159878306682002
+      },
+      {
+        "year": 2008,
+        "genre": "Thriller",
+        "high_rating_events": 153045,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.28391088190553926
+      },
+      {
+        "year": 2008,
+        "genre": "War",
+        "high_rating_events": 34480,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.06396319519162988
+      },
+      {
+        "year": 2008,
+        "genre": "Western",
+        "high_rating_events": 10105,
+        "all_high_rating_events": 539060,
+        "share_of_all_high_rating_events": 0.018745594182465772
+      },
+      {
+        "year": 2009,
+        "genre": "Action",
+        "high_rating_events": 114802,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.2752365722615277
+      },
+      {
+        "year": 2009,
+        "genre": "Adventure",
+        "high_rating_events": 93206,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.22346039227720732
+      },
+      {
+        "year": 2009,
+        "genre": "Animation",
+        "high_rating_events": 31114,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.07459548360956407
+      },
+      {
+        "year": 2009,
+        "genre": "Children",
+        "high_rating_events": 32045,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.07682754619362603
+      },
+      {
+        "year": 2009,
+        "genre": "Comedy",
+        "high_rating_events": 132394,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.3174132048918373
+      },
+      {
+        "year": 2009,
+        "genre": "Crime",
+        "high_rating_events": 87893,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.2107225313651544
+      },
+      {
+        "year": 2009,
+        "genre": "Documentary",
+        "high_rating_events": 8352,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.020023831044130587
+      },
+      {
+        "year": 2009,
+        "genre": "Drama",
+        "high_rating_events": 211112,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.5061387714785077
+      },
+      {
+        "year": 2009,
+        "genre": "Fantasy",
+        "high_rating_events": 49789,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.11936859720500692
+      },
+      {
+        "year": 2009,
+        "genre": "Film-Noir",
+        "high_rating_events": 5592,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.013406760440466743
+      },
+      {
+        "year": 2009,
+        "genre": "Horror",
+        "high_rating_events": 28140,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.06746535028518136
+      },
+      {
+        "year": 2009,
+        "genre": "IMAX",
+        "high_rating_events": 16497,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.03955138179298638
+      },
+      {
+        "year": 2009,
+        "genre": "Musical",
+        "high_rating_events": 16828,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.04034495076755622
+      },
+      {
+        "year": 2009,
+        "genre": "Mystery",
+        "high_rating_events": 39784,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.09538171626672548
+      },
+      {
+        "year": 2009,
+        "genre": "Romance",
+        "high_rating_events": 76913,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.18439809831144824
+      },
+      {
+        "year": 2009,
+        "genre": "Sci-Fi",
+        "high_rating_events": 66750,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.16003241405600055
+      },
+      {
+        "year": 2009,
+        "genre": "Thriller",
+        "high_rating_events": 112067,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.26867943889159274
+      },
+      {
+        "year": 2009,
+        "genre": "War",
+        "high_rating_events": 26153,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.06270153894841322
+      },
+      {
+        "year": 2009,
+        "genre": "Western",
+        "high_rating_events": 7060,
+        "all_high_rating_events": 417103,
+        "share_of_all_high_rating_events": 0.016926274805024177
+      },
+      {
+        "year": 2010,
+        "genre": "Action",
+        "high_rating_events": 119649,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.2894743208849061
+      },
+      {
+        "year": 2010,
+        "genre": "Adventure",
+        "high_rating_events": 96110,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.23252494362885043
+      },
+      {
+        "year": 2010,
+        "genre": "Animation",
+        "high_rating_events": 32951,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.07972041845296275
+      },
+      {
+        "year": 2010,
+        "genre": "Children",
+        "high_rating_events": 33895,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.08200429678805415
+      },
+      {
+        "year": 2010,
+        "genre": "Comedy",
+        "high_rating_events": 130506,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.3157413411011003
+      },
+      {
+        "year": 2010,
+        "genre": "Crime",
+        "high_rating_events": 87165,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.2108837447862735
+      },
+      {
+        "year": 2010,
+        "genre": "Documentary",
+        "high_rating_events": 7958,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.01925328791383198
+      },
+      {
+        "year": 2010,
+        "genre": "Drama",
+        "high_rating_events": 206125,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.49869112481008004
+      },
+      {
+        "year": 2010,
+        "genre": "Fantasy",
+        "high_rating_events": 51219,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.12391733521721038
+      },
+      {
+        "year": 2010,
+        "genre": "Film-Noir",
+        "high_rating_events": 5412,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.013093590624485885
+      },
+      {
+        "year": 2010,
+        "genre": "Horror",
+        "high_rating_events": 28030,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.06781473488624157
+      },
+      {
+        "year": 2010,
+        "genre": "IMAX",
+        "high_rating_events": 22185,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.053673560237291085
+      },
+      {
+        "year": 2010,
+        "genre": "Musical",
+        "high_rating_events": 16376,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.039619482643492396
+      },
+      {
+        "year": 2010,
+        "genre": "Mystery",
+        "high_rating_events": 43587,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.10545275952503072
+      },
+      {
+        "year": 2010,
+        "genre": "Romance",
+        "high_rating_events": 72464,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.17531669456998247
+      },
+      {
+        "year": 2010,
+        "genre": "Sci-Fi",
+        "high_rating_events": 70656,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.1709424869112481
+      },
+      {
+        "year": 2010,
+        "genre": "Thriller",
+        "high_rating_events": 114653,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.277387185119952
+      },
+      {
+        "year": 2010,
+        "genre": "War",
+        "high_rating_events": 25979,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.0628526221052326
+      },
+      {
+        "year": 2010,
+        "genre": "Western",
+        "high_rating_events": 6661,
+        "all_high_rating_events": 413332,
+        "share_of_all_high_rating_events": 0.016115374565724407
+      },
+      {
+        "year": 2011,
+        "genre": "Action",
+        "high_rating_events": 101118,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.28406007180299686
+      },
+      {
+        "year": 2011,
+        "genre": "Adventure",
+        "high_rating_events": 80524,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.22620753201076482
+      },
+      {
+        "year": 2011,
+        "genre": "Animation",
+        "high_rating_events": 27364,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.07687078269761274
+      },
+      {
+        "year": 2011,
+        "genre": "Children",
+        "high_rating_events": 28688,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.08059015546079208
+      },
+      {
+        "year": 2011,
+        "genre": "Comedy",
+        "high_rating_events": 110832,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.3113485816379848
+      },
+      {
+        "year": 2011,
+        "genre": "Crime",
+        "high_rating_events": 72901,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.20479304668318474
+      },
+      {
+        "year": 2011,
+        "genre": "Documentary",
+        "high_rating_events": 7572,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.021271216437155523
+      },
+      {
+        "year": 2011,
+        "genre": "Drama",
+        "high_rating_events": 179726,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.5048851882440852
+      },
+      {
+        "year": 2011,
+        "genre": "Fantasy",
+        "high_rating_events": 44966,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.12631821425160264
+      },
+      {
+        "year": 2011,
+        "genre": "Film-Noir",
+        "high_rating_events": 4526,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.01271441172669914
+      },
+      {
+        "year": 2011,
+        "genre": "Horror",
+        "high_rating_events": 22995,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.06459741441790692
+      },
+      {
+        "year": 2011,
+        "genre": "IMAX",
+        "high_rating_events": 20833,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.05852393714147663
+      },
+      {
+        "year": 2011,
+        "genre": "Musical",
+        "high_rating_events": 13708,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.03850843039098361
+      },
+      {
+        "year": 2011,
+        "genre": "Mystery",
+        "high_rating_events": 37953,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.10661733722125773
+      },
+      {
+        "year": 2011,
+        "genre": "Romance",
+        "high_rating_events": 61282,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.17215302241174918
+      },
+      {
+        "year": 2011,
+        "genre": "Sci-Fi",
+        "high_rating_events": 60010,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.16857972773292432
+      },
+      {
+        "year": 2011,
+        "genre": "Thriller",
+        "high_rating_events": 100487,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.2822874704332339
+      },
+      {
+        "year": 2011,
+        "genre": "War",
+        "high_rating_events": 20962,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.05888632315843292
+      },
+      {
+        "year": 2011,
+        "genre": "Western",
+        "high_rating_events": 6744,
+        "all_high_rating_events": 355974,
+        "share_of_all_high_rating_events": 0.018945203863203492
+      },
+      {
+        "year": 2012,
+        "genre": "Action",
+        "high_rating_events": 103478,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.2901363510190577
+      },
+      {
+        "year": 2012,
+        "genre": "Adventure",
+        "high_rating_events": 82937,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.23254255536894405
+      },
+      {
+        "year": 2012,
+        "genre": "Animation",
+        "high_rating_events": 26676,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.07479538935604074
+      },
+      {
+        "year": 2012,
+        "genre": "Children",
+        "high_rating_events": 28044,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.07863105034865822
+      },
+      {
+        "year": 2012,
+        "genre": "Comedy",
+        "high_rating_events": 108338,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.3037630413875672
+      },
+      {
+        "year": 2012,
+        "genre": "Crime",
+        "high_rating_events": 74273,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.20825003574903336
+      },
+      {
+        "year": 2012,
+        "genre": "Documentary",
+        "high_rating_events": 6342,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.01778198977717838
+      },
+      {
+        "year": 2012,
+        "genre": "Drama",
+        "high_rating_events": 182933,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.5129159154696582
+      },
+      {
+        "year": 2012,
+        "genre": "Fantasy",
+        "high_rating_events": 43320,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.12146259809955334
+      },
+      {
+        "year": 2012,
+        "genre": "Film-Noir",
+        "high_rating_events": 5715,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.01602397848889537
+      },
+      {
+        "year": 2012,
+        "genre": "Horror",
+        "high_rating_events": 22204,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.062256591140408185
+      },
+      {
+        "year": 2012,
+        "genre": "IMAX",
+        "high_rating_events": 23330,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.06541372146035503
+      },
+      {
+        "year": 2012,
+        "genre": "Musical",
+        "high_rating_events": 13621,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.03819118302663934
+      },
+      {
+        "year": 2012,
+        "genre": "Mystery",
+        "high_rating_events": 37328,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.10466195433656804
+      },
+      {
+        "year": 2012,
+        "genre": "Romance",
+        "high_rating_events": 61253,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.17174396402105127
+      },
+      {
+        "year": 2012,
+        "genre": "Sci-Fi",
+        "high_rating_events": 61292,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.17185331400548992
+      },
+      {
+        "year": 2012,
+        "genre": "Thriller",
+        "high_rating_events": 99832,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.2799135293969208
+      },
+      {
+        "year": 2012,
+        "genre": "War",
+        "high_rating_events": 22263,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.062422018039943586
+      },
+      {
+        "year": 2012,
+        "genre": "Western",
+        "high_rating_events": 6537,
+        "all_high_rating_events": 356653,
+        "share_of_all_high_rating_events": 0.018328739699371658
+      },
+      {
+        "year": 2013,
+        "genre": "Action",
+        "high_rating_events": 87454,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.2943132332254178
+      },
+      {
+        "year": 2013,
+        "genre": "Adventure",
+        "high_rating_events": 69800,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.23490136162021363
+      },
+      {
+        "year": 2013,
+        "genre": "Animation",
+        "high_rating_events": 22216,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.07476459383602674
+      },
+      {
+        "year": 2013,
+        "genre": "Children",
+        "high_rating_events": 22372,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.07528958828320086
+      },
+      {
+        "year": 2013,
+        "genre": "Comedy",
+        "high_rating_events": 86419,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.29083009698935874
+      },
+      {
+        "year": 2013,
+        "genre": "Crime",
+        "high_rating_events": 62962,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.21188910501908154
+      },
+      {
+        "year": 2013,
+        "genre": "Documentary",
+        "high_rating_events": 5616,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.01889980009826819
+      },
+      {
+        "year": 2013,
+        "genre": "Drama",
+        "high_rating_events": 153821,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.5176613516587806
+      },
+      {
+        "year": 2013,
+        "genre": "Fantasy",
+        "high_rating_events": 36107,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.12151265707766552
+      },
+      {
+        "year": 2013,
+        "genre": "Film-Noir",
+        "high_rating_events": 4124,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.013878699359910616
+      },
+      {
+        "year": 2013,
+        "genre": "Horror",
+        "high_rating_events": 18330,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.06168684754295868
+      },
+      {
+        "year": 2013,
+        "genre": "IMAX",
+        "high_rating_events": 23394,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.07872897498199538
+      },
+      {
+        "year": 2013,
+        "genre": "Musical",
+        "high_rating_events": 10477,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.03525876168617447
+      },
+      {
+        "year": 2013,
+        "genre": "Mystery",
+        "high_rating_events": 30284,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.10191622973218553
+      },
+      {
+        "year": 2013,
+        "genre": "Romance",
+        "high_rating_events": 48795,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.164212205447827
+      },
+      {
+        "year": 2013,
+        "genre": "Sci-Fi",
+        "high_rating_events": 51800,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.17432507925396942
+      },
+      {
+        "year": 2013,
+        "genre": "Thriller",
+        "high_rating_events": 81994,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.27593842757432374
+      },
+      {
+        "year": 2013,
+        "genre": "War",
+        "high_rating_events": 17833,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.06001426907984627
+      },
+      {
+        "year": 2013,
+        "genre": "Western",
+        "high_rating_events": 6293,
+        "all_high_rating_events": 297146,
+        "share_of_all_high_rating_events": 0.021178141385043044
+      },
+      {
+        "year": 2014,
+        "genre": "Action",
+        "high_rating_events": 79195,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.29597198552934495
+      },
+      {
+        "year": 2014,
+        "genre": "Adventure",
+        "high_rating_events": 64790,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.24213681346608065
+      },
+      {
+        "year": 2014,
+        "genre": "Animation",
+        "high_rating_events": 21371,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.07986889706102192
+      },
+      {
+        "year": 2014,
+        "genre": "Children",
+        "high_rating_events": 19603,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.07326142852871707
+      },
+      {
+        "year": 2014,
+        "genre": "Comedy",
+        "high_rating_events": 77006,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.2877911322390648
+      },
+      {
+        "year": 2014,
+        "genre": "Crime",
+        "high_rating_events": 56327,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.21050841630041559
+      },
+      {
+        "year": 2014,
+        "genre": "Documentary",
+        "high_rating_events": 5031,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.018802134720602746
+      },
+      {
+        "year": 2014,
+        "genre": "Drama",
+        "high_rating_events": 139164,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.5200914880258319
+      },
+      {
+        "year": 2014,
+        "genre": "Fantasy",
+        "high_rating_events": 32910,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.12299309355099113
+      },
+      {
+        "year": 2014,
+        "genre": "Film-Noir",
+        "high_rating_events": 3513,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.013128980177594403
+      },
+      {
+        "year": 2014,
+        "genre": "Horror",
+        "high_rating_events": 14619,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.05463494483810207
+      },
+      {
+        "year": 2014,
+        "genre": "IMAX",
+        "high_rating_events": 22865,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.0854523574610578
+      },
+      {
+        "year": 2014,
+        "genre": "Musical",
+        "high_rating_events": 8569,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.032024546297126796
+      },
+      {
+        "year": 2014,
+        "genre": "Mystery",
+        "high_rating_events": 26931,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.10064804018297605
+      },
+      {
+        "year": 2014,
+        "genre": "Romance",
+        "high_rating_events": 42932,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.16044787275390918
+      },
+      {
+        "year": 2014,
+        "genre": "Sci-Fi",
+        "high_rating_events": 48983,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.18306200855084162
+      },
+      {
+        "year": 2014,
+        "genre": "Thriller",
+        "high_rating_events": 71018,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.26541244356743504
+      },
+      {
+        "year": 2014,
+        "genre": "War",
+        "high_rating_events": 16067,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.06004649146410739
+      },
+      {
+        "year": 2014,
+        "genre": "Western",
+        "high_rating_events": 4782,
+        "all_high_rating_events": 267576,
+        "share_of_all_high_rating_events": 0.01787155798726343
+      },
+      {
+        "year": 2015,
+        "genre": "Action",
+        "high_rating_events": 287087,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.3296978035229076
+      },
+      {
+        "year": 2015,
+        "genre": "Adventure",
+        "high_rating_events": 227165,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.2608818983001018
+      },
+      {
+        "year": 2015,
+        "genre": "Animation",
+        "high_rating_events": 76641,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.08801641787959456
+      },
+      {
+        "year": 2015,
+        "genre": "Children",
+        "high_rating_events": 67686,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.07773227463887786
+      },
+      {
+        "year": 2015,
+        "genre": "Comedy",
+        "high_rating_events": 241125,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.2769139071935027
+      },
+      {
+        "year": 2015,
+        "genre": "Crime",
+        "high_rating_events": 183469,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.21070033235410987
+      },
+      {
+        "year": 2015,
+        "genre": "Documentary",
+        "high_rating_events": 13982,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.016057274236929205
+      },
+      {
+        "year": 2015,
+        "genre": "Drama",
+        "high_rating_events": 436221,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.5009669736023097
+      },
+      {
+        "year": 2015,
+        "genre": "Fantasy",
+        "high_rating_events": 111296,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.12781507606016826
+      },
+      {
+        "year": 2015,
+        "genre": "Film-Noir",
+        "high_rating_events": 8338,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.009575565197218975
+      },
+      {
+        "year": 2015,
+        "genre": "Horror",
+        "high_rating_events": 49412,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.05674596156452195
+      },
+      {
+        "year": 2015,
+        "genre": "IMAX",
+        "high_rating_events": 83323,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.09569019176395738
+      },
+      {
+        "year": 2015,
+        "genre": "Musical",
+        "high_rating_events": 22128,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.025412341890628624
+      },
+      {
+        "year": 2015,
+        "genre": "Mystery",
+        "high_rating_events": 88984,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.10219142402366674
+      },
+      {
+        "year": 2015,
+        "genre": "Romance",
+        "high_rating_events": 132486,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.1521501955767274
+      },
+      {
+        "year": 2015,
+        "genre": "Sci-Fi",
+        "high_rating_events": 178625,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.20513736307906444
+      },
+      {
+        "year": 2015,
+        "genre": "Thriller",
+        "high_rating_events": 254182,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.2919088885775382
+      },
+      {
+        "year": 2015,
+        "genre": "War",
+        "high_rating_events": 55256,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.06345735554539837
+      },
+      {
+        "year": 2015,
+        "genre": "Western",
+        "high_rating_events": 13421,
+        "all_high_rating_events": 870758,
+        "share_of_all_high_rating_events": 0.015413007976958007
+      },
+      {
+        "year": 2016,
+        "genre": "Action",
+        "high_rating_events": 315035,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.33551839821076734
+      },
+      {
+        "year": 2016,
+        "genre": "Adventure",
+        "high_rating_events": 262387,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.27944725491240213
+      },
+      {
+        "year": 2016,
+        "genre": "Animation",
+        "high_rating_events": 86008,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.09160019170349859
+      },
+      {
+        "year": 2016,
+        "genre": "Children",
+        "high_rating_events": 79812,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.08500133127429575
+      },
+      {
+        "year": 2016,
+        "genre": "Comedy",
+        "high_rating_events": 274239,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.29206986527504125
+      },
+      {
+        "year": 2016,
+        "genre": "Crime",
+        "high_rating_events": 182204,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.19405080142712605
+      },
+      {
+        "year": 2016,
+        "genre": "Documentary",
+        "high_rating_events": 13798,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.014695138186271899
+      },
+      {
+        "year": 2016,
+        "genre": "Drama",
+        "high_rating_events": 443474,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.47230842962884073
+      },
+      {
+        "year": 2016,
+        "genre": "Fantasy",
+        "high_rating_events": 125080,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.13321263113051812
+      },
+      {
+        "year": 2016,
+        "genre": "Film-Noir",
+        "high_rating_events": 8270,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.008807710740721017
+      },
+      {
+        "year": 2016,
+        "genre": "Horror",
+        "high_rating_events": 56470,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.06014164758506843
+      },
+      {
+        "year": 2016,
+        "genre": "IMAX",
+        "high_rating_events": 89528,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.09534906012034719
+      },
+      {
+        "year": 2016,
+        "genre": "Musical",
+        "high_rating_events": 26285,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.027994035891155015
+      },
+      {
+        "year": 2016,
+        "genre": "Mystery",
+        "high_rating_events": 89506,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.09532562969274189
+      },
+      {
+        "year": 2016,
+        "genre": "Romance",
+        "high_rating_events": 140576,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.14971617232014484
+      },
+      {
+        "year": 2016,
+        "genre": "Sci-Fi",
+        "high_rating_events": 199810,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.2128015336279887
+      },
+      {
+        "year": 2016,
+        "genre": "Thriller",
+        "high_rating_events": 263137,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.28024601948985567
+      },
+      {
+        "year": 2016,
+        "genre": "War",
+        "high_rating_events": 53194,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.05665264391075137
+      },
+      {
+        "year": 2016,
+        "genre": "Western",
+        "high_rating_events": 15440,
+        "all_high_rating_events": 938950,
+        "share_of_all_high_rating_events": 0.016443900101176846
+      },
+      {
+        "year": 2017,
+        "genre": "Action",
+        "high_rating_events": 294247,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.32839370593703926
+      },
+      {
+        "year": 2017,
+        "genre": "Adventure",
+        "high_rating_events": 240270,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.26815279586705193
+      },
+      {
+        "year": 2017,
+        "genre": "Animation",
+        "high_rating_events": 82328,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.09188198018122383
+      },
+      {
+        "year": 2017,
+        "genre": "Children",
+        "high_rating_events": 74776,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.08345358747972978
+      },
+      {
+        "year": 2017,
+        "genre": "Comedy",
+        "high_rating_events": 259283,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.2893722119731836
+      },
+      {
+        "year": 2017,
+        "genre": "Crime",
+        "high_rating_events": 170462,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.19024373367082617
+      },
+      {
+        "year": 2017,
+        "genre": "Documentary",
+        "high_rating_events": 12781,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.014264206450979276
+      },
+      {
+        "year": 2017,
+        "genre": "Drama",
+        "high_rating_events": 415923,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.4641899334723929
+      },
+      {
+        "year": 2017,
+        "genre": "Fantasy",
+        "high_rating_events": 121663,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.13578171891444266
+      },
+      {
+        "year": 2017,
+        "genre": "Film-Noir",
+        "high_rating_events": 7568,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.008446249465692134
+      },
+      {
+        "year": 2017,
+        "genre": "Horror",
+        "high_rating_events": 59645,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.06656666878715742
+      },
+      {
+        "year": 2017,
+        "genre": "IMAX",
+        "high_rating_events": 79104,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.08828384219531059
+      },
+      {
+        "year": 2017,
+        "genre": "Musical",
+        "high_rating_events": 23822,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.026586489795417285
+      },
+      {
+        "year": 2017,
+        "genre": "Mystery",
+        "high_rating_events": 84611,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.09442991722273747
+      },
+      {
+        "year": 2017,
+        "genre": "Romance",
+        "high_rating_events": 132017,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.1473372774461256
+      },
+      {
+        "year": 2017,
+        "genre": "Sci-Fi",
+        "high_rating_events": 191592,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.2138258228899164
+      },
+      {
+        "year": 2017,
+        "genre": "Thriller",
+        "high_rating_events": 248957,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.2778479027788473
+      },
+      {
+        "year": 2017,
+        "genre": "War",
+        "high_rating_events": 48235,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.05383256381840117
+      },
+      {
+        "year": 2017,
+        "genre": "Western",
+        "high_rating_events": 13938,
+        "all_high_rating_events": 896019,
+        "share_of_all_high_rating_events": 0.015555473712052981
+      },
+      {
+        "year": 2018,
+        "genre": "Action",
+        "high_rating_events": 226123,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.32606761501690734
+      },
+      {
+        "year": 2018,
+        "genre": "Adventure",
+        "high_rating_events": 186719,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.269247352141719
+      },
+      {
+        "year": 2018,
+        "genre": "Animation",
+        "high_rating_events": 64545,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.09307339019589465
+      },
+      {
+        "year": 2018,
+        "genre": "Children",
+        "high_rating_events": 59070,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.08517848259154848
+      },
+      {
+        "year": 2018,
+        "genre": "Comedy",
+        "high_rating_events": 197632,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.28498381363692077
+      },
+      {
+        "year": 2018,
+        "genre": "Crime",
+        "high_rating_events": 131074,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.18900769302868844
+      },
+      {
+        "year": 2018,
+        "genre": "Documentary",
+        "high_rating_events": 11007,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.015872008767312918
+      },
+      {
+        "year": 2018,
+        "genre": "Drama",
+        "high_rating_events": 317337,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.45759749670144273
+      },
+      {
+        "year": 2018,
+        "genre": "Fantasy",
+        "high_rating_events": 90156,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.13000425387715667
+      },
+      {
+        "year": 2018,
+        "genre": "Film-Noir",
+        "high_rating_events": 6107,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.008806246710455165
+      },
+      {
+        "year": 2018,
+        "genre": "Horror",
+        "high_rating_events": 46621,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.06722712099036028
+      },
+      {
+        "year": 2018,
+        "genre": "IMAX",
+        "high_rating_events": 54752,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.07895196002797465
+      },
+      {
+        "year": 2018,
+        "genre": "Musical",
+        "high_rating_events": 17552,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.025309848086115777
+      },
+      {
+        "year": 2018,
+        "genre": "Mystery",
+        "high_rating_events": 64993,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.09371940272680736
+      },
+      {
+        "year": 2018,
+        "genre": "Romance",
+        "high_rating_events": 98269,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.14170313705415402
+      },
+      {
+        "year": 2018,
+        "genre": "Sci-Fi",
+        "high_rating_events": 148919,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.21474004484595918
+      },
+      {
+        "year": 2018,
+        "genre": "Thriller",
+        "high_rating_events": 188913,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.27241108315248347
+      },
+      {
+        "year": 2018,
+        "genre": "War",
+        "high_rating_events": 35939,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.05182375970641038
+      },
+      {
+        "year": 2018,
+        "genre": "Western",
+        "high_rating_events": 10360,
+        "all_high_rating_events": 693485,
+        "share_of_all_high_rating_events": 0.014939039777356396
+      },
+      {
+        "year": 2019,
+        "genre": "Action",
+        "high_rating_events": 222879,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.3232116546979593
+      },
+      {
+        "year": 2019,
+        "genre": "Adventure",
+        "high_rating_events": 182158,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.26415942550204763
+      },
+      {
+        "year": 2019,
+        "genre": "Animation",
+        "high_rating_events": 64426,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.09342842558325695
+      },
+      {
+        "year": 2019,
+        "genre": "Children",
+        "high_rating_events": 54452,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.07896446512059585
+      },
+      {
+        "year": 2019,
+        "genre": "Comedy",
+        "high_rating_events": 193690,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.28088274533916496
+      },
+      {
+        "year": 2019,
+        "genre": "Crime",
+        "high_rating_events": 131455,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.19063163451164195
+      },
+      {
+        "year": 2019,
+        "genre": "Documentary",
+        "high_rating_events": 13040,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.0189101708876179
+      },
+      {
+        "year": 2019,
+        "genre": "Drama",
+        "high_rating_events": 317769,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.4608179519008782
+      },
+      {
+        "year": 2019,
+        "genre": "Fantasy",
+        "high_rating_events": 86232,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.12505075582676892
+      },
+      {
+        "year": 2019,
+        "genre": "Film-Noir",
+        "high_rating_events": 6453,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.009357924289708459
+      },
+      {
+        "year": 2019,
+        "genre": "Horror",
+        "high_rating_events": 50186,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.0727780549207049
+      },
+      {
+        "year": 2019,
+        "genre": "IMAX",
+        "high_rating_events": 52442,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.07604963049758112
+      },
+      {
+        "year": 2019,
+        "genre": "Musical",
+        "high_rating_events": 15837,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.022966286529693607
+      },
+      {
+        "year": 2019,
+        "genre": "Mystery",
+        "high_rating_events": 66250,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.09607352924115689
+      },
+      {
+        "year": 2019,
+        "genre": "Romance",
+        "high_rating_events": 91495,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.13268298200633433
+      },
+      {
+        "year": 2019,
+        "genre": "Sci-Fi",
+        "high_rating_events": 150451,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.21817899694884973
+      },
+      {
+        "year": 2019,
+        "genre": "Thriller",
+        "high_rating_events": 188048,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.27270090606401615
+      },
+      {
+        "year": 2019,
+        "genre": "War",
+        "high_rating_events": 34860,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.050552803461837416
+      },
+      {
+        "year": 2019,
+        "genre": "Western",
+        "high_rating_events": 11352,
+        "all_high_rating_events": 689576,
+        "share_of_all_high_rating_events": 0.016462289870877177
+      },
+      {
+        "year": 2020,
+        "genre": "Action",
+        "high_rating_events": 267662,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.3097563374821347
+      },
+      {
+        "year": 2020,
+        "genre": "Adventure",
+        "high_rating_events": 218140,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.2524461726294837
+      },
+      {
+        "year": 2020,
+        "genre": "Animation",
+        "high_rating_events": 79238,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.0916995041111902
+      },
+      {
+        "year": 2020,
+        "genre": "Children",
+        "high_rating_events": 66514,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.0769744417634431
+      },
+      {
+        "year": 2020,
+        "genre": "Comedy",
+        "high_rating_events": 248769,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.2878920964466124
+      },
+      {
+        "year": 2020,
+        "genre": "Crime",
+        "high_rating_events": 169693,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.1963800695517327
+      },
+      {
+        "year": 2020,
+        "genre": "Documentary",
+        "high_rating_events": 14626,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.016926183739244652
+      },
+      {
+        "year": 2020,
+        "genre": "Drama",
+        "high_rating_events": 414323,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.4794822388482881
+      },
+      {
+        "year": 2020,
+        "genre": "Fantasy",
+        "high_rating_events": 104121,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.12049577308313225
+      },
+      {
+        "year": 2020,
+        "genre": "Film-Noir",
+        "high_rating_events": 8057,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.00932409834452989
+      },
+      {
+        "year": 2020,
+        "genre": "Horror",
+        "high_rating_events": 61587,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.0712725884007152
+      },
+      {
+        "year": 2020,
+        "genre": "IMAX",
+        "high_rating_events": 62994,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.07290086274237506
+      },
+      {
+        "year": 2020,
+        "genre": "Musical",
+        "high_rating_events": 19060,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.022057504585669567
+      },
+      {
+        "year": 2020,
+        "genre": "Mystery",
+        "high_rating_events": 84704,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.09802512426151914
+      },
+      {
+        "year": 2020,
+        "genre": "Romance",
+        "high_rating_events": 114522,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.1325325047303279
+      },
+      {
+        "year": 2020,
+        "genre": "Sci-Fi",
+        "high_rating_events": 180193,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.2085313706088959
+      },
+      {
+        "year": 2020,
+        "genre": "Thriller",
+        "high_rating_events": 236611,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.2738220470891848
+      },
+      {
+        "year": 2020,
+        "genre": "War",
+        "high_rating_events": 48565,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.056202660556298134
+      },
+      {
+        "year": 2020,
+        "genre": "Western",
+        "high_rating_events": 13649,
+        "all_high_rating_events": 864105,
+        "share_of_all_high_rating_events": 0.0157955341075448
+      },
+      {
+        "year": 2021,
+        "genre": "Action",
+        "high_rating_events": 189672,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.3084428572822449
+      },
+      {
+        "year": 2021,
+        "genre": "Adventure",
+        "high_rating_events": 158817,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.2582667408209662
+      },
+      {
+        "year": 2021,
+        "genre": "Animation",
+        "high_rating_events": 61710,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.10035223292255754
+      },
+      {
+        "year": 2021,
+        "genre": "Children",
+        "high_rating_events": 51359,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.08351953217743693
+      },
+      {
+        "year": 2021,
+        "genre": "Comedy",
+        "high_rating_events": 175262,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.28500944816842133
+      },
+      {
+        "year": 2021,
+        "genre": "Crime",
+        "high_rating_events": 115740,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.18821532066855956
+      },
+      {
+        "year": 2021,
+        "genre": "Documentary",
+        "high_rating_events": 11574,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.018821532066855957
+      },
+      {
+        "year": 2021,
+        "genre": "Drama",
+        "high_rating_events": 288541,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.46922271333183724
+      },
+      {
+        "year": 2021,
+        "genre": "Fantasy",
+        "high_rating_events": 77607,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.12620378772356058
+      },
+      {
+        "year": 2021,
+        "genre": "Film-Noir",
+        "high_rating_events": 5709,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.009283923152728586
+      },
+      {
+        "year": 2021,
+        "genre": "Horror",
+        "high_rating_events": 44846,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.07292815163903768
+      },
+      {
+        "year": 2021,
+        "genre": "IMAX",
+        "high_rating_events": 43954,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.07147758946488567
+      },
+      {
+        "year": 2021,
+        "genre": "Musical",
+        "high_rating_events": 13542,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.022021875518348312
+      },
+      {
+        "year": 2021,
+        "genre": "Mystery",
+        "high_rating_events": 58598,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.09529152722080744
+      },
+      {
+        "year": 2021,
+        "genre": "Romance",
+        "high_rating_events": 78550,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.12773728562740067
+      },
+      {
+        "year": 2021,
+        "genre": "Sci-Fi",
+        "high_rating_events": 127397,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.20717182657000588
+      },
+      {
+        "year": 2021,
+        "genre": "Thriller",
+        "high_rating_events": 167438,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.27228613151980535
+      },
+      {
+        "year": 2021,
+        "genre": "War",
+        "high_rating_events": 31767,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.05165920245099474
+      },
+      {
+        "year": 2021,
+        "genre": "Western",
+        "high_rating_events": 9887,
+        "all_high_rating_events": 614934,
+        "share_of_all_high_rating_events": 0.01607814822403705
+      },
+      {
+        "year": 2022,
+        "genre": "Action",
+        "high_rating_events": 132636,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.31053640788632675
+      },
+      {
+        "year": 2022,
+        "genre": "Adventure",
+        "high_rating_events": 107278,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.25116653672629874
+      },
+      {
+        "year": 2022,
+        "genre": "Animation",
+        "high_rating_events": 41237,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.09654686398872446
+      },
+      {
+        "year": 2022,
+        "genre": "Children",
+        "high_rating_events": 34063,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.07975060814433449
+      },
+      {
+        "year": 2022,
+        "genre": "Comedy",
+        "high_rating_events": 118543,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.2775409195095512
+      },
+      {
+        "year": 2022,
+        "genre": "Crime",
+        "high_rating_events": 80047,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.1874114708079013
+      },
+      {
+        "year": 2022,
+        "genre": "Documentary",
+        "high_rating_events": 7726,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.018088635719787693
+      },
+      {
+        "year": 2022,
+        "genre": "Drama",
+        "high_rating_events": 203460,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.4763543649427911
+      },
+      {
+        "year": 2022,
+        "genre": "Fantasy",
+        "high_rating_events": 54310,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.1271542591174825
+      },
+      {
+        "year": 2022,
+        "genre": "Film-Noir",
+        "high_rating_events": 4013,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.009395508043425836
+      },
+      {
+        "year": 2022,
+        "genre": "Horror",
+        "high_rating_events": 34907,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.08172663824367447
+      },
+      {
+        "year": 2022,
+        "genre": "IMAX",
+        "high_rating_events": 28624,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.06701645208946452
+      },
+      {
+        "year": 2022,
+        "genre": "Musical",
+        "high_rating_events": 8887,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.020806847740325297
+      },
+      {
+        "year": 2022,
+        "genre": "Mystery",
+        "high_rating_events": 42160,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.0987078542513913
+      },
+      {
+        "year": 2022,
+        "genre": "Romance",
+        "high_rating_events": 52160,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.12212053315352396
+      },
+      {
+        "year": 2022,
+        "genre": "Sci-Fi",
+        "high_rating_events": 90430,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.21172085531198565
+      },
+      {
+        "year": 2022,
+        "genre": "Thriller",
+        "high_rating_events": 116349,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.2724041777584233
+      },
+      {
+        "year": 2022,
+        "genre": "War",
+        "high_rating_events": 21530,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.05040749767629162
+      },
+      {
+        "year": 2022,
+        "genre": "Western",
+        "high_rating_events": 7012,
+        "all_high_rating_events": 427119,
+        "share_of_all_high_rating_events": 0.016416970446175422
+      }
+    ]
+  },
+  "profile_before_2020": {
+    "cutoff_unix_seconds_exclusive": 1577836800,
+    "rating_events": 27364974,
+    "users": 179419,
+    "rated_movies": 59952,
+    "unique_user_movie_pairs": 27364974,
+    "high_rating_events": 13644889,
+    "high_rating_event_share": 0.49862605387456244,
+    "top_genres_by_high_rating_events": [
+      {
+        "genre": "Drama",
+        "high_rating_events": 6679903,
+        "share_of_all_high_rating_events": 0.4895534877564779
+      },
+      {
+        "genre": "Comedy",
+        "high_rating_events": 4433176,
+        "share_of_all_high_rating_events": 0.32489645023862046
+      },
+      {
+        "genre": "Action",
+        "high_rating_events": 3805679,
+        "share_of_all_high_rating_events": 0.27890875477257454
+      },
+      {
+        "genre": "Thriller",
+        "high_rating_events": 3618405,
+        "share_of_all_high_rating_events": 0.26518390878811837
+      },
+      {
+        "genre": "Adventure",
+        "high_rating_events": 3122542,
+        "share_of_all_high_rating_events": 0.22884334200153625
+      },
+      {
+        "genre": "Crime",
+        "high_rating_events": 2569472,
+        "share_of_all_high_rating_events": 0.1883102163747906
+      },
+      {
+        "genre": "Romance",
+        "high_rating_events": 2466441,
+        "share_of_all_high_rating_events": 0.18075933047165132
+      },
+      {
+        "genre": "Sci-Fi",
+        "high_rating_events": 2247816,
+        "share_of_all_high_rating_events": 0.16473684762111293
+      },
+      {
+        "genre": "Fantasy",
+        "high_rating_events": 1512671,
+        "share_of_all_high_rating_events": 0.11085989779762957
+      },
+      {
+        "genre": "Mystery",
+        "high_rating_events": 1220517,
+        "share_of_all_high_rating_events": 0.08944865729578305
+      },
+      {
+        "genre": "Children",
+        "high_rating_events": 1066733,
+        "share_of_all_high_rating_events": 0.07817821017085591
+      },
+      {
+        "genre": "Animation",
+        "high_rating_events": 941223,
+        "share_of_all_high_rating_events": 0.06897989422999337
+      },
+      {
+        "genre": "War",
+        "high_rating_events": 846848,
+        "share_of_all_high_rating_events": 0.062063385052088
+      },
+      {
+        "genre": "Horror",
+        "high_rating_events": 845446,
+        "share_of_all_high_rating_events": 0.061960635956804046
+      },
+      {
+        "genre": "IMAX",
+        "high_rating_events": 600723,
+        "share_of_all_high_rating_events": 0.04402549555368314
+      }
+    ]
+  },
+  "cold_test_targets": {
+    "period_unix_seconds": [
+      1577836800,
+      1735689600
+    ],
+    "eligible_catalog": "Movie title release year is known and earlier than 2020; zero raw rating events before test start.",
+    "target_rule": "Users 5001–10000 with any pre-test rating, rating at least 4 during test period, no prior rating by that same user for the movie, and movie has no pre-test ratings.",
+    "future_popularity": "Median raw rating-event count during the test period across distinct target movies.",
+    "target_user_movie_pairs": 170,
+    "distinct_users": 49,
+    "distinct_movies": 139,
+    "targets_without_genre": 4,
+    "targets_with_genre": 166,
+    "median_future_ratings_per_target_movie": 5.0,
+    "comparison": {
+      "expected_target_user_movie_pairs": 170,
+      "expected_users_with_targets": 49,
+      "matches_reference_counts": true
+    }
+  }
+}

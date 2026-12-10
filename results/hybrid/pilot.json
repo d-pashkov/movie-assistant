@@ -1,0 +1,413 @@
+{
+  "dataset": "MovieLens 32M",
+  "catalog": "known release year < cutoff year (retrospective proxy)",
+  "threshold": 4.0,
+  "top_k": 5,
+  "last_user_id": 5000,
+  "history_required": true,
+  "boundaries_utc": [
+    1546300800,
+    1577836800,
+    1735689600
+  ],
+  "content_weights": [
+    0.05,
+    0.25,
+    0.5,
+    0.75,
+    0.95
+  ],
+  "selected_weight": 0.05,
+  "validation": {
+    "catalog": 75744,
+    "cold_catalog": 23607,
+    "users": 4279,
+    "all": {
+      "popularity": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 34,
+        "mean_recall": 0.012247060413802148,
+        "mean_ndcg": 0.06818943449314661,
+        "unique_recommended": 108,
+        "coverage": 0.0014258555133079848,
+        "positions": 21395
+      },
+      "audience": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 33,
+        "mean_recall": 0.013407488070225959,
+        "mean_ndcg": 0.06971873380081946,
+        "unique_recommended": 489,
+        "coverage": 0.00645595690747782,
+        "positions": 21395
+      },
+      "genres": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 3,
+        "mean_recall": 0.0009639790902358915,
+        "mean_ndcg": 0.0061290961646507675,
+        "unique_recommended": 1414,
+        "coverage": 0.018668145331643432,
+        "positions": 21395
+      },
+      "hybrid_0.05": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 955,
+        "coverage": 0.012608259400084495,
+        "positions": 21395
+      },
+      "hybrid_0.25": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 955,
+        "coverage": 0.012608259400084495,
+        "positions": 21395
+      },
+      "hybrid_0.5": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 962,
+        "coverage": 0.012700675961132234,
+        "positions": 21395
+      },
+      "hybrid_0.75": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 975,
+        "coverage": 0.012872306717363752,
+        "positions": 21395
+      },
+      "hybrid_0.95": {
+        "evaluated_users_count": 103,
+        "total_targets_before_filtering": 2146,
+        "total_targets_count": 1918,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 1182,
+        "coverage": 0.015605196451204055,
+        "positions": 21395
+      }
+    },
+    "cold": {
+      "popularity": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 0,
+        "coverage": 0.0,
+        "positions": 0
+      },
+      "audience": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 0,
+        "coverage": 0.0,
+        "positions": 0
+      },
+      "genres": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 100,
+        "coverage": 0.004236031685517008,
+        "positions": 1017
+      },
+      "hybrid_0.05": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 274,
+        "coverage": 0.011606726818316601,
+        "positions": 3745
+      },
+      "hybrid_0.25": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 274,
+        "coverage": 0.011606726818316601,
+        "positions": 3745
+      },
+      "hybrid_0.5": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 274,
+        "coverage": 0.011606726818316601,
+        "positions": 3744
+      },
+      "hybrid_0.75": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 273,
+        "coverage": 0.011564366501461431,
+        "positions": 3727
+      },
+      "hybrid_0.95": {
+        "evaluated_users_count": 11,
+        "total_targets_before_filtering": 22,
+        "total_targets_count": 22,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 244,
+        "coverage": 0.0103359173126615,
+        "positions": 3200
+      }
+    }
+  },
+  "bootstrap_repeats": 20000,
+  "seed": 42,
+  "test": {
+    "catalog": 78828,
+    "cold_catalog": 19423,
+    "users": 4463,
+    "all": {
+      "popularity": {
+        "evaluated_users_count": 169,
+        "total_targets_before_filtering": 8928,
+        "total_targets_count": 7811,
+        "total_hits_count": 100,
+        "mean_recall": 0.021472282591432326,
+        "mean_ndcg": 0.1349830123408548,
+        "unique_recommended": 107,
+        "coverage": 0.0013573857005125083,
+        "positions": 22315
+      },
+      "audience": {
+        "evaluated_users_count": 169,
+        "total_targets_before_filtering": 8928,
+        "total_targets_count": 7811,
+        "total_hits_count": 165,
+        "mean_recall": 0.026760098405308578,
+        "mean_ndcg": 0.20757384998105455,
+        "unique_recommended": 512,
+        "coverage": 0.006495154006190693,
+        "positions": 22315
+      },
+      "genres": {
+        "evaluated_users_count": 169,
+        "total_targets_before_filtering": 8928,
+        "total_targets_count": 7811,
+        "total_hits_count": 15,
+        "mean_recall": 0.0008100760254051765,
+        "mean_ndcg": 0.017875114847950402,
+        "unique_recommended": 1439,
+        "coverage": 0.018254934794742984,
+        "positions": 22315
+      },
+      "hybrid_0.05": {
+        "evaluated_users_count": 169,
+        "total_targets_before_filtering": 8928,
+        "total_targets_count": 7811,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 938,
+        "coverage": 0.011899325112904044,
+        "positions": 22315
+      }
+    },
+    "cold": {
+      "popularity": {
+        "evaluated_users_count": 46,
+        "total_targets_before_filtering": 119,
+        "total_targets_count": 119,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 0,
+        "coverage": 0.0,
+        "positions": 0
+      },
+      "audience": {
+        "evaluated_users_count": 46,
+        "total_targets_before_filtering": 119,
+        "total_targets_count": 119,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 0,
+        "coverage": 0.0,
+        "positions": 0
+      },
+      "genres": {
+        "evaluated_users_count": 46,
+        "total_targets_before_filtering": 119,
+        "total_targets_count": 119,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 83,
+        "coverage": 0.0042732842506306955,
+        "positions": 625
+      },
+      "hybrid_0.05": {
+        "evaluated_users_count": 46,
+        "total_targets_before_filtering": 119,
+        "total_targets_count": 119,
+        "total_hits_count": 0,
+        "mean_recall": 0.0,
+        "mean_ndcg": 0.0,
+        "unique_recommended": 240,
+        "coverage": 0.012356484580136952,
+        "positions": 3414
+      }
+    }
+  },
+  "hybrid_minus_baseline": {
+    "all": {
+      "popularity": {
+        "users_count": 169,
+        "ndcg": {
+          "mean_difference": -0.1349830123408548,
+          "interval_95": [
+            -0.16918297322305648,
+            -0.10265784281735349
+          ]
+        },
+        "recall": {
+          "mean_difference": -0.021472282591432326,
+          "interval_95": [
+            -0.036445361807826496,
+            -0.010883347113508487
+          ]
+        }
+      },
+      "audience": {
+        "users_count": 169,
+        "ndcg": {
+          "mean_difference": -0.20757384998105455,
+          "interval_95": [
+            -0.2518888414177053,
+            -0.1649667249377613
+          ]
+        },
+        "recall": {
+          "mean_difference": -0.026760098405308578,
+          "interval_95": [
+            -0.037278531355398804,
+            -0.018459095681709174
+          ]
+        }
+      },
+      "genres": {
+        "users_count": 169,
+        "ndcg": {
+          "mean_difference": -0.017875114847950402,
+          "interval_95": [
+            -0.03343663271929405,
+            -0.006064568860923399
+          ]
+        },
+        "recall": {
+          "mean_difference": -0.0008100760254051765,
+          "interval_95": [
+            -0.0015204127552717942,
+            -0.0002464866150798539
+          ]
+        }
+      }
+    },
+    "cold": {
+      "popularity": {
+        "users_count": 46,
+        "ndcg": {
+          "mean_difference": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "audience": {
+        "users_count": 46,
+        "ndcg": {
+          "mean_difference": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "genres": {
+        "users_count": 46,
+        "ndcg": {
+          "mean_difference": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

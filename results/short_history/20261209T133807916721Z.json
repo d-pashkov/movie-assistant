@@ -1,0 +1,125 @@
+{
+  "saved_at": "2026-12-09T13:38:07.916721+00:00",
+  "dataset": "MovieLens 32M",
+  "history_end": 1577836800,
+  "evaluation_end": 1735689600,
+  "rating_threshold": 4.0,
+  "liked_count_range": [
+    1,
+    5
+  ],
+  "top_k": 5,
+  "fixed_k": 5,
+  "test": {
+    "targets_before_filtering": 8645,
+    "targets_count": 8387,
+    "models": {
+      "popularity": {
+        "all": {
+          "users_count": 2741,
+          "evaluated_users_count": 126,
+          "total_hits_count": 172,
+          "mean_recall": 0.02750345583422705,
+          "mean_ndcg": 0.2900932247165567,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "cold": {
+          "users_count": 0,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": null,
+          "personal_rate": null
+        },
+        "short": {
+          "users_count": 2741,
+          "evaluated_users_count": 126,
+          "total_hits_count": 172,
+          "mean_recall": 0.02750345583422705,
+          "mean_ndcg": 0.2900932247165567,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "long": {
+          "users_count": 0,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": null,
+          "personal_rate": null
+        }
+      },
+      "5": {
+        "all": {
+          "users_count": 2741,
+          "evaluated_users_count": 126,
+          "total_hits_count": 159,
+          "mean_recall": 0.03122929099337556,
+          "mean_ndcg": 0.25385953575233666,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        },
+        "cold": {
+          "users_count": 0,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": null,
+          "personal_rate": null
+        },
+        "short": {
+          "users_count": 2741,
+          "evaluated_users_count": 126,
+          "total_hits_count": 159,
+          "mean_recall": 0.03122929099337556,
+          "mean_ndcg": 0.25385953575233666,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        },
+        "long": {
+          "users_count": 0,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": null,
+          "personal_rate": null
+        }
+      }
+    },
+    "users_with_hits": {
+      "popularity": 81,
+      "5": 77
+    },
+    "ndcg_changes": {
+      "5": {
+        "better": 39,
+        "same": 35,
+        "worse": 52
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "repeats": 20000,
+    "seed": 42,
+    "users_count": 126,
+    "ndcg": {
+      "mean_difference": -0.03623368896421997,
+      "interval_95": [
+        -0.08573285887717419,
+        0.013657858978892512
+      ]
+    },
+    "recall": {
+      "mean_difference": 0.0037258351591485167,
+      "interval_95": [
+        -0.00465345394888,
+        0.012903092537656898
+      ]
+    }
+  }
+}

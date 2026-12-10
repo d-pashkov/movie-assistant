@@ -1,0 +1,184 @@
+{
+  "dataset": "MovieLens 32M",
+  "year": 2022,
+  "seed": 42,
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.0.6",
+  "notes": [
+    "Local runs in separate processes, no control of file cache or system load.",
+    "CLI compares one identical filtered profile. elapsed_s excludes starting Python and importing modules. wall_s and peak RSS are for the whole process.",
+    "Each 60-profile series loads the CSV once in DuckDB, then runs three timed windows and one separate cProfile window. Old generation time excludes unpacking histories, new generation includes it.",
+    "Microbenchmark uses synthetic scores with ties, measures median of five timeit repeats. Cached real profile uses three generation passes and a separate cProfile run."
+  ],
+  "cli": {
+    "before": [
+      {
+        "elapsed_s": 10.57925333300227,
+        "wall_s": 12.5,
+        "peak_rss_bytes": 2180120576
+      },
+      {
+        "elapsed_s": 10.282241458000499,
+        "wall_s": 11.79,
+        "peak_rss_bytes": 1910816768
+      }
+    ],
+    "new_cache_miss": [
+      {
+        "elapsed_s": 12.839542124995205,
+        "wall_s": 14.31,
+        "peak_rss_bytes": 2024439808
+      }
+    ],
+    "new_cache_hit": [
+      {
+        "elapsed_s": 0.9853215839975746,
+        "wall_s": 3.19,
+        "peak_rss_bytes": 583892992
+      },
+      {
+        "elapsed_s": 0.8545399580034427,
+        "wall_s": 2.63,
+        "peak_rss_bytes": 726827008
+      },
+      {
+        "elapsed_s": 0.7650672499948996,
+        "wall_s": 2.53,
+        "peak_rss_bytes": 749289472
+      }
+    ],
+    "cache_bytes": 428339674,
+    "same_candidates_count_and_top_five_including_scores": true
+  },
+  "windows": {
+    "profiles": 60,
+    "candidate_rows": 8607,
+    "identical_candidate_frame": true,
+    "before": {
+      "build_window_s": [
+        12.325849708002352,
+        11.945341833001294,
+        12.476027625001734
+      ],
+      "preparation_s": [
+        9.681280707998667,
+        9.334540040996217,
+        9.840425250004046
+      ],
+      "median_profile_ms": [
+        43.58579199833912,
+        42.4880420032423,
+        41.70218750005006
+      ],
+      "p95_profile_ms": [
+        65.95548989935195,
+        65.69930000332532,
+        66.38941010460256
+      ],
+      "total_generation_ms": [
+        2632.367623053142,
+        2601.5189179961453,
+        2627.0052890031366
+      ],
+      "peak_rss_bytes": 2285682688,
+      "cprofile_knn_s": 1.4
+    },
+    "after": {
+      "build_window_s": [
+        12.46383704100299,
+        11.852613625000231,
+        11.33231958399847
+      ],
+      "preparation_s": [
+        10.156881167000392,
+        9.592731415999879,
+        9.25096725000185
+      ],
+      "median_profile_ms": [
+        36.55697949943715,
+        35.83425000033458,
+        33.49212499597343
+      ],
+      "p95_profile_ms": [
+        58.542037796723875,
+        58.1037017480412,
+        50.35876074798579
+      ],
+      "total_generation_ms": [
+        2297.972044965718,
+        2252.8247920054127,
+        2073.5172510321718
+      ],
+      "peak_rss_bytes": 2264678400,
+      "cprofile_knn_s": 0.937
+    }
+  },
+  "full_experiment": {
+    "wall_s": 181.73,
+    "peak_rss_bytes": 2135998464,
+    "same_selection_and_metrics": true,
+    "combined_ms": {
+      "2020": {
+        "median": 32.30085399991367,
+        "p95": 49.04476524607161
+      },
+      "2021": {
+        "median": 36.69004149924149,
+        "p95": 57.48978604024159
+      },
+      "2022": {
+        "median": 36.625250497309025,
+        "p95": 56.60218540215283
+      }
+    }
+  },
+  "profile_ranking": {
+    "microseconds": {
+      "10": {
+        "list_slice_us": 0.08566700125811622,
+        "islice_us": 0.08879200322553515,
+        "full_sort_us": 1.2649999553104863,
+        "partial_us": 3.730000025825575
+      },
+      "100": {
+        "list_slice_us": 0.25954200100386515,
+        "islice_us": 0.08887500007404014,
+        "full_sort_us": 2.949170011561364,
+        "partial_us": 4.979579971404746
+      },
+      "1000": {
+        "list_slice_us": 2.594124998722691,
+        "islice_us": 0.08625000191386789,
+        "full_sort_us": 41.0737500351388,
+        "partial_us": 8.379999999306165
+      },
+      "10000": {
+        "list_slice_us": 27.685000000928994,
+        "islice_us": 0.08779199561104178,
+        "full_sort_us": 610.12332997052,
+        "partial_us": 27.542919997358695
+      }
+    },
+    "movielens": {
+      "year": 2022,
+      "profiles": 60,
+      "cache_hit": true,
+      "preparation_s": 0.5005082919960842,
+      "candidate_rows": 8607,
+      "generation_s": [
+        2.2944398339968757,
+        2.2621062500038533,
+        2.356143917000736
+      ],
+      "cumulative_s": {
+        "personal_candidates": 2.392,
+        "candidate_frame": 2.322,
+        "knn_scores": 0.997,
+        "_top_neighbors": 0.037
+      },
+      "peak_rss_bytes": 648937472
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "saved_at": "2026-12-08T11:42:55.586238+00:00",
+  "dataset": "MovieLens 32M",
+  "first_user_id": 1,
+  "last_user_id": 1000,
+  "rating_threshold": 4.0,
+  "short_history_limit": 5,
+  "validation_start": 1546300800,
+  "test_start": 1577836800,
+  "test_end": 1735689600,
+  "top_k": 5,
+  "k_values": [
+    5,
+    20,
+    50
+  ],
+  "best_k": 5,
+  "validation": {
+    "targets_before_filtering": 3807,
+    "targets_count": 3768,
+    "models": {
+      "popularity": {
+        "all": {
+          "users_count": 1000,
+          "evaluated_users_count": 61,
+          "total_hits_count": 107,
+          "mean_recall": 0.04185878287675173,
+          "mean_ndcg": 0.3531842920940828,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "cold": {
+          "users_count": 145,
+          "evaluated_users_count": 43,
+          "total_hits_count": 104,
+          "mean_recall": 0.053114914210172365,
+          "mean_ndcg": 0.4911837218730534,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "short": {
+          "users_count": 25,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "long": {
+          "users_count": 830,
+          "evaluated_users_count": 18,
+          "total_hits_count": 3,
+          "mean_recall": 0.014969135802469134,
+          "mean_ndcg": 0.023518987622097483,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        }
+      },
+      "5": {
+        "all": {
+          "users_count": 1000,
+          "evaluated_users_count": 61,
+          "total_hits_count": 110,
+          "mean_recall": 0.04463833483663157,
+          "mean_ndcg": 0.3647886084926826,
+          "fill_rate": 1.0,
+          "personal_rate": 0.855
+        },
+        "cold": {
+          "users_count": 145,
+          "evaluated_users_count": 43,
+          "total_hits_count": 104,
+          "mean_recall": 0.053114914210172365,
+          "mean_ndcg": 0.4911837218730534,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "short": {
+          "users_count": 25,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        },
+        "long": {
+          "users_count": 830,
+          "evaluated_users_count": 18,
+          "total_hits_count": 6,
+          "mean_recall": 0.02438872855539522,
+          "mean_ndcg": 0.06284472652846344,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        }
+      },
+      "20": {
+        "all": {
+          "users_count": 1000,
+          "evaluated_users_count": 61,
+          "total_hits_count": 107,
+          "mean_recall": 0.04055475903174429,
+          "mean_ndcg": 0.3567351709174436,
+          "fill_rate": 1.0,
+          "personal_rate": 0.855
+        },
+        "cold": {
+          "users_count": 145,
+          "evaluated_users_count": 43,
+          "total_hits_count": 104,
+          "mean_recall": 0.053114914210172365,
+          "mean_ndcg": 0.4911837218730534,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "short": {
+          "users_count": 25,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        },
+        "long": {
+          "users_count": 830,
+          "evaluated_users_count": 18,
+          "total_hits_count": 3,
+          "mean_recall": 0.010549943883277216,
+          "mean_ndcg": 0.03555252141237589,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        }
+      },
+      "50": {
+        "all": {
+          "users_count": 1000,
+          "evaluated_users_count": 61,
+          "total_hits_count": 108,
+          "mean_recall": 0.040767660883990406,
+          "mean_ndcg": 0.35809223956043024,
+          "fill_rate": 1.0,
+          "personal_rate": 0.855
+        },
+        "cold": {
+          "users_count": 145,
+          "evaluated_users_count": 43,
+          "total_hits_count": 104,
+          "mean_recall": 0.053114914210172365,
+          "mean_ndcg": 0.4911837218730534,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "short": {
+          "users_count": 25,
+          "evaluated_users_count": 0,
+          "total_hits_count": 0,
+          "mean_recall": null,
+          "mean_ndcg": null,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        },
+        "long": {
+          "users_count": 830,
+          "evaluated_users_count": 18,
+          "total_hits_count": 4,
+          "mean_recall": 0.011271444604777938,
+          "mean_ndcg": 0.040151476258052876,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        }
+      }
+    },
+    "users_with_hits": {
+      "popularity": 40,
+      "5": 42,
+      "20": 40,
+      "50": 41
+    },
+    "ndcg_changes": {
+      "5": {
+        "better": 4,
+        "same": 56,
+        "worse": 1
+      },
+      "20": {
+        "better": 2,
+        "same": 58,
+        "worse": 1
+      },
+      "50": {
+        "better": 4,
+        "same": 56,
+        "worse": 1
+      }
+    }
+  },
+  "test": {
+    "targets_before_filtering": 11295,
+    "targets_count": 10694,
+    "models": {
+      "popularity": {
+        "all": {
+          "users_count": 1000,
+          "evaluated_users_count": 136,
+          "total_hits_count": 240,
+          "mean_recall": 0.04480878764824145,
+          "mean_ndcg": 0.37003951673454355,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "cold": {
+          "users_count": 102,
+          "evaluated_users_count": 102,
+          "total_hits_count": 222,
+          "mean_recall": 0.04134250042115727,
+          "mean_ndcg": 0.4507897067160648,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "short": {
+          "users_count": 26,
+          "evaluated_users_count": 1,
+          "total_hits_count": 0,
+          "mean_recall": 0.0,
+          "mean_ndcg": 0.0,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "long": {
+          "users_count": 872,
+          "evaluated_users_count": 33,
+          "total_hits_count": 18,
+          "mean_recall": 0.05688060840008471,
+          "mean_ndcg": 0.13166133911694844,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        }
+      },
+      "5": {
+        "all": {
+          "users_count": 1000,
+          "evaluated_users_count": 136,
+          "total_hits_count": 256,
+          "mean_recall": 0.04806744652657608,
+          "mean_ndcg": 0.3984345943242495,
+          "fill_rate": 1.0,
+          "personal_rate": 0.898
+        },
+        "cold": {
+          "users_count": 102,
+          "evaluated_users_count": 102,
+          "total_hits_count": 222,
+          "mean_recall": 0.04134250042115727,
+          "mean_ndcg": 0.4507897067160648,
+          "fill_rate": 1.0,
+          "personal_rate": 0.0
+        },
+        "short": {
+          "users_count": 26,
+          "evaluated_users_count": 1,
+          "total_hits_count": 1,
+          "mean_recall": 0.03571428571428571,
+          "mean_ndcg": 0.21398626473452756,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        },
+        "long": {
+          "users_count": 872,
+          "evaluated_users_count": 33,
+          "total_hits_count": 33,
+          "mean_recall": 0.06922798178612187,
+          "mean_ndcg": 0.242199044797721,
+          "fill_rate": 1.0,
+          "personal_rate": 1.0
+        }
+      }
+    },
+    "users_with_hits": {
+      "popularity": 91,
+      "5": 96
+    },
+    "ndcg_changes": {
+      "5": {
+        "better": 12,
+        "same": 120,
+        "worse": 4
+      }
+    }
+  }
+}
